@@ -14,7 +14,7 @@ Welcome back to Aclevo! During our inactivity, we have been working hard on rest
 
 ## New Branding
 
-[Image: Aclevo's New Simplified Logo – Finalized in May 2019](https://web.archive.org/web/20210618182732im_/https://aclevo.xyz/blog/storage/app/media/Blog/Aclevo2019Logo-4.png)
+*Image not recovered: Aclevo's New Simplified Logo – Finalized in May 2019.*
 
 As you may have noticed, we have updated our branding to be simpler and more elegant. These branding changes included modifications to the logo, and the banner, with updates to the thumbnails (where possible), intro, outro, mascot, fonts, and other branding material coming later on in 2019 and possibly 2020. We have also updated parts of the website to fit the new branding. In the end, the goal is for our branding to be simple and efficient in a way that is enjoyable for everyone. Our inspiration for this idea came from a viewpoint in design known as KISS (Keep It Simple, Stupid), as well as feedback from our fans and our staff.
 
@@ -27,7 +27,7 @@ To help everyone, including our graphics team, to understand how to design using
 
 ## YouTube Channel Cleanup
 
-[Image: Screenshot of Our YouTube Channel after Branding Update](https://web.archive.org/web/20210618182732im_/https://aclevo.xyz/blog/storage/app/media/Blog/Screenshot_20190525_210525.png)
+*Image not recovered: Screenshot of Our YouTube Channel after Branding Update.*
 
 Another part of our renovations include a cleanup of our YouTube Channel. Some videos no longer met our quality expectations, due to the updated standards of Aclevo Videos, and therefore had to be removed from the public eyes of our channel. These old videos also had ex-members that no longer want to associate with us, and by privatizing these videos we are honoring their request. They also contained old jokes and references that new fans would not entirely understand, These videos will later be archived and we will be announcing more details about this in the future.
 
@@ -68,7 +68,7 @@ Here is a list of the new members of our Board Team that were elected in:
 
 ## Content Changes
 
-[Image: Screenshot of Current Videos that remained on Our YouTube Channel.](https://web.archive.org/web/20210618182732im_/https://aclevo.xyz/blog/storage/app/media/Blog/CurrentAclevoVideos.png)
+*Image not recovered: Screenshot of Current Videos that remained on Our YouTube Channel.*
 
 We are pleased to announce that we have some new content we are planning to roll out. Here is Vice President Logan Swallows for more information on what is to come:
 

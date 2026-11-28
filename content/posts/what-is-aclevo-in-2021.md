@@ -18,7 +18,7 @@ So hello, My name is James D Pennington, the current president of Aclevo Innovat
 
 ## Recent Idea: The One Video, One Blog Idea
 
-We are also getting ready to apply advertisements to our website to help earn a bit of money to better our server infrastructure to be able to host more, and even serve more for our viewers and community team members. Aclevo will continue to provide content to everyone that is willing to consume, we will be pushing a 1 to 2 [blog post](https://aclevo.com/blog) a week schedule to make sure there is plenty of content to digest each and every month. As president of Aclevo I will make sure of this, and, if nobody has anything to write I will willingly create a post.
+We are also getting ready to apply advertisements to our website to help earn a bit of money to better our server infrastructure to be able to host more, and even serve more for our viewers and community team members. Aclevo will continue to provide content to everyone that is willing to consume, we will be pushing a 1 to 2 [blog post](https://www.aclevo.com) a week schedule to make sure there is plenty of content to digest each and every month. As president of Aclevo I will make sure of this, and, if nobody has anything to write I will willingly create a post.
 
 ## Conclusion
 

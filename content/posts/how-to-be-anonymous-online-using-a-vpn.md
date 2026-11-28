@@ -44,7 +44,7 @@ It's a great start, but you would need to add a few add-ons on your browser. I u
 
 Here are the add-ons I use:
 
-**WebRTC Control** WebRTC exposes your internal network IP(s), [without user interaction](https://web.archive.org/web/20210618181555/https://addons.mozilla.org/en-US/firefox...le-webrtc/). WebRTC will basically render your VPN useless if enabled, so let's disable this! I will never run Firefox without this add-on.
+**WebRTC Control** WebRTC exposes your internal network IP(s), [without user interaction](https://addons.mozilla.org/en-US/firefox/addon/webrtc-control/). WebRTC will basically render your VPN useless if enabled, so let's disable this! I will never run Firefox without this add-on.
 
 **uBlock Origin** is able to block tracking, malware domains, banners, pop-ups and video ads - even on Facebook and YouTube. Not only great for blocking ads, but safe as well!
 

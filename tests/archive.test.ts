@@ -256,6 +256,45 @@ describe('archive text repairs', () => {
     expect(freeoffice).not.toContain('</a>In the end')
   })
 
+  test('dead media is removed without losing its captions', async () => {
+    const html = await page('a-new-aclevo-the-may-update')
+    expect(html.match(/Image not recovered/g)).toHaveLength(3)
+    expect(html).toContain('<em>Image not recovered: Aclevo')
+    expect(html).toContain('<em>Image not recovered: Screenshot of Our YouTube Channel')
+    expect(html).toContain('<em>Image not recovered: Screenshot of Current Videos')
+    expect(html).not.toContain('Aclevo2019Logo-4.png')
+    expect(html).not.toContain('Screenshot_20190525_210525.png')
+    expect(html).not.toContain('CurrentAclevoVideos.png')
+    expect(html).not.toContain('[Image:')
+  })
+
+  test('the recovered external destinations are the live or archived pages', async () => {
+    const vpn = await page('how-to-be-anonymous-online-using-a-vpn')
+    const mario = await page('mario-kart-tour-review')
+    const oreo = await page('vegan-dairy-free-oreo-milkshake-ice-cream-optional')
+    const what = await page('what-is-aclevo-in-2021')
+    const maple = await page('maplestory-2-game-review')
+    const discord = await page('discord-and-their-new-policies-how-they-affect-you')
+    const finalFantasy = POSTS.find((p) => p.slug === 'game-review-final-fantasy-xv-first-impressions')
+
+    expect(vpn).toContain('href="https://addons.mozilla.org/en-US/firefox/addon/webrtc-control/"')
+    expect(vpn).not.toContain('firefox...le-webrtc')
+
+    expect(mario).toContain('href="https://faq.mariokarttour.com/hc/en-us/articles/4409262983321"')
+    expect(mario).toContain('href="https://faq.mariokarttour.com/hc/en-us/articles/4409314447257"')
+    expect(mario).not.toContain('-#)')
+
+    expect(oreo).toContain('href="https://www.oreo.com/products"')
+    expect(oreo).not.toContain('oreo.com/oreo-cookies')
+    expect(what).toContain('href="https://www.aclevo.com"')
+    expect(what).not.toContain('href="https://aclevo.com/blog"')
+    expect(maple).toContain('href="https://maplestory.nexon.net/ms2archive"')
+    expect(discord).toContain('href="https://discord.com/safety/360044103651-reporting-abusive-behavior-to-discord"')
+    expect(discord).not.toContain('support.discordapp.com/hc/en-us/articles/115000083792')
+    expect(finalFantasy?.dek).toContain('https://finalfantasyxv.square-enix-games.com/')
+    expect(finalFantasy?.dek).not.toContain('squareenixgames.com')
+  })
+
   test('ARCHIVE.md records the repairs as made, and the link sweep as done with its fallout named', () => {
     const doc = readFileSync(new URL('../ARCHIVE.md', import.meta.url), 'utf8')
     expect(doc).toContain('## Repairs made to the archive text')

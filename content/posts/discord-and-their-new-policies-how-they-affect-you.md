@@ -16,7 +16,7 @@ Just recently, Discord released new policies regarding text channels and persona
 
 Discord now provides a **Report** button to make it easier to report messages that have offended you. The user you are reporting cannot be on your friends list, and you must unfriend them first by right clicking on their username and selecting "**Remove Friend**". To report a message, click on the hamburger icon next to the offensive message, and selecting "**Report**". From there, you will see this message:
 
-Here, you can select from several different reasons to be sent to the Discord abuse team for review. The following reasons are provided: Illegal Content, Harassment, Spam or Phishing Links, Self Harm, or NSFW (*Not Safe For Work*) content. In addition, learn more with [this article about how to report a user](https://web.archive.org/web/20210618170829/https://support.discordapp.com/hc/en-us/articles/115000083792), and [this article about the recent changes](https://blog.discordapp.com/safety-boost-part-two-7b9069428437).
+Here, you can select from several different reasons to be sent to the Discord abuse team for review. The following reasons are provided: Illegal Content, Harassment, Spam or Phishing Links, Self Harm, or NSFW (*Not Safe For Work*) content. In addition, learn more with [this article about how to report a user](https://discord.com/safety/360044103651-reporting-abusive-behavior-to-discord), and [this article about the recent changes](https://blog.discordapp.com/safety-boost-part-two-7b9069428437).
 
 ## 2. Hiding NSFW Content
 

@@ -1167,12 +1167,16 @@ pass. Items that need an owner decision say so instead of inventing an answer.
       both renderers emit `<em>`; React and served-HTML tests cover the May
       commentary, Discord's NSFW label and the static-blog examples.
 
-- [ ] **A4. Resolve dead archive media and links.** Recover the three May-update
+- [x] **A4. Resolve dead archive media and links.** Recover the three May-update
       images if any source survives; otherwise remove the dead image links while
       keeping their captions as text. Replace the truncated WebRTC Control link
       with the real add-on if it can be identified. For the remaining dead
       destinations, either use a working/archived equivalent or record a clear
-      owner-decision entry in `ARCHIVE.md`; never invent a URL.
+      owner-decision entry in `ARCHIVE.md`; never invent a URL. **Done:** the
+      dead May image links are replaced by italic caption text, the WebRTC,
+      Oreo, Aclevo, Final Fantasy, MapleStory and Discord links are repaired,
+      and the contact-form, SuperNova, Arch cross-post and sign-in-gated Mario
+      Kart destinations are recorded as owner decisions.
 
 - [ ] **A5. Policy-bound copyedit pass.** Fix only unambiguous remaining errors
       such as `it may co-hosted`, `Consumers should this alternative`, `features

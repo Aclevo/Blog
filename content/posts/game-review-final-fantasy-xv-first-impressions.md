@@ -1,6 +1,6 @@
 ---
 title: "Final Fantasy XV - Game Review"
-dek: "Well, since I've played quite a bit of this game, I have enough info to express my thoughts on it. [Final Fantasy XV](https://finalfantasyxv.squareenixgames.com/) is one of the best Final Fantasy…"
+dek: "Well, since I've played quite a bit of this game, I have enough info to express my thoughts on it. [Final Fantasy XV](https://finalfantasyxv.square-enix-games.com/) is one of the best Final Fantasy…"
 category: games
 section: blog
 tags: ["video games", "final fantasy xv", "first impressions", "squareenix games"]

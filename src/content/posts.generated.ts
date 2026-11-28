@@ -187,7 +187,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "We are also getting ready to apply advertisements to our website to help earn a bit of money to better our server infrastructure to be able to host more, and even serve more for our viewers and community team members. Aclevo will continue to provide content to everyone that is willing to consume, we will be pushing a 1 to 2 [blog post](https://aclevo.com/blog) a week schedule to make sure there is plenty of content to digest each and every month. As president of Aclevo I will make sure of this, and, if nobody has anything to write I will willingly create a post."
+        "text": "We are also getting ready to apply advertisements to our website to help earn a bit of money to better our server infrastructure to be able to host more, and even serve more for our viewers and community team members. Aclevo will continue to provide content to everyone that is willing to consume, we will be pushing a 1 to 2 [blog post](https://www.aclevo.com) a week schedule to make sure there is plenty of content to digest each and every month. As president of Aclevo I will make sure of this, and, if nobody has anything to write I will willingly create a post."
       },
       {
         "type": "h2",
@@ -210,7 +210,7 @@ export const POSTS: Post[] = [
   {
     "slug": "game-review-final-fantasy-xv-first-impressions",
     "title": "Final Fantasy XV - Game Review",
-    "dek": "Well, since I've played quite a bit of this game, I have enough info to express my thoughts on it. [Final Fantasy XV](https://finalfantasyxv.squareenixgames.com/) is one of the best Final Fantasy…",
+    "dek": "Well, since I've played quite a bit of this game, I have enough info to express my thoughts on it. [Final Fantasy XV](https://finalfantasyxv.square-enix-games.com/) is one of the best Final Fantasy…",
     "category": "games",
     "section": "blog",
     "tags": [
@@ -311,7 +311,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "You unlock characters by [paying coins](https://faq.mariokarttour.com/hc/en-us/articles/4409262983321-Can-I-play-Mario-Kart-Tour-for-free-#) or chancing it with a \"loot box\" system. Don't worry, it's really easy to [get rubies (the things you pay to burst the pipe or whatever)](https://faq.mariokarttour.com/hc/en-us/articles/4409314447257-What-can-I-do-with-rubies-#). You get them when you complete achievements, level up, or as a daily login award. Another thing is with each track, characters, karts, and gliders have different properties. Characters give you more items, karts and gliders increase score, and each item gives you points at the start of the game. Now in some tracks and cups (usually later in the game) you need to get first to get all 5 Grand Stars (what you use to progress through cups)."
+        "text": "You unlock characters by [paying coins](https://faq.mariokarttour.com/hc/en-us/articles/4409262983321) or chancing it with a \"loot box\" system. Don't worry, it's really easy to [get rubies (the things you pay to burst the pipe or whatever)](https://faq.mariokarttour.com/hc/en-us/articles/4409314447257). You get them when you complete achievements, level up, or as a daily login award. Another thing is with each track, characters, karts, and gliders have different properties. Characters give you more items, karts and gliders increase score, and each item gives you points at the start of the game. Now in some tracks and cups (usually later in the game) you need to get first to get all 5 Grand Stars (what you use to progress through cups)."
       },
       {
         "type": "h2",
@@ -444,7 +444,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "[MapleStory 2 is a MMORPG for the fans of the original MapleStory](http://maplestory2.nexon.net/), although it's not designed in that aspect it's aimed at people that like MapleStory but would like more to the story and quite a bit better graphics."
+        "text": "[MapleStory 2 is a MMORPG for the fans of the original MapleStory](https://maplestory.nexon.net/ms2archive), although it's not designed in that aspect it's aimed at people that like MapleStory but would like more to the story and quite a bit better graphics."
       },
       {
         "type": "p",
@@ -1012,7 +1012,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "[Image: Aclevo's New Simplified Logo – Finalized in May 2019](https://web.archive.org/web/20210618182732im_/https://aclevo.xyz/blog/storage/app/media/Blog/Aclevo2019Logo-4.png)"
+        "text": "*Image not recovered: Aclevo's New Simplified Logo – Finalized in May 2019.*"
       },
       {
         "type": "p",
@@ -1038,7 +1038,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "[Image: Screenshot of Our YouTube Channel after Branding Update](https://web.archive.org/web/20210618182732im_/https://aclevo.xyz/blog/storage/app/media/Blog/Screenshot_20190525_210525.png)"
+        "text": "*Image not recovered: Screenshot of Our YouTube Channel after Branding Update.*"
       },
       {
         "type": "p",
@@ -1113,7 +1113,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "[Image: Screenshot of Current Videos that remained on Our YouTube Channel.](https://web.archive.org/web/20210618182732im_/https://aclevo.xyz/blog/storage/app/media/Blog/CurrentAclevoVideos.png)"
+        "text": "*Image not recovered: Screenshot of Current Videos that remained on Our YouTube Channel.*"
       },
       {
         "type": "p",
@@ -1656,7 +1656,7 @@ export const POSTS: Post[] = [
         "items": [
           "[Chocolate Soy Milk](https://www.instacart.com/landing?product_id=42983)",
           "Frozen Bananas",
-          "[Oreo Cookies](https://www.oreo.com/oreo-cookies)",
+          "[Oreo Cookies](https://www.oreo.com/products)",
           "[Chocolate Syrup](https://www.amazon.com/HERSHEYS-034000003129-Chocolate-Syrup-24oz/dp/B000PYG3X4) (OPTIONAL, enhances taste)",
           "Chocolate Soy Ice Cream (OPTIONAL, enhances thickness)"
         ],
@@ -1710,7 +1710,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "Here, you can select from several different reasons to be sent to the Discord abuse team for review. The following reasons are provided: Illegal Content, Harassment, Spam or Phishing Links, Self Harm, or NSFW (*Not Safe For Work*) content. In addition, learn more with [this article about how to report a user](https://web.archive.org/web/20210618170829/https://support.discordapp.com/hc/en-us/articles/115000083792), and [this article about the recent changes](https://blog.discordapp.com/safety-boost-part-two-7b9069428437)."
+        "text": "Here, you can select from several different reasons to be sent to the Discord abuse team for review. The following reasons are provided: Illegal Content, Harassment, Spam or Phishing Links, Self Harm, or NSFW (*Not Safe For Work*) content. In addition, learn more with [this article about how to report a user](https://discord.com/safety/360044103651-reporting-abusive-behavior-to-discord), and [this article about the recent changes](https://blog.discordapp.com/safety-boost-part-two-7b9069428437)."
       },
       {
         "type": "h2",
@@ -1887,7 +1887,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "**WebRTC Control** WebRTC exposes your internal network IP(s), [without user interaction](https://web.archive.org/web/20210618181555/https://addons.mozilla.org/en-US/firefox...le-webrtc/). WebRTC will basically render your VPN useless if enabled, so let's disable this! I will never run Firefox without this add-on."
+        "text": "**WebRTC Control** WebRTC exposes your internal network IP(s), [without user interaction](https://addons.mozilla.org/en-US/firefox/addon/webrtc-control/). WebRTC will basically render your VPN useless if enabled, so let's disable this! I will never run Firefox without this add-on."
       },
       {
         "type": "p",

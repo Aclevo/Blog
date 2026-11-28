@@ -14,7 +14,7 @@ Do you crave milkshakes, but can't digest milk? As a person who cannot digest mi
 
 - [Chocolate Soy Milk](https://www.instacart.com/landing?product_id=42983)
 - Frozen Bananas
-- [Oreo Cookies](https://www.oreo.com/oreo-cookies)
+- [Oreo Cookies](https://www.oreo.com/products)
 - [Chocolate Syrup](https://www.amazon.com/HERSHEYS-034000003129-Chocolate-Syrup-24oz/dp/B000PYG3X4) (OPTIONAL, enhances taste)
 - Chocolate Soy Ice Cream (OPTIONAL, enhances thickness)
 

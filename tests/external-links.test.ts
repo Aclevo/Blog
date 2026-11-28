@@ -110,8 +110,8 @@ describe('C7 repairs, as served', () => {
     expect(html).toContain('href="https://discordapp.com/guidelines"')
     expect(html).toContain('href="http://optout.networkadvertising.org/#/"')
     expect(html).not.toContain('web.archive.org/web/20210618170829/https://discordapp.com/guidelines')
-    // The two that are gone keep their archived copy on purpose.
-    expect(html).toContain('web.archive.org/web/20210618170829/https://support.discordapp.com/hc/en-us/articles/115000083792')
+    // The support article moved to the Safety Center; the DAA page is the one still archived.
+    expect(html).toContain('href="https://discord.com/safety/360044103651-reporting-abusive-behavior-to-discord"')
     expect(html).toContain('web.archive.org/web/20210618170829/http://optout.aboutads.info/#/')
   })
 

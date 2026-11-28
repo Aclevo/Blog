@@ -99,32 +99,40 @@ One of those was invisible in a different way: the four Arch Linux links were
 wrapped in `**…**`, and the inline renderer reads that as bold text, so they had
 never rendered as links at all. The bold is gone, so the links work.
 
-**Thirteen wrappers stay, deliberately.** Their originals no longer answer, so
-the archived copy is the only working destination left: `aclevo.xyz`'s
-`contact.html` and archived post, `github.com/Aclevo/SuperNova`, two archived
-`cobweb-aclevo.org/blog` posts, the Discord support article and
-`optout.aboutads.info` (which answers 429 to scripts but works in a browser),
-the two `guide.neverware.com` pages, and three image captures in the May update.
+**Eight wrappers stay, deliberately.** Their originals no longer answer, so the
+archived copy is the only working destination left: `aclevo.xyz`'s
+`contact.html` and the Arch Linux cross-post, `github.com/Aclevo/SuperNova`, two
+`cobweb-aclevo.org/blog` posts, `optout.aboutads.info` (which answers 429 to
+scripts but works in a browser), and the two `guide.neverware.com` pages.
+
+**Resolved in the 28 November 2026 cleanup:**
+
+| Post | Link | Repair |
+| --- | --- | --- |
+| `a-new-aclevo-the-may-update.md` | three archived `aclevo.xyz` uploads | no original or local file exists; the dead links are gone and each caption remains as italic `Image not recovered: …` text |
+| `how-to-be-anonymous-online-using-a-vpn.md` | truncated WebRTC Control URL | identified as the Firefox add-on and linked at its live addons.mozilla.org page |
+| `vegan-dairy-free-oreo-milkshake-ice-cream-optional.md` | `oreo.com/oreo-cookies` | the product page moved; linked to the live Oreo products index |
+| `what-is-aclevo-in-2021.md` | `aclevo.com/blog` | the rebuilt blog is gone; linked to the live current site |
+| `game-review-final-fantasy-xv-first-impressions.md` | legacy `squareenixgames.com` URL in the excerpt | the body already used the live `square-enix-games.com` site; the excerpt now matches |
+| `maplestory-2-game-review.md` | `maplestory2.nexon.net` | the game's official archive page at `maplestory.nexon.net/ms2archive` |
+| `discord-and-their-new-policies-how-they-affect-you.md` | archived support article | the live Safety Center article on reporting abusive behaviour |
 
 **Still needs a decision, not a guess:**
 
-- `a-new-aclevo-the-may-update.md` — three `[Image: …]` links point at archived
-  `aclevo.xyz` uploads that the archive never captured (its copies are 404) and
-  that have no local file in `media/`. They need the images, or a decision to
-  drop the links; nothing on disk can stand in for them.
 - `aclevo-live-more-the-august-update.md` — `aclevo.xyz/blog/contact.html` and
   `github.com/Aclevo/SuperNova`: both the original and the archived copy are
   gone (404). The surrounding sentences still read correctly; only the
   destinations are dead.
-- `how-to-be-anonymous-online-using-a-vpn.md` — the WebRTC Control link is
-  truncated in the source itself (`addons.mozilla.org/en-US/firefox...le-webrtc/`),
-  so the target cannot be recovered from the text; an archived page would be
-  needed to identify it.
-- Direct links whose site is gone or moved: `cobweb-aclevo.org`,
-  `maplestory2.nexon.net`, `finalfantasyxv.squareenixgames.com`,
-  `aclevo.com/blog`, `oreo.com/oreo-cookies`, and the two `faq.mariokarttour.com`
-  articles (404). Replacing any of these means choosing a new destination, which
-  is the owner's call, not the audit's.
+- `arch-linux-experiments-1-removing-pacman.md` — the archived cross-post about
+  the three hardest distributions is also 404, and that article is not in this
+  archive. It needs the owner to choose a replacement or drop the sentence.
+- `mario-kart-tour-review.md` — the two support articles lose only the malformed
+  trailing `-#`, but the support site now answers 404 to the link checker and
+  gates its pages behind sign-in. No archived copy exists; the owner needs to
+  decide whether to keep the gated destinations or drop the links.
+- `cobweb-development-aclevo-brand-merger-agreement.md` — `cobweb-aclevo.org`
+  is historical bare text, not a Markdown link. It is recorded here rather than
+  silently turned into a redirect.
 
 `tests/external-links.test.ts` pins the reading rules (a wrapper's timestamp and
 original, the doubled-host case that has to stay flagged, no double-counting)

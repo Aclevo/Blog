@@ -14,7 +14,7 @@ MapleStory 2, explore a new dimension of MapleStory in fabulous 3D Graphics and 
 
 ## About the Game: An MMORPG
 
-[MapleStory 2 is a MMORPG for the fans of the original MapleStory](http://maplestory2.nexon.net/), although it's not designed in that aspect it's aimed at people that like MapleStory but would like more to the story and quite a bit better graphics.
+[MapleStory 2 is a MMORPG for the fans of the original MapleStory](https://maplestory.nexon.net/ms2archive), although it's not designed in that aspect it's aimed at people that like MapleStory but would like more to the story and quite a bit better graphics.
 
 Honestly the 3D visuals in MapleStory 2 is quite stunning in my point of view, it really brings out the cartoon style that the original aimed for. The music as well is basically remixes of the original MapleStory soundtrack which is what really got me going when waiting for the game to even release.
 
