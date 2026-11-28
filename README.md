@@ -1,0 +1,283 @@
+# Aclevo Blog
+
+Aclevo Blog: an editorial blog and media site. Home page with a large featured
+story and a "Featured Posts" rail, "Continue reading" for half-read articles
+(with minutes left), latest posts, browse by topic, a newsletter band and the
+latest podcast episodes; a paginated, filterable blog (category tabs, tag
+chips, sort and page all in the URL); article pages with read time, a reading
+progress bar, "resume where you left off", sticky table of contents, share
+rail, bookmarks, rich blocks, author box and related posts; topic
+(`/topics/:id`) and tag (`/tags/:tag`) landing pages; a Resources hub of
+downloadable templates and guides with type tabs and a sample download form;
+podcast pages (`/podcasts`, `/podcasts/:show`) with a sticky mini player that
+previews progress (no audio files ship, so every playback surface is labelled a
+preview); saved posts (`/saved`); author pages; Newsletters;
+a search palette (Ctrl/Cmd K or `/`); a light/dark theme toggle; a 404 page; and a live
+[style guide](/styleguide) (`/styleguide`, also linked in the footer).
+
+## Run it
+
+```sh
+bun install
+bun run dev        # http://localhost:5186 (Vite + the Worker in workerd)
+bun run build      # dist/client (assets) + dist/blog/index.js (Worker)
+bun run images     # regenerate the JPEG, WebP and AVIF files the site ships
+```
+
+With the dev server running, three audits check the design contract:
+`bun run audit:layout` (shell alignment, overflow, prose width at 320–1920px),
+`bun run audit:text` (rendered text contrast, both themes) and
+`bun run contrast` (token pairs against the worst-case glass, no browser).
+
+## Write a post
+
+Posts are Markdown files in `content/posts/`. The filename is the slug, so
+`content/posts/my-post.md` serves `/blog/my-post`; add a file and the post
+appears in the blog, its topic and tag pages, the author page, search, the RSS
+feed and the sitemap — nothing in `src/` has to change.
+
+Frontmatter:
+
+```yaml
+---
+title: "The headline"
+dek: "One-sentence summary, used on cards and in social cards."
+category: marketing       # games | software | privacy | company | kitchen | marketing | ai
+section: blog             # blog | resources | podcasts
+tags: [Design, UX]
+author: amy-rigby
+date: 2026-01-12          # YYYY-MM-DD — a future date schedules the post
+draft: true               # optional: staged, never published
+cover:
+  photo: studio           # a key from PHOTOS, or `art: 1` for generated art
+  alt: "What the image shows"   # required, and it must describe the image
+featured: 1               # optional: home-page rail order
+hero: true                # optional: exactly one post
+---
+```
+
+Body syntax: paragraphs (inline `**bold**`, `` `code` ``, `[links](https://…)`),
+`## Heading` / `### Subheading` (which feed the table of contents), `- item` and
+`1. item` lists, `> quote` with an optional final `> — cite` line, fenced code
+with ```` ```ts filename.ts ````, and three directives:
+
+```md
+::: tip Keep prompts in version control
+Callout body. Tones: info, tip, warning.
+:::
+
+::: stats
+64% | of marketers use AI weekly
+3.1x | more drafts per writer
+:::
+
+::: figure photo:studio
+Alt text for the image
+---
+Optional caption
+:::
+```
+
+**Alt text is required.** Every cover and figure needs a description; `bun run
+content` fails with the file and the field when it is missing, blank, a
+placeholder (`image`, `photo`, `screenshot`) or looks like a filename. This is
+enforced in `src/content/parse.ts` (`requireAlt`), so an inaccessible image
+cannot reach the site, the feeds or the share cards.
+
+**Internal links are checked at build time.** `bun run content` resolves every
+in-body link (`src/content/links.ts`) against the routes the site serves:
+published posts and their heading anchors, topic and tag pages (retired topics
+included, they 301), shows, author pages, feeds and the static pages. A typo
+fails the build with the file, the link and the reason instead of shipping an
+anchor that lands on the 404 page.
+
+**Drafts and scheduling.** `draft: true` keeps a post out of the site however
+new it is. A `date` in the future schedules it: it is absent from the blog, its
+topic and author pages, search, the RSS feed and the sitemap until the first
+build on or after that day. Both are enforced in `scripts/build-content.ts`
+through `src/content/publish.ts`, so a staged post is not in
+`posts.generated.ts` at all — nothing can link to it, and `/blog/<slug>` returns
+404. Drafts still parse, so a malformed one fails the build the moment it is
+saved rather than on the day it would have gone live.
+
+`bun run content` compiles the Markdown into `src/content/posts.generated.ts`
+(committed, so a cold typecheck works). The dev server, build, tests and
+typecheck all run it, and the dev server reruns it when a post is saved, so you
+rarely call it by hand. The generated module is plain data on purpose: the
+Cloudflare Worker imports it to render feeds, the sitemap and per-URL share
+cards without a bundler in the loop.
+
+**Publishing is a deploy.** `bun run build` regenerates the content, builds the
+Worker and the SPA into `dist/`, and that is what gets uploaded (`deploy.json`).
+Freebuff Sites does not build on push and has no deploy hook, so a post goes
+live when you publish — not when you save the file. That is the trade for
+shipping content inside the bundle; `TODO.md` records when it would be worth
+moving posts to R2 or D1 instead.
+
+## Import the WordPress archive
+
+The 25 archive posts came from a server disk image, not from an export file. The
+import is reproducible without the original server:
+
+1. Copy the WordPress tree and the MariaDB datadir out of the image (**read-only**:
+   `mount -o ro,noload` on the root LV, or `dd` the partition out first).
+2. Dump the site database with a container matching the archive's server, e.g.
+   `podman run --rm --network none -v <datadir-copy>:/var/lib/mysql:rw mariadb:10.11`
+   (`--skip-networking`; the datadir must be a copy, not the mount).
+3. Export the tables to `/tmp/wp-restore/out/*.tsv` with every text column
+   base64-encoded — `JSON_OBJECT` and `--raw` get mangled by CLI escaping:
+   `posts`, `attachments`, `meta`, `terms`, `users`, `options`.
+4. Keep the uploads tree at `/tmp/wp-restore/wp/var/www/wordpress/wp-content/uploads`.
+5. Run `bun run import:wp` (or `WP_RESTORE=/path bun scripts/import-wordpress.ts`).
+
+What it does: converts each published post's Gutenberg HTML to Markdown with
+`scripts/wp-html.ts`, replaces every file in `content/posts/` **except** the five
+site posts (`RESOURCES`, `SHOWS` and `/podcasts` link to them), copies covers and
+in-body images to `media/images/articles/`, writes the `MEDIA` registry to
+`src/content/media.generated.ts`, and lists every conversion warning plus any
+unreadable image in `$WP_RESTORE/import-report.md`.
+
+Notes:
+
+- The import sets no `hero`/`featured` flags: both queries fall back to date
+  order across all posts, so the homepage follows the newest content. Add the
+  flags by hand to pin a lead story.
+- Images referenced by URL that still resolve (one Unsplash photo) are cached
+  once and mapped in the importer's `REMOTE_MEDIA`; dead `aclevo.xyz` originals
+  stay as links and stay in the report.
+- Old WordPress permalinks (`/blog/YYYY/MM/DD/<postname>/`) 301 to `/blog/<slug>`
+  in `src/worker/index.ts`, and retired topic URLs 301 through `RETIRED_TOPICS`
+  in `src/content/schema.ts`.
+- After importing, run `bun run content` (or any script, which does it) and
+  `bun run images` for the shipped JPEG, WebP and AVIF files.
+- **Upload budget:** Sites rejects a deploy whose assets exceed **10 MiB**
+  (`dist/client`). Originals live in `media/` so they are not uploaded; the
+  shipped set is the 1200px JPEG fallbacks (~3.9 MB), the WebP ladder
+  (~3.5 MB) and the AVIF ladder (~1.8 MB): about 9.2 MB of images, and
+  `dist/client` lands near 10.0 MB — roughly 0.5 MB of headroom. `bun run
+  budget` sums the files under `dist/client` and the `verify` gate runs it right
+  after the build, so an over-size bundle fails in about a minute instead of in
+  `sites_deploy` after the whole gate. It prints bytes used, bytes remaining,
+  percent of the cap and the trim levers, and names the overage when it fails.
+  The cap is one constant, `CAP_BYTES` in `scripts/budget.mjs`, labelled with
+  the Freebuff Sites plan it comes from. If you add many more images, lower
+  `-quality` in `scripts/images.mjs` or trim a width — a deploy error saying
+  "Site file exceeds the upload limit" means the bundle grew, not that a single
+  file is too big.
+
+## Edit the rest
+
+- `src/data.ts` holds the site structure: name and nav, categories, authors,
+  newsletters, resources, shows and episodes. It re-exports `POSTS`, `PHOTOS`
+  and the post types from the content layer, so existing imports keep working.
+- Images: `PHOTOS` in `src/data.ts` is the one place photo paths live (shipped
+  files in `public/images`, originals in `media/images`, which is not uploaded).
+  Replace the originals or the paths with your own photography, then run
+  `bun run images`: it writes a 1200px JPEG fallback at the `PHOTOS` path plus
+  `<name>-480/-960/-1600.avif` and `.webp` beside it, and `Cover` offers them in
+  a `<picture>` (AVIF, then WebP, then the JPEG) through `srcset`/`sizes`. Pass
+  `sizes` for covers that render larger than a third of the viewport. A cover
+  can also be `{ art: n }`, a generated SVG composition from
+  `src/components/Cover.tsx`, so a post never needs an image file.
+- `src/styles.css` holds the tokens as raw CSS variables in two blocks, light
+  (`:root`) and dark (`[data-theme='dark']`), mapped onto Tailwind utilities
+  with `@theme inline` (`bg-bg`, `text-ink`, `ring-line`...). A blue-to-indigo
+  gradient canvas with translucent, blurred panels (the `glass`, `glass-soft`
+  and `glass-dark` utilities), near-white ink `#f5f8ff`, indigo brand for
+  filled buttons, a pale `accent` for links and labels, white hairline
+  borders, large radii (12px controls, 20px cards, 22px media, 28px dialogs),
+  tinted shadows, motion durations, and Manrope with Anta for the wordmark
+  and navigation. `:root` is the **light** palette and `[data-theme='dark']`
+  replaces it; `.on-dark` pins the dark set for surfaces that stay dark in both
+  themes (player, code slabs, newsletter band). Components use the semantic
+  tokens (`text-ink`, `bg-surface`, `border-line`) rather than literal whites,
+  which is what makes one palette swap work. The theme toggle (header, mobile
+  menu) is remembered in localStorage; until used, the OS setting applies.
+  `index.html` sets the theme before first paint. Two utilities carry the hover motion: `title-link`
+  (underline that grows from the left) and `zoom-media` (slow image zoom), both
+  triggered by a parent `.group`.
+- Fonts are self-hosted from `public/fonts` (Manrope as one variable file, Anta,
+  JetBrains Mono) with `@font-face` in `src/fonts.css` and preloads in
+  `index.html`; there is no third-party font request.
+- `src/components/` are the pieces, all shown at `/styleguide`: `ui.tsx`
+  (Container, Button with `loading`, IconButton, Spinner, Input, Field,
+  Select, Check/Checkbox, Chip, ChipLink, Tabs, Eyebrow, Badge, Avatar,
+  SectionHeading, ArrowLink, PageHeader, EmptyState, ProgressBar, Kbd,
+  Pagination), `Dialog` (the one overlay: Esc, scrim click, focus trap and
+  restore, scroll lock), `Toaster`, `ThemeToggle`, `BookmarkButton`, `Cover`,
+  `PostCard` (card, rail row, list item, byline), `PostGrid`, `Blocks`,
+  `Toc`, `ReadingProgress`, `ContinueReading`, `Resource` (card + public
+  sample download, with a demo form that gates nothing), `Podcast` (PlayButton, EpisodeRow, Equalizer,
+  MiniPlayer), `SearchOverlay`, `Newsletter`, `Nav`, `Footer`, `Reveal`.
+- `src/pages/` are the screens: `Home`, `Listing` (blog), `Article`, `Topic`
+  (topic and tag), `Resources`, `Podcasts` (index and show), `Saved`,
+  `Author`, `Newsletters`, `NotFound`, `StyleGuide`.
+- `src/lib/` holds the state: `storage.ts` (a tiny persisted store used for
+  theme, bookmarks, reading progress, the player and the download lead),
+  `player.ts` (global podcast player), `meta.ts` (per-route title and
+  share-card tags), `params.ts` (`?page=` and filter URLs), `motion.ts`
+  (motion tokens mirrored from the CSS).
+- Resources and podcasts live in `src/data.ts` too (`RESOURCES`, `SHOWS`,
+  `EPISODES`). Episodes have no audio in this template, so the player runs a
+  clock; set `audio` on an episode and drive an `<audio>` element from
+  `lib/player.ts` for real playback. Listing page size is `PAGE_SIZE`.
+- Motion uses `motion`: page transitions, staggered hero entrance, scroll
+  reveals, animated filter grid, overlays. `prefers-reduced-motion` is
+  respected.
+- `src/worker/index.ts` is the Cloudflare Worker:
+  - `POST /api/subscribe` validates `{ email, lists }` and acknowledges;
+    connect it to your email provider (key in Sites -> Secrets) or D1.
+  - `GET /api/resources/:id/file` is public and needs no form: files are
+    generated from each resource's outline and are not private. `POST
+    /api/resources/:id/download` is the demo form endpoint — it validates the
+    details, stores nothing and returns that same public URL; the dialog links
+    the file directly and says it needs no details. Details are remembered only
+    in this browser; no email is sent. For private downloads, use Sites auth and
+    R2 and check authorization before serving file contents.
+  - `GET /rss.xml` (optionally `?topic=ai`), `/feeds/:show.xml` (episode
+    list; plain RSS with no enclosures until an episode has an `audio` URL,
+    then iTunes tags return with the audio), `/sitemap.xml` and `/robots.txt`.
+  - For every HTML page it rewrites the title, description and Open Graph /
+    Twitter tags for that URL (article cover as the share image), injects
+    `Article` JSON-LD for `/blog/<slug>` (`src/worker/jsonld.ts`, fields omitted
+    when the post has none) and returns status 404 for unknown URLs, so crawlers
+    and link previews see the right card and schema without running JavaScript.
+
+## Checks
+
+One command runs everything, in order, and stops at the first failure:
+
+```sh
+bun run verify     # 9 checks, ~2 minutes
+```
+
+| step | what it proves |
+| --- | --- |
+| `content` | every Markdown post parses and the generated module is current |
+| `typecheck` | `tsc --noEmit` is clean |
+| `tests` | the suite (`bun test tests`) passes |
+| `contrast` | the palette's worst-case text/panel pairs clear 4.5:1 |
+| `build` + `postbuild` | the production bundle and Worker build |
+| `budget` | the built client fits the Sites 10 MiB upload cap, with headroom printed |
+| `audit:text` | rendered text, both themes, composited backgrounds |
+| `audit:layout` | 320–1920px: shared shell edges, no horizontal scroll, 720px prose |
+
+The last two drive headless Chromium against `vite preview` (the built client,
+not a dev server), so they measure what ships. Those two are what a stale
+generated module or a contrast/geometry regression used to slip past — both
+fail the gate now, which is verified by deliberately breaking a test and the
+layout and watching it exit 1.
+
+Without Chromium, `SKIP_AUDITS=1 bun run verify` runs the other six checks. If
+Chromium is installed somewhere off `PATH`, set `CHROME_PATH`. CI
+(`.github/workflows/verify.yml`) installs Chromium through Playwright and runs
+the same command.
+
+The individual commands are still there for working on one thing:
+`bun run audit:layout`, `bun run audit:text`, `bun run contrast` expect a dev
+server on `127.0.0.1:5186` (override with `AUDIT_ORIGIN`).
+
+## Deploy with Freebuff Sites
+
+`deploy.json` already points at the build output. After `bun run build`, deploy
+it with the `sites_deploy` tool (or the Sites API) from this directory.

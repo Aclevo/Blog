@@ -1,0 +1,79 @@
+import { Rss } from 'lucide-react'
+import { Link } from 'react-router'
+
+import { CATEGORIES, SITE, topicHref } from '../data'
+import { useUi } from '../lib/ui'
+import { Logo } from './Nav'
+import { Button, GithubMark } from './ui'
+
+export function Footer() {
+  const { openNewsletter, openSearch } = useUi()
+  const cols = [
+    { title: 'Topics', links: CATEGORIES.map((c) => ({ to: topicHref(c.id), label: c.label })) },
+    { title: 'Explore', links: [...SITE.nav, { to: '/saved', label: 'Saved posts' }] },
+    {
+      title: 'Company',
+      links: [
+        { to: '/authors/jessica-martinez', label: 'Our editors' },
+        { to: '/newsletters', label: 'Newsletters' },
+        { to: '/resources', label: 'Free templates' },
+      ],
+    },
+  ]
+  return (
+    <footer className="content-shell mt-20 pb-6">
+      <div className="overflow-hidden rounded-[2rem] glass px-6 py-10 sm:px-10 sm:py-12">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+          <div>
+            <Logo />
+            <p className="mt-4 max-w-[320px] text-[15px] leading-relaxed text-muted">{SITE.tagline}</p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <Button size="sm" onClick={() => openNewsletter()} className="h-10">
+                Subscribe
+              </Button>
+              <Button size="sm" variant="secondary" onClick={openSearch} className="h-10">
+                Search
+              </Button>
+            </div>
+          </div>
+          {cols.map((c) => (
+            <nav key={c.title} aria-label={c.title}>
+              <p className="font-display text-[12.5px] tracking-[0.12em] text-ink uppercase">{c.title}</p>
+              <ul className="mt-3 space-y-0.5">
+                {c.links.map((l) => (
+                  <li key={l.to + l.label}>
+                    <Link to={l.to} className="inline-flex min-h-10 items-center text-[15px] text-muted transition-colors hover:text-ink">
+                      <span className="title-link">{l.label}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
+        <div className="mt-10 flex flex-col gap-5 border-t border-line pt-6 text-[13.5px] text-muted sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p>
+              © {new Date().getFullYear()} {SITE.name}. All rights reserved.
+            </p>
+            <p className="mt-1 text-[13px] text-faint">Innovating with open source.</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <a href="https://github.com/Aclevo" target="_blank" rel="noreferrer" aria-label="Aclevo on GitHub" className="inline-flex min-h-10 items-center gap-1.5 hover:text-ink">
+              <GithubMark className="size-4" /> GitHub
+            </a>
+            <a href="/rss.xml" className="inline-flex min-h-10 items-center gap-1.5 hover:text-ink">
+              <Rss className="size-4" /> RSS
+            </a>
+            <a href="/sitemap.xml" className="inline-flex min-h-10 items-center hover:text-ink">
+              Sitemap
+            </a>
+            <Link to="/styleguide" className="inline-flex min-h-10 items-center hover:text-ink">
+              Style guide
+            </Link>
+          </div>
+        </div>
+      </div>
+    </footer>
+  )
+}

@@ -1,0 +1,432 @@
+@import './fonts.css';
+@import 'tailwindcss';
+
+/*
+  Design tokens: the Aclevo glass system.
+
+  Raw values live in two blocks below: the default theme (`:root`) and the
+  deeper one (`[data-theme='dark']`). `@theme inline` maps them onto Tailwind
+  utilities (`bg-bg`, `text-ink`, `ring-line`...), so a utility always reads
+  the token of the nearest themed ancestor.
+
+  A blue-to-indigo gradient canvas (like aclevo.com), translucent blurred
+  panels with white hairlines, large radii, a near-white ink, and one indigo
+  brand colour for filled buttons.
+*/
+/*
+  Light is the default: an ice-blue canvas with white glass. The dark block
+  below swaps the whole set, and `.on-dark` (further down) pins this palette
+  back for surfaces that stay dark in both themes — the podcast player, code
+  slabs and the newsletter band.
+*/
+:root {
+  color-scheme: light;
+  --bg: #eef3ff;
+  --elevated: rgb(255 255 255 / 0.78);
+  --surface: rgb(255 255 255 / 0.55);
+  --surface-2: rgb(255 255 255 / 0.82);
+  --ink: #101636;
+  --ink-2: #2b3459;
+  --ink-3: #3d4871;
+  --prose: #212a4d;
+  --muted: #46527a;
+  --faint: #56618a;
+  --line: rgb(23 31 77 / 0.14);
+  --line-strong: rgb(23 31 77 / 0.26);
+  --brand: #4b3bf5;
+  --brand-hover: #5f4fff;
+  --on-brand: #ffffff;
+  --accent: #3a2ed0;
+  --accent-hover: #1d1780;
+  --accent-soft: rgb(91 75 255 / 0.1);
+  --tip: #0a6b45;
+  --tip-soft: rgb(16 185 129 / 0.14);
+  --warn: #8a5200;
+  --warn-soft: rgb(245 158 11 / 0.16);
+  --danger: #8f0b2d;
+  --danger-soft: rgb(244 63 94 / 0.12);
+  /* Code slabs stay dark in every theme. */
+  --code: rgb(12 17 43 / 0.92);
+  --scrim: rgb(19 27 68 / 0.4);
+  --nav-bg: rgb(255 255 255 / 0.55);
+  --glass: rgb(255 255 255 / 0.72);
+  --glass-border: rgb(23 31 77 / 0.12);
+  --glass-dark: rgb(255 255 255 / 0.96);
+  --selection-bg: rgb(91 75 255 / 0.2);
+  --selection-fg: #101636;
+  --shadow-color: 43 52 110;
+  --page-from: #e9f1ff;
+  --page-mid: #e6e9ff;
+  --page-to: #efe8ff;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #26307a;
+  --elevated: rgb(9 13 38 / 0.6);
+  --surface: rgb(255 255 255 / 0.08);
+  --surface-2: rgb(255 255 255 / 0.14);
+  --ink: #f2f6ff;
+  --ink-2: #dde6ff;
+  --ink-3: #c4d1ee;
+  --prose: #dfe7fb;
+  --muted: #bcc9e6;
+  --faint: #aebddc;
+  --line: rgb(255 255 255 / 0.14);
+  --line-strong: rgb(255 255 255 / 0.26);
+  --brand: #5b4bff;
+  --brand-hover: #6d5fff;
+  --on-brand: #ffffff;
+  --accent: #c3d8ff;
+  --accent-hover: #ffffff;
+  --accent-soft: rgb(255 255 255 / 0.12);
+  --tip: #7fe9b6;
+  --tip-soft: rgb(16 185 129 / 0.2);
+  --warn: #f8d78f;
+  --warn-soft: rgb(245 158 11 / 0.2);
+  --danger: #ffdbe3;
+  --danger-soft: rgb(244 63 94 / 0.22);
+  --code: rgb(5 8 26 / 0.8);
+  --scrim: rgb(8 11 30 / 0.68);
+  --nav-bg: rgb(255 255 255 / 0.08);
+  --glass: rgb(11 15 44 / 0.55);
+  --glass-border: rgb(255 255 255 / 0.14);
+  --glass-dark: rgb(15 22 58 / 0.72);
+  --selection-bg: rgb(255 255 255 / 0.28);
+  --selection-fg: #ffffff;
+  --shadow-color: 3 5 20;
+  --page-from: #1d2f78;
+  --page-mid: #27277f;
+  --page-to: #33217a;
+}
+
+@theme inline {
+  /* Extra-wide tier: the article's share rail only joins the grid once the shell
+     can hold its 64px column beside a 720px prose column and a 240px TOC. */
+  --breakpoint-3xl: 112rem;
+
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Anta', 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --color-bg: var(--bg);
+  --color-elevated: var(--elevated);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-prose: var(--prose);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-on-brand: var(--on-brand);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-tip: var(--tip);
+  --color-tip-soft: var(--tip-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-code: var(--code);
+  --color-scrim: var(--scrim);
+
+  --radius-control: 12px;
+  --radius-card: 20px;
+  --radius-media: 22px;
+  --radius-dialog: 28px;
+
+  --shadow-card: 0 24px 60px -34px rgb(var(--shadow-color) / 0.9), inset 0 1px 0 rgb(255 255 255 / 0.1);
+  --shadow-pop: 0 40px 90px -30px rgb(var(--shadow-color) / 0.95), inset 0 1px 0 rgb(255 255 255 / 0.12);
+  --shadow-nav: 0 24px 60px -28px rgb(var(--shadow-color) / 0.9);
+  --shadow-player: 0 -10px 40px -18px rgb(var(--shadow-color) / 0.7);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --animate-fade-up: fade-up 0.6s var(--ease-out-soft) both;
+  --animate-pulse-dot: pulse-dot 1.6s ease-in-out infinite;
+  --animate-eq: eq 0.9s ease-in-out infinite alternate;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+  @keyframes eq {
+    from { transform: scaleY(0.3); }
+    to { transform: scaleY(1); }
+  }
+}
+
+/* Motion durations (plain vars; Tailwind has no duration namespace). Mirrored in src/lib/motion.ts. */
+:root {
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 450ms;
+  --dur-slower: 900ms;
+}
+
+/*
+  States the style guide can force with data-force="hover|active|focus", so
+  every state of a component is visible at once. Real pointer/keyboard
+  behaviour is unchanged.
+*/
+@custom-variant hover {
+  @media (hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+  &[data-force~='hover'] {
+    @slot;
+  }
+}
+@custom-variant active (&:active, &[data-force~='active']);
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 96px;
+  }
+  body {
+    background-color: transparent;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss01' 1;
+    min-height: 100vh;
+  }
+  /*
+    The Aclevo canvas: blue at the top-left into indigo, with soft glows. It
+    lives on a fixed layer instead of `background-attachment: fixed`, which
+    repaints the gradient on every scroll frame and is unreliable on iOS. One
+    promoted layer, painted once.
+  */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(42rem 32rem at 84% 4%, rgb(255 255 255 / 0.22), transparent 62%),
+      radial-gradient(36rem 28rem at 2% 62%, rgb(191 219 254 / 0.26), transparent 66%),
+      radial-gradient(34rem 34rem at 62% 104%, rgb(129 140 248 / 0.4), transparent 70%),
+      linear-gradient(135deg, var(--page-from) 0%, var(--page-mid) 50%, var(--page-to) 100%);
+    background-repeat: no-repeat;
+  }
+  ::selection {
+    background: var(--selection-bg);
+    color: var(--selection-fg);
+  }
+  :focus-visible,
+  [data-force~='focus'] {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  /* Room for the sticky podcast mini player. */
+  body[data-player='open'] {
+    padding-bottom: 84px;
+  }
+}
+
+/*
+  The panel: every large surface on aclevo.com (nav, hero, cards, footer) is
+  a blurred translucent slab with a white hairline. `glass` is the big one,
+  `glass-soft` the lighter inner panel.
+*/
+/*
+  The shell: one measure and one gutter for the nav, the page column, the
+  footer and the player bar, so their edges line up at every width. It is 72rem
+  (1152px) from 1168px up, then 70% of the viewport. No breakpoint in between,
+  so the column never snaps to a new width mid-layout.
+*/
+@layer components {
+  /*
+    Surfaces that stay dark in both themes (player, code slabs, the newsletter
+    band) pin the dark palette for their subtree, so token-based children keep
+    working without a second set of component styles.
+  */
+  .on-dark {
+    color-scheme: dark;
+    --ink: #f5f8ff;
+    --ink-2: #e4ecff;
+    --ink-3: #cfdcf7;
+    --prose: #e8efff;
+    --muted: #cbd9f5;
+    --faint: #b4c5e7;
+    --line: rgb(255 255 255 / 0.16);
+    --line-strong: rgb(255 255 255 / 0.3);
+    --surface: rgb(255 255 255 / 0.1);
+    --surface-2: rgb(255 255 255 / 0.17);
+    --accent: #d3e3ff;
+    --accent-hover: #ffffff;
+    --accent-soft: rgb(255 255 255 / 0.14);
+  }
+
+  /*
+    The inner gutter of a glass panel. Panels used to choose their own inner
+    padding (20/32/40px), so the article headline, its cover and its prose each
+    started at a different left edge. Same two steps everywhere now.
+  */
+  .panel-gutter {
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 40rem) {
+    .panel-gutter {
+      padding-inline: 2rem;
+    }
+  }
+
+  .content-shell {
+    margin-inline: auto;
+    /* clamp(72rem, 70vw, 100%), written as min/max so it never overflows: full
+       width on narrow screens, never below 1152px, 70vw above 1646px. */
+    width: min(100%, max(72rem, 70vw));
+    /* The inner gutter, at the same steps the panels used to add themselves
+       (px-4 / sm:px-6 / lg:px-8), so every shell edge is also a panel edge. */
+    padding-inline: 1rem;
+  }
+  @media (min-width: 40rem) {
+    .content-shell {
+      padding-inline: 1.5rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    .content-shell {
+      padding-inline: 2rem;
+    }
+  }
+}
+
+@utility glass {
+  background-color: var(--glass);
+  border: 1px solid var(--glass-border);
+  /* 22px reads the same as 28px on a gradient, for less per-frame blur. */
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  box-shadow:
+    0 32px 80px -44px rgb(var(--shadow-color) / 0.95),
+    inset 0 1px 0 rgb(255 255 255 / 0.14);
+}
+
+@utility glass-soft {
+  background-color: rgb(255 255 255 / 0.08);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+}
+
+@utility glass-dark {
+  background-color: var(--glass-dark);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+}
+
+/* Animated underline for titles: grows from the left on hover of the link or its .group. */
+@utility title-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% var(--ul, 1.5px);
+  transition: background-size 0.45s var(--ease-out-soft);
+  .group:hover &,
+  .group:focus-visible &,
+  .group[data-force~='hover'] &,
+  &:hover {
+    background-size: 100% var(--ul, 1.5px);
+  }
+}
+
+/* Image that zooms slowly when its .group is hovered. Parent must clip. */
+@utility zoom-media {
+  transition: transform 0.9s var(--ease-out-soft);
+  .group:hover &,
+  .group[data-force~='hover'] & {
+    transform: scale(1.045);
+  }
+}
+
+/* Grows an inline link's tap target to >= 40px tall without moving the layout. */
+@utility hit-y {
+  display: inline-block;
+  padding-block: 11px;
+  margin-block: -11px;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Long-form article text. */
+.prose-body p {
+  font-size: 18px;
+  line-height: 1.78;
+  color: var(--prose);
+}
+.prose-body strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+.prose-body :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--surface-2);
+  border-radius: 6px;
+  padding: 0.12em 0.4em;
+}
+.prose-body a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Range input used by the players: a thin track, the fill is a background gradient. */
+.range {
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.range::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgb(91 75 255 / 0.6);
+}
+.range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

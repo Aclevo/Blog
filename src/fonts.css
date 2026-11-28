@@ -1,0 +1,32 @@
+/*
+  Self-hosted faces, latin subset. One file per family: Manrope ships as a
+  variable font, so a single 24 KB request covers 200–800.
+
+  Previously these came from a render-blocking Google Fonts stylesheet plus two
+  extra origins. Keeping them here removes that request, the third-party
+  privacy dependency and the swap flash on the display type (they are
+  preloaded in index.html).
+*/
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/Manrope-var.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Anta';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/Anta-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/JetBrainsMono-400.woff2') format('woff2');
+}

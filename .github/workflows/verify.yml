@@ -1,0 +1,36 @@
+name: verify
+
+# Every check the project has, on every push and pull request:
+# content build, typecheck, tests, token contrast, production build, and the
+# rendered-text + geometry audits against the built client. The same command a
+# person runs locally is `bun run verify` (scripts/verify.mjs).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      # The audits drive headless Chromium themselves, so CI installs one and
+      # points CHROME_PATH at it (the scripts default to `chromium` on PATH).
+      - name: Install Chromium for the audits
+        run: |
+          bunx playwright install --with-deps chromium
+          CHROME=$(find "$HOME/.cache/ms-playwright" -type f -name chrome | head -n 1)
+          test -n "$CHROME"
+          echo "CHROME_PATH=$CHROME" >> "$GITHUB_ENV"
+
+      - name: Verify
+        run: bun run verify
