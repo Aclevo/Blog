@@ -97,10 +97,14 @@ function ArticleView({ post }: { post: Post }) {
             <div className="absolute -top-32 left-1/2 size-[26rem] -translate-x-1/2 rounded-full bg-surface blur-3xl" />
           </div>
         <header className="panel-gutter relative mx-auto max-w-[880px] pt-9 pb-2 text-center sm:pt-12">
-          <motion.div {...rise(0)} className="flex items-center justify-center gap-3">
-            <Eyebrow to={topicHref(post.category)}>{categoryLabel(post.category)}</Eyebrow>
-            <span className="size-1 rounded-full bg-line-strong" />
-            <span className="text-[13.5px] text-muted">{readLabel(post)}</span>
+          <motion.div {...rise(0)} className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 sm:gap-x-3">
+            <Eyebrow to={topicHref(post.category)} className="whitespace-nowrap">
+              {categoryLabel(post.category)}
+            </Eyebrow>
+            <span className="inline-flex items-center gap-2 whitespace-nowrap sm:gap-3">
+              <span className="size-1 rounded-full bg-line-strong" />
+              <span className="text-[13.5px] text-muted">{readLabel(post)}</span>
+            </span>
           </motion.div>
           <motion.h1 {...rise(1)} className="mt-4 text-[32px] leading-[1.1] font-bold tracking-[-0.025em] text-balance sm:text-[48px] sm:leading-[1.06]">
             {post.title}
@@ -130,14 +134,16 @@ function ArticleView({ post }: { post: Post }) {
           )}
           {resume.offer && (
             <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-6 flex justify-center">
-              <div className="inline-flex items-center gap-1 rounded-full bg-accent-soft py-1 pr-1 pl-4 text-[14px] text-ink-2">
-                You were {Math.round(resume.resumeAt * 100)}% through this.
-                <button type="button" onClick={resume.resume} className="inline-flex min-h-9 items-center gap-1 rounded-full px-3 font-bold text-accent hover:bg-bg/60">
-                  Continue <ArrowDown className="size-3.5" />
-                </button>
-                <button type="button" onClick={resume.dismiss} className="min-h-9 rounded-full px-3 text-muted hover:bg-bg/60" aria-label="Start from the top">
-                  Start over
-                </button>
+              <div className="flex w-full flex-col items-center gap-1 rounded-[1.4rem] bg-accent-soft px-3 py-2 text-center text-[14px] text-ink-2 min-[400px]:w-auto min-[400px]:flex-row min-[400px]:rounded-full min-[400px]:py-1 min-[400px]:pr-1 min-[400px]:pl-4 min-[400px]:text-left">
+                <span>You were {Math.round(resume.resumeAt * 100)}% through this.</span>
+                <div className="flex items-center gap-1">
+                  <button type="button" onClick={resume.resume} className="inline-flex min-h-9 items-center gap-1 rounded-full px-3 font-bold text-accent hover:bg-bg/60">
+                    Continue <ArrowDown className="size-3.5" />
+                  </button>
+                  <button type="button" onClick={resume.dismiss} className="min-h-9 rounded-full px-3 text-muted hover:bg-bg/60" aria-label="Start from the top">
+                    Start over
+                  </button>
+                </div>
               </div>
             </motion.div>
           )}
