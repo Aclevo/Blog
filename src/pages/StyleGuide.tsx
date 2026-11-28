@@ -7,9 +7,7 @@ import { BookmarkButton } from '../components/BookmarkButton'
 import { Cover } from '../components/Cover'
 import { Dialog } from '../components/Dialog'
 import { NewsletterBand } from '../components/Newsletter'
-import { EpisodeRow, Equalizer, PlayButton } from '../components/Podcast'
 import { Byline, PostCard, PostListItem, PostRow } from '../components/PostCard'
-import { ResourceCard, ResourceDownload } from '../components/Resource'
 import { ThemeToggle } from '../components/ThemeToggle'
 import { Toc } from '../components/Toc'
 import {
@@ -36,7 +34,7 @@ import {
   Tabs,
   type ButtonVariant,
 } from '../components/ui'
-import { EPISODES, POSTS, RESOURCES, type Block, type Post, type Resource } from '../data'
+import { POSTS, type Block, type Post } from '../data'
 import { cx } from '../lib/cx'
 import { useMeta } from '../lib/meta'
 import { DUR, EASE_IN_OUT, EASE_OUT } from '../lib/motion'
@@ -70,8 +68,6 @@ const SECTIONS = [
   ['feedback', 'Feedback & states'],
   ['navigation', 'Pagination'],
   ['overlays', 'Dialogs & toasts'],
-  ['resources', 'Resources'],
-  ['podcast', 'Podcast'],
   ['bands', 'Bands'],
 ] as const
 
@@ -107,7 +103,7 @@ const TYPE: { name: string; spec: string; cls: string; sample: string }[] = [
   { name: 'Topic display', spec: '56 / 1.04 · 700 · -0.03em', cls: 'text-[56px] leading-[1.04] font-bold tracking-[-0.03em]', sample: 'Marketing' },
   { name: 'Article title', spec: '48 / 1.06 · 700 · -0.025em', cls: 'text-[48px] leading-[1.06] font-bold tracking-[-0.025em]', sample: 'Humans with AI' },
   { name: 'Page title', spec: '46 / 1.08 · 700 · -0.025em', cls: 'text-[46px] leading-[1.08] font-bold tracking-[-0.025em]', sample: 'Resources' },
-  { name: 'Hero headline', spec: '45 / 1.04 · 700 · -0.012em', cls: 'text-[45px] leading-[1.04] font-bold tracking-[-0.012em]', sample: 'The future of marketing' },
+  { name: 'Hero headline', spec: '45 / 1.04 · 700 · -0.012em', cls: 'text-[45px] leading-[1.04] font-bold tracking-[-0.012em]', sample: 'The future within' },
   { name: 'Article h2', spec: '30 / 1.2 · 700 · -0.02em', cls: 'text-[30px] leading-[1.2] font-bold tracking-[-0.02em]', sample: 'Start with tokens' },
   { name: 'Section heading', spec: '24 / 1.25 · 600 · -0.01em', cls: 'text-[24px] leading-tight font-semibold tracking-[-0.01em]', sample: 'Featured Posts' },
   { name: 'Card title (lg)', spec: '24 / 1.22 · 700', cls: 'text-[24px] leading-[1.22] font-bold tracking-[-0.01em]', sample: 'Design systems at scale' },
@@ -116,7 +112,7 @@ const TYPE: { name: string; spec: string; cls: string; sample: string }[] = [
   { name: 'Prose', spec: '18 / 1.75 · 400 · prose', cls: 'text-[18px] leading-[1.75] text-prose', sample: 'Start small, measure honestly, and write it down.' },
   { name: 'Rail title', spec: '16.5 / 1.36 · 600', cls: 'text-[16.5px] leading-[1.36] font-semibold', sample: "Here's how marketers are using AI" },
   { name: 'UI body', spec: '15.5 / 1.6 · 400–600', cls: 'text-[15.5px] leading-[1.6]', sample: 'Pick your newsletters. Free, and one click to unsubscribe.' },
-  { name: 'Small', spec: '14 / 1.5 · 400–600', cls: 'text-[14px]', sample: 'Jessica Martinez  2/15/26' },
+  { name: 'Small', spec: '14 / 1.5 · 400–600', cls: 'text-[14px]', sample: 'TheOceanBreeze  3/22/17' },
   { name: 'Meta', spec: '13.5 / 1.4 · 400 · muted', cls: 'text-[13.5px] text-muted', sample: 'Google Sheets · 48K downloads' },
   { name: 'Eyebrow', spec: '12 · 700 · +0.08em · caps', cls: 'text-[12px] font-bold tracking-[0.08em] text-accent uppercase', sample: 'Marketing' },
   { name: 'Mono', spec: 'JetBrains Mono 13.5 / 1.7', cls: 'font-mono text-[13.5px] leading-[1.7]', sample: '--color-accent: #0b6cf2;' },
@@ -449,19 +445,16 @@ const VARIANTS: ButtonVariant[] = ['primary', 'secondary', 'ghost', 'danger']
   for a real archive must not break the style guide.
 */
 const at = (i: number): Post => POSTS[i] ?? POSTS[0]
-const podcastSample = (): Post => POSTS.find((p) => p.section === 'podcasts') ?? POSTS[0]
 
 function Components() {
   const { toast } = useUi()
   const { page, hrefFor } = useListParams()
   const [dialog, setDialog] = useState(false)
-  const [sampleDownload, setSampleDownload] = useState<Resource | null>(null)
   const [tab, setTab] = useState<string | null>(null)
   const [chips, setChips] = useState<string[]>(['AI'])
   const [check, setCheck] = useState(true)
   const [email, setEmail] = useState('')
   const sample = at(0)
-  const podcastPost = podcastSample()
 
   return (
     <>
@@ -628,7 +621,7 @@ function Components() {
                 <span className="text-[13px] text-muted">compact</span>
               </div>
               <Checkbox checked={check} onChange={setCheck}>
-                Also send me The Hub
+                Also send me the newsletter
               </Checkbox>
               <Checkbox checked={!check} onChange={(v) => setCheck(!v)}>
                 Unchecked state
@@ -713,11 +706,11 @@ function Components() {
       <Section id="identity" title="Eyebrow, avatar, headings" notes={<p><code>Eyebrow</code> is the uppercase category label (a link to its topic). <code>Avatar</code> shows the author’s photo or tinted initials. <code>SectionHeading</code> is the 2px ink rule with an optional action such as <code>ArrowLink</code>. <code>Kbd</code> shows a key.</p>}>
         <Specimen label="Eyebrow · Avatar · Kbd">
           <div className="flex flex-wrap items-center gap-6">
-            <Eyebrow to="/topics/marketing">Marketing</Eyebrow>
+            <Eyebrow to="/topics/games">Games</Eyebrow>
             <Eyebrow>Static eyebrow</Eyebrow>
-            <Avatar authorId="jessica-martinez" size={56} />
-            <Avatar authorId="lipsa-das" size={44} />
-            <Avatar authorId="jay-fuchs" size={32} />
+            <Avatar authorId="theoceanbreeze" size={56} />
+            <Avatar authorId="officialtcgmatt" size={44} />
+            <Avatar authorId="jparchive" size={32} />
             <span className="flex items-center gap-1.5 text-[13px] text-muted">
               <Kbd>⌘</Kbd>
               <Kbd>K</Kbd> search
@@ -755,8 +748,8 @@ function Components() {
               <PostCard post={at(1)} />
             </div>
           </Specimen>
-          <Specimen label="PostCard · podcast" pad={false} className="p-4 ring-0">
-            <PostCard post={podcastPost} />
+          <Specimen label="PostCard · third story" pad={false} className="p-4 ring-0">
+            <PostCard post={at(2)} />
           </Specimen>
         </div>
         <Specimen label="PostCard · lg">
@@ -856,30 +849,6 @@ function Components() {
             </div>
           </div>
         </Dialog>
-      </Section>
-
-      <Section id="resources" title="Resources" notes={<p><code>ResourceCard</code> shows a downloadable: type badge, format, downloads and the download button (it switches to “Download again” once downloaded). <code>ResourceDownload</code> is a demo form: the sample file is public and the dialog links it directly, so nothing is actually gated; the form POSTs to the Worker and remembers details only in this browser. No email is sent.</p>}>
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {RESOURCES.slice(0, 3).map((r) => (
-            <ResourceCard key={r.id} resource={r} onDownload={setSampleDownload} />
-          ))}
-        </div>
-        <ResourceDownload resource={sampleDownload} onClose={() => setSampleDownload(null)} />
-      </Section>
-
-      <Section id="podcast" title="Podcast" notes={<p><code>PlayButton</code> and <code>EpisodeRow</code> drive the global player; <code>MiniPlayer</code> docks at the bottom and keeps its preview clock across pages. No audio file ships, so every playback surface is labelled a preview. <code>Equalizer</code> marks what is running.</p>}>
-        <Specimen label="PlayButton sizes · Equalizer">
-          <div className="flex items-center gap-4">
-            <PlayButton episode={EPISODES[1]} size="sm" />
-            <PlayButton episode={EPISODES[1]} size="md" />
-            <PlayButton episode={EPISODES[1]} size="lg" />
-            <Equalizer className="text-accent" />
-          </div>
-        </Specimen>
-        <Specimen label="EpisodeRow" pad={false} className="px-5">
-          <EpisodeRow episode={EPISODES[0]} showName />
-          <EpisodeRow episode={EPISODES[8]} showName />
-        </Specimen>
       </Section>
 
       <Section id="bands" title="Bands" notes={<p>The newsletter band: the one full-bleed brand moment per page. It posts to <code>/api/subscribe</code> and swaps to a confirmation.</p>}>

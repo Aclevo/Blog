@@ -1,7 +1,7 @@
 /*
   Search has to reach the prose, not just the card: the archive's long posts are
   where a reader's word usually lives, and a result should show the sentence it
-  matched. These tests run against the real 30-post corpus, so a regression in
+  matched. These tests run against the real 25-post archive, so a regression in
   the index (a block type dropped, HTML instead of text) fails here rather than
   in front of a reader.
 */
@@ -81,7 +81,7 @@ describe('full-text search', () => {
   })
 
   test('terms still match topics, tags, authors and the dek', () => {
-    expect(searchPosts(POSTS, 'Jessica Martinez').length).toBeGreaterThan(0)
+    expect(searchPosts(POSTS, 'TheOceanBreeze').length).toBeGreaterThan(0)
     expect(searchPosts(POSTS, 'privacy').length).toBeGreaterThan(0)
     expect(searchTerms('  Two  Words ')).toEqual(['two', 'words'])
   })

@@ -11,17 +11,12 @@ import {
   categoryById,
   categoryLabel,
   CATEGORIES,
-  episodesOf,
-  hasPlayableAudio,
   RETIRED_TOPICS,
   RETIRED_TAGS,
   POSTS,
   postBySlug,
   PHOTOS,
-  resourceById,
   shareImageFor,
-  SHOWS,
-  showById,
   SITE,
   tagFromSlug,
   allTags,
@@ -88,43 +83,6 @@ app.post('/api/subscribe', async (c) => {
 })
 
 // ---------------------------------------------------------------------------
-// Public demo downloads. The lead form validates input but does not save it.
-// For private resources, use Sites auth and owner-scoped storage; an encoded
-// resource id or expiry is not an authorization credential.
-// ---------------------------------------------------------------------------
-app.post('/api/resources/:id/download', async (c) => {
-  const resource = resourceById(c.req.param('id'))
-  if (!resource) return c.json({ error: 'That resource does not exist.' }, 404)
-  type Body = { name?: unknown; email?: unknown; role?: unknown; optIn?: unknown }
-  const body = await c.req.json<Body>().catch(() => null)
-  if (!body || typeof body !== 'object') return c.json({ error: 'Send a JSON body.' }, 400)
-  const name = typeof body.name === 'string' ? body.name.trim() : ''
-  const email = typeof body?.email === 'string' ? body.email.trim() : ''
-  if (!name || name.length > 120) return c.json({ error: 'Tell us your name.', field: 'name' }, 400)
-  if (!EMAIL.test(email) || email.length > 254) return c.json({ error: 'Enter a valid email address.', field: 'email' }, 400)
-  return c.json({ ok: true, demo: true, url: `/api/resources/${resource.id}/file`, filename: resource.file.name })
-})
-
-// The sample file is public on purpose. The form on /resources is a demo that
-// stores nothing server-side, so this route has no gate to bypass and the UI
-// says so. A real gate needs Sites auth plus R2, with the owner checked here.
-app.get('/api/resources/:id/file', (c) => {
-  const resource = resourceById(c.req.param('id'))
-  if (!resource) return c.json({ error: 'That resource does not exist.' }, 404)
-  const isText = resource.file.mime === 'text/markdown'
-  const body = isText
-    ? [`# ${resource.title}`, '', resource.description, '', ...resource.outline.map((l) => `- ${l}`), '', `From ${SITE.name}.`].join('\n')
-    : resource.outline.join('\n')
-  return new Response(body, {
-    headers: {
-      'content-type': `${resource.file.mime}; charset=utf-8`,
-      'content-disposition': `attachment; filename="${resource.file.name}"`,
-      'cache-control': 'private, no-store',
-    },
-  })
-})
-
-// ---------------------------------------------------------------------------
 // Feeds and sitemap
 // ---------------------------------------------------------------------------
 app.get('/rss.xml', (c) => {
@@ -162,65 +120,16 @@ ${posts
   return c.body(xml, 200, { 'content-type': 'application/rss+xml; charset=utf-8', 'cache-control': 'public, max-age=600' })
 })
 
-app.get('/feeds/:file', (c) => {
-  const origin = new URL(c.req.url).origin
-  const file = c.req.param('file')
-  const show = file.endsWith('.xml') ? showById(file.slice(0, -4)) : undefined
-  if (!show) return c.text('Unknown feed', 404)
-  const image = 'photo' in show.cover ? `${origin}${PHOTOS[show.cover.photo]}` : `${origin}${SITE.shareImage}`
-  /*
-    No episode has an `audio` URL, so this is not a podcast feed: the iTunes
-    namespace, `itunes:image` and per-item durations would promise directories
-    audio they cannot play. Until audio ships it stays a plain RSS list of the
-    episodes, saying so in the channel description; the podcast tags and
-    enclosures come back together when `hasPlayableAudio()` is true.
-  */
-  const playable = hasPlayableAudio()
-  const channel = playable
-    ? `<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
-<channel>
-<title>${esc(show.name)}</title>
-<link>${origin}/podcasts/${show.id}</link>
-<description>${esc(show.description)}</description>
-<language>en-us</language>
-<itunes:author>${esc(show.hosts.map((h) => authorById(h)?.name).join(' & '))}</itunes:author>
-<itunes:image href="${image}"/>`
-    : `<rss version="2.0">
-<channel>
-<title>${esc(show.name)}</title>
-<link>${origin}/podcasts/${show.id}</link>
-<description>${esc(show.description)} Audio is not published yet: this feed lists the episodes only.</description>
-<language>en-us</language>`
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
-${channel}
-${episodesOf(show.id)
-  .map(
-    (e) => `<item>
-<title>Ep. ${e.number}: ${esc(e.title)}</title>
-<guid isPermaLink="false">${e.id}</guid>
-<pubDate>${rfc822(e.date)}</pubDate>
-<description>${esc(e.description)}</description>${playable ? `\n<itunes:duration>${e.minutes * 60}</itunes:duration>\n<itunes:episode>${e.number}</itunes:episode>` : ''}${e.audio ? `\n<enclosure url="${esc(e.audio)}" type="audio/mpeg" length="0"/>` : ''}
-</item>`,
-  )
-  .join('\n')}
-</channel>
-</rss>`
-  return c.body(xml, 200, { 'content-type': 'application/rss+xml; charset=utf-8', 'cache-control': 'public, max-age=600' })
-})
-
 app.get('/sitemap.xml', (c) => {
   const origin = new URL(c.req.url).origin
   const latest = [...POSTS].sort(byDateDesc)[0].date
   const urls: [string, string?][] = [
     ['/', latest],
     ['/blog', latest],
-    ['/resources'],
-    ['/podcasts'],
     ['/newsletters'],
     ...POSTS.map((p): [string, string] => [`/blog/${p.slug}`, p.date]),
     ...CATEGORIES.map((x): [string] => [`/topics/${x.id}`]),
     ...allTags().map((t): [string] => [`/tags/${tagSlug(t)}`]),
-    ...SHOWS.map((s): [string, string] => [`/podcasts/${s.id}`, episodesOf(s.id)[0]?.date]),
     ...AUTHORS.map((a): [string] => [`/authors/${a.id}`]),
   ]
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -248,7 +157,7 @@ function metaFor(path: string): PageMeta | null {
   const [a, b, extra] = parts
   if (extra) return null
   if (!a) return { ...base, title: SITE.name }
-  const statics: Record<string, string> = { blog: 'Blog', resources: 'Free resources', podcasts: 'Podcasts', newsletters: 'Newsletters', saved: 'Saved posts', styleguide: 'Style guide' }
+  const statics: Record<string, string> = { blog: 'Blog', newsletters: 'Newsletter', saved: 'Saved posts', styleguide: 'Style guide' }
   if (!b) return statics[a] ? { ...base, title: statics[a] } : null
   if (a === 'blog') {
     const post = postBySlug(b)
@@ -261,10 +170,6 @@ function metaFor(path: string): PageMeta | null {
   if (a === 'tags') {
     const tag = tagFromSlug(b)
     return tag ? { ...base, title: `#${tag}` } : null
-  }
-  if (a === 'podcasts') {
-    const show = showById(b)
-    return show ? { ...base, title: `${show.name} podcast`, description: show.description, image: 'photo' in show.cover ? PHOTOS[show.cover.photo] : SITE.shareImage } : null
   }
   if (a === 'authors') {
     const author = authorById(b)

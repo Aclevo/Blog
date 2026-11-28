@@ -11,14 +11,6 @@ export function Footer() {
   const cols = [
     { title: 'Topics', links: CATEGORIES.map((c) => ({ to: topicHref(c.id), label: c.label })) },
     { title: 'Explore', links: [...SITE.nav, { to: '/saved', label: 'Saved posts' }] },
-    {
-      title: 'Company',
-      links: [
-        { to: '/authors/jessica-martinez', label: 'Our editors' },
-        { to: '/newsletters', label: 'Newsletters' },
-        { to: '/resources', label: 'Free templates' },
-      ],
-    },
   ]
   return (
     <footer className="content-shell mt-20 pb-6">
@@ -27,9 +19,12 @@ export function Footer() {
           <div>
             <Logo />
             <p className="mt-4 max-w-[320px] text-[15px] leading-relaxed text-muted">{SITE.tagline}</p>
+            <p className="mt-3 max-w-[320px] text-[14px] leading-relaxed text-faint">
+              An archive of the Aclevo community’s writing, 2017–2021.
+            </p>
             <div className="mt-5 flex flex-wrap gap-2">
               <Button size="sm" onClick={() => openNewsletter()} className="h-10">
-                Subscribe
+                Newsletter
               </Button>
               <Button size="sm" variant="secondary" onClick={openSearch} className="h-10">
                 Search
@@ -50,18 +45,33 @@ export function Footer() {
               </ul>
             </nav>
           ))}
+          <nav aria-label="Aclevo">
+            <p className="font-display text-[12.5px] tracking-[0.12em] text-ink uppercase">Aclevo</p>
+            <ul className="mt-3 space-y-0.5">
+              {SITE.links.map((l) => (
+                <li key={l.href}>
+                  <a
+                    href={l.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-10 items-center gap-1.5 text-[15px] text-muted transition-colors hover:text-ink"
+                  >
+                    {l.label === 'GitHub' && <GithubMark className="size-4" />}
+                    <span className="title-link">{l.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
         <div className="mt-10 flex flex-col gap-5 border-t border-line pt-6 text-[13.5px] text-muted sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p>
-              © {new Date().getFullYear()} {SITE.name}. All rights reserved.
+              © {new Date().getFullYear()} {SITE.name}. The posts remain the property of their authors.
             </p>
-            <p className="mt-1 text-[13px] text-faint">Innovating with open source.</p>
+            <p className="mt-1 text-[13px] text-faint">Aclevo is a community building open-source software together.</p>
           </div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-            <a href="https://github.com/Aclevo" target="_blank" rel="noreferrer" aria-label="Aclevo on GitHub" className="inline-flex min-h-10 items-center gap-1.5 hover:text-ink">
-              <GithubMark className="size-4" /> GitHub
-            </a>
             <a href="/rss.xml" className="inline-flex min-h-10 items-center gap-1.5 hover:text-ink">
               <Rss className="size-4" /> RSS
             </a>

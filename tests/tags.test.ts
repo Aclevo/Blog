@@ -1,9 +1,9 @@
 /*
   C9: the tag vocabulary.
 
-  The archive carried 75 near-duplicate tags, each with its own page. The
+  The archive carried 67 near-duplicate tags, each with its own page. The
   frontmatter keeps what the author wrote; the build applies `TAG_ALIASES`
-  (src/content/schema.ts), so the site serves 17 tags and the Worker 301s the
+  (src/content/schema.ts), so the site serves 7 tags and the Worker 301s the
   old tag URLs to the page that now lists the same posts.
 
   These tests read the real posts and ask the real Worker, so an alias that
@@ -48,7 +48,7 @@ describe('the tag vocabulary', () => {
     for (const { slug, tag } of raw) {
       expect(TAG_VOCABULARY, `${slug}: "${tag}" maps to "${canonicalTag(tag)}"`).toContain(canonicalTag(tag) as (typeof TAG_VOCABULARY)[number])
     }
-    // And the build actually applied them: 75 raw tags, 17 served.
+    // And the build actually applied them: 67 raw tags, 7 served.
     expect(allTags()).toHaveLength(TAG_VOCABULARY.length)
     expect(allTags().sort()).toEqual([...TAG_VOCABULARY].sort())
   })
@@ -73,12 +73,14 @@ describe('the tag vocabulary', () => {
     expect(canonicalTags(['brand', 'merger', 'aclevo'])).toEqual(['Brand', 'Aclevo'])
   })
 
-  test('no tag page is a dead end: archive concepts have more than one article', () => {
-    for (const tag of ['Aclevo', 'Blogging', 'Brand', 'Games', 'Privacy', 'Recipes', 'Software']) {
+  test('the broad archive topics group more than one article', () => {
+    for (const tag of ['Aclevo', 'Blogging', 'Games', 'Privacy', 'Recipes', 'Software']) {
       expect(postsWithTag(tag).length, `${tag} should group more than one post`).toBeGreaterThan(1)
     }
-    // The site's own five posts keep the editors' tags, which is why these are
-    // still one page each; the archive no longer adds any.
+    // `Brand` is the one single-article tag left: the merger post is the only
+    // place the archive used it, and the credibility pass removed the demo
+    // post that shared it.
+    expect(postsWithTag('Brand')).toHaveLength(1)
     expect(postsWithTag('Games').map((p) => p.slug).sort()).toEqual([
       'game-review-final-fantasy-xv-first-impressions',
       'maplestory-2-game-review',
@@ -138,7 +140,7 @@ describe('old tag URLs, as the Worker serves them', () => {
     expect((await get('/tags/not-a-tag')).status).toBe(404)
   })
 
-  test('the sitemap lists the 17 tag pages and none of the retired ones', async () => {
+  test('the sitemap lists the 7 tag pages and none of the retired ones', async () => {
     const xml = await (await get('/sitemap.xml')).text()
     expect(xml).toContain('<loc>https://example.test/tags/recipes</loc>')
     expect(xml).toContain('<loc>https://example.test/tags/software</loc>')

@@ -33,13 +33,11 @@ describe('archive provenance', () => {
   test('the archive is exactly the 25 posts published before 2022', () => {
     const archive = POSTS.filter(isArchivePost).map((p) => p.date).sort()
     expect(archive).toHaveLength(25)
-    expect(POSTS.length - archive.length).toBe(5)
+    expect(POSTS).toHaveLength(25)
     expect(archive[0]).toBe('2017-03-22')
     expect(archive[archive.length - 1]).toBe('2021-07-01')
-    // The rebuild's own posts are current, including the 2025 one.
     expect(ARCHIVE_CUTOFF).toBe('2022-01-01')
-    expect(isArchivePost(POSTS.find((p) => p.slug === 'campaign-launch-checklist')!)).toBe(false)
-    expect(POSTS.filter((p) => p.date >= ARCHIVE_CUTOFF)).toHaveLength(5)
+    expect(POSTS.filter((p) => p.date >= ARCHIVE_CUTOFF)).toHaveLength(0)
   })
 
   test('every archive article says so in the served HTML, and no current one does', async () => {

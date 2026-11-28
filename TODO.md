@@ -11,6 +11,21 @@ ranked backlog at the end of the file is unstarted proposals, not committed
 work. The hosting decision below is settled and **published to a preview** at
 https://aclevo-blog-pr1z8d-preview.freebuff.site; its publish path is verified
 against the live origin, and two items in its checklist are blocked on the owner.
+The preview still serves the build from before the credibility pass below; that
+pass is committed locally and was deliberately **not** deployed.
+
+## Credibility pass — 28 November 2026
+
+The marketing demo is gone. Removed: the five demo posts; the six fictional
+authors behind them; the four newsletter brands and their invented reader
+counts; the two invented podcasts and their 12 episodes; and the 12 resources
+with invented download counts. What remains is the 25-post archive, its four
+real bylines, the five real topics, and one clearly-labelled newsletter demo
+(the form saves nothing and no issue has ever been sent). `B1` is still waiting
+on a provider rather than pretending one exists.
+
+The notes below are the historical record of the build; where they describe
+those demo features, they describe the tree before this pass.
 
 ## Blog post hosting on Freebuff Sites — investigation and decision
 

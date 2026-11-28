@@ -84,7 +84,7 @@ describe('article JSON-LD', () => {
   })
 
   test('non-article routes carry no Article schema, including the 404', async () => {
-    for (const path of ['/', '/blog', '/topics/games', '/podcasts', '/blog/no-such-post']) {
+    for (const path of ['/', '/blog', '/topics/games', '/newsletters', '/blog/no-such-post']) {
       const { blocks } = await jsonLdFor(path)
       expect(blocks, `${path} should not emit JSON-LD`).toHaveLength(0)
     }

@@ -5,6 +5,10 @@ Generated 2026-11-28 by `bun run audit:links`
 Wayback Machine is slow and rate-limited. Regenerate it rather than trusting a
 stale copy.
 
+**Dated snapshot:** this run covered the 30 posts in the tree that morning. The
+five demo posts were removed in the credibility pass later that day, so the
+site now ships 25; regenerate before relying on the counts below.
+
 - 64 external links across 30 posts
 - 13 of them are Wayback-wrapped (0 wrap an original that still answers, 13 wrap one that does not, 0 malformed)
 - 15 links did not answer

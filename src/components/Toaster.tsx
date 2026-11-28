@@ -2,18 +2,15 @@ import { AnimatePresence, motion } from 'motion/react'
 import { X } from 'lucide-react'
 import { Link } from 'react-router'
 
-import { usePlayer } from '../lib/player'
 import { useUi } from '../lib/ui'
 
-/** Short confirmations ("Saved to your list"). Polite live region; sits above the mini player. */
+/** Short confirmations ("Saved to your list"). Polite live region. */
 export function Toaster() {
   const { toasts, dismissToast } = useUi()
-  const { episode } = usePlayer()
   return (
     <div
       aria-live="polite"
-      className="pointer-events-none fixed inset-x-0 z-[70] flex flex-col items-center gap-2 px-4 transition-[bottom] duration-300"
-      style={{ bottom: episode ? 100 : 24 }}
+      className="pointer-events-none fixed inset-x-0 bottom-6 z-[70] flex flex-col items-center gap-2 px-4"
     >
       <AnimatePresence initial={false}>
         {toasts.map((t) => (

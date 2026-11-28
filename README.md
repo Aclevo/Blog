@@ -1,20 +1,19 @@
 # Aclevo Blog
 
-Aclevo Blog: an editorial blog and media site. Home page with a large featured
-story and a "Featured Posts" rail, "Continue reading" for half-read articles
-(with minutes left), latest posts, browse by topic, a newsletter band and the
-latest podcast episodes; a paginated, filterable blog (category tabs, tag
-chips, sort and page all in the URL); article pages with read time, a reading
-progress bar, "resume where you left off", sticky table of contents, share
-rail, bookmarks, rich blocks, author box and related posts; topic
-(`/topics/:id`) and tag (`/tags/:tag`) landing pages; a Resources hub of
-downloadable templates and guides with type tabs and a sample download form;
-podcast pages (`/podcasts`, `/podcasts/:show`) with a sticky mini player that
-previews progress (no audio files ship, so every playback surface is labelled a
-preview); saved posts (`/saved`); author pages; Newsletters;
-a search palette (Ctrl/Cmd K or `/`) over titles, topics, tags, authors and full
-article text, with a highlighted snippet from the body; a light/dark theme
-toggle; a 404 page; and a live
+Aclevo Blog: the Aclevo community's archive, restored from the original
+WordPress site. It ships the 25 posts published between 2017 and 2021, with
+their original dates and bylines, and its own identity rather than a marketing
+demo. Home page with a featured story and rail, "Continue reading" for half-read
+articles (with minutes left), latest posts, browse by topic, an About Aclevo
+band and a clearly-labelled newsletter demo; a paginated, filterable blog
+(category tabs, tag chips, sort and page all in the URL); article pages with
+read time, a reading progress bar, "resume where you left off", sticky table of
+contents, share rail, bookmarks, rich blocks, author box, the archive note and
+related posts; topic (`/topics/:id`) and tag (`/tags/:tag`) landing pages;
+saved posts (`/saved`); the four real archive authors' pages; a newsletter page
+that says it is not live yet; a search palette (Ctrl/Cmd K or `/`) over titles,
+topics, tags, authors and full article text, with a highlighted snippet from the
+body; a light/dark theme toggle; a 404 page; and a live
 [style guide](/styleguide) (`/styleguide`, also linked in the footer).
 
 ## Run it
@@ -47,10 +46,10 @@ Frontmatter:
 ---
 title: "The headline"
 dek: "One-sentence summary, used on cards and in social cards."
-category: marketing       # games | software | privacy | company | kitchen | marketing | ai
-section: blog             # blog | resources | podcasts
-tags: [Design, UX]
-author: amy-rigby
+category: games           # games | software | privacy | company | kitchen
+section: blog             # blog
+tags: [Games, Software]
+author: theoceanbreeze
 date: 2026-01-12          # YYYY-MM-DD — a future date schedules the post
 draft: true               # optional: staged, never published
 cover:
@@ -83,10 +82,10 @@ Optional caption
 :::
 ```
 
-**Tags are a small vocabulary.** The archive's 75 one-off tags ("slushie
+**Tags are a small vocabulary.** The archive's 67 one-off tags ("slushie
 tutorial", "juice to slushie", "pacman package manager", …) made a page each
 with one article on it, so `TAG_ALIASES` in `src/content/schema.ts` maps them
-onto the 17 tags the site serves — `slushie tutorial` → `Recipes`,
+onto the 7 tags the site serves — `slushie tutorial` → `Recipes`,
 `pacman package manager` → `Software`, and so on. The build applies the alias
 (`scripts/build-content.ts`), so the frontmatter keeps what the author wrote
 while every page, feed, sitemap entry and JSON-LD `keywords` carries the merged
@@ -155,8 +154,7 @@ import is reproducible without the original server:
 5. Run `bun run import:wp` (or `WP_RESTORE=/path bun scripts/import-wordpress.ts`).
 
 What it does: converts each published post's Gutenberg HTML to Markdown with
-`scripts/wp-html.ts`, replaces every file in `content/posts/` **except** the five
-site posts (`RESOURCES`, `SHOWS` and `/podcasts` link to them), copies covers and
+`scripts/wp-html.ts`, replaces every file in `content/posts/`, copies covers and
 in-body images to `media/images/articles/`, writes the `MEDIA` registry to
 `src/content/media.generated.ts`, and lists every conversion warning plus any
 unreadable image in `$WP_RESTORE/import-report.md`.
@@ -191,9 +189,10 @@ Notes:
 
 ## Edit the rest
 
-- `src/data.ts` holds the site structure: name and nav, categories, authors,
-  newsletters, resources, shows and episodes. It re-exports `POSTS`, `PHOTOS`
-  and the post types from the content layer, so existing imports keep working.
+- `src/data.ts` holds the site structure: name, tagline and the real Aclevo
+  links, categories, the four archive authors, and the one newsletter
+  placeholder. It re-exports `POSTS`, `PHOTOS` and the post types from the
+  content layer, so existing imports keep working.
 - **Most read.** The rail under the 404 page reads `MOST_READ` in
   `src/data.ts`: post slugs in read order. It ships empty because the site has
   no analytics, and while it is empty the rail says "Start here" and shows
@@ -222,7 +221,7 @@ Notes:
   tinted shadows, motion durations, and Manrope with Anta for the wordmark
   and navigation. `:root` is the **light** palette and `[data-theme='dark']`
   replaces it; `.on-dark` pins the dark set for surfaces that stay dark in both
-  themes (player, code slabs, newsletter band). Components use the semantic
+  themes (code slabs, newsletter band). Components use the semantic
   tokens (`text-ink`, `bg-surface`, `border-line`) rather than literal whites,
   which is what makes one palette swap work. The theme toggle (header, mobile
   menu) is remembered in localStorage; until used, the OS setting applies.
@@ -239,36 +238,25 @@ Notes:
   Pagination), `Dialog` (the one overlay: Esc, scrim click, focus trap and
   restore, scroll lock), `Toaster`, `ThemeToggle`, `BookmarkButton`, `Cover`,
   `PostCard` (card, rail row, list item, byline), `PostGrid`, `Blocks`,
-  `Toc`, `ReadingProgress`, `ContinueReading`, `Resource` (card + public
-  sample download, with a demo form that gates nothing), `Podcast` (PlayButton, EpisodeRow, Equalizer,
-  MiniPlayer), `SearchOverlay`, `Newsletter`, `Nav`, `Footer`, `Reveal`.
+  `Toc`, `ReadingProgress`, `ContinueReading`, `SearchOverlay`, `Newsletter`,
+  `Nav`, `Footer`, `Reveal`.
 - `src/pages/` are the screens: `Home`, `Listing` (blog), `Article`, `Topic`
-  (topic and tag), `Resources`, `Podcasts` (index and show), `Saved`,
-  `Author`, `Newsletters`, `NotFound`, `StyleGuide`.
-- `src/lib/` holds the state: `storage.ts` (a tiny persisted store used for
-  theme, bookmarks, reading progress, the player and the download lead),
-  `player.ts` (global podcast player), `meta.ts` (per-route title and
-  share-card tags),   `params.ts` (`?page=` and filter URLs), `motion.ts`
+  (topic and tag), `Saved`, `Author`, `Newsletters`, `NotFound`, `StyleGuide`.
+- `src/lib/` holds the state:   `storage.ts` (a tiny persisted store used for
+  theme, bookmarks and reading progress), `meta.ts` (per-route title and
+  share-card tags), `params.ts` (`?page=` and filter URLs), `motion.ts`
   (motion tokens mirrored from the CSS), `search.ts` (full-text search over post
   bodies — AND across terms, title beats dek/tag/author beats body-only — plus
   the snippet window the palette highlights).
-- Resources and podcasts live in `src/data.ts` too (`RESOURCES`, `SHOWS`,
-  `EPISODES`). Episodes have no audio in this template, so the player runs a
-  clock; set `audio` on an episode and drive an `<audio>` element from
-  `lib/player.ts` for real playback. Listing page size is `PAGE_SIZE`.
+- Listing page size is `PAGE_SIZE`.
 - Motion uses `motion`: page transitions, staggered hero entrance, scroll
   reveals, animated filter grid, overlays. `prefers-reduced-motion` is
   respected.
 - `src/worker/index.ts` is the Cloudflare Worker:
-  - `POST /api/subscribe` validates `{ email, lists }` and acknowledges;
-    connect it to your email provider (key in Sites -> Secrets) or D1.
-  - `GET /api/resources/:id/file` is public and needs no form: files are
-    generated from each resource's outline and are not private. `POST
-    /api/resources/:id/download` is the demo form endpoint — it validates the
-    details, stores nothing and returns that same public URL; the dialog links
-    the file directly and says it needs no details. Details are remembered only
-    in this browser; no email is sent. For private downloads, use Sites auth and
-    R2 and check authorization before serving file contents.
+  - `POST /api/subscribe` validates `{ email, lists }` and acknowledges. The
+    site has no list or provider yet, so it stores nothing and sends nothing;
+    connect it to your email provider (key in Sites -> Secrets) or D1 when B1
+    is decided.
   - For an article URL it also writes the post itself into `#root`: the title,
     dek, byline, date and every body block, rendered by
     `src/worker/article-html.ts`. A crawler that does not run JavaScript, a text
@@ -276,9 +264,8 @@ Notes:
     `createRoot()` clears `#root` on first render, so the hydrated page replaces
     that markup rather than duplicating it. Only generated art covers need the
     bundle.
-  - `GET /rss.xml` (optionally `?topic=ai`), `/feeds/:show.xml` (episode
-    list; plain RSS with no enclosures until an episode has an `audio` URL,
-    then iTunes tags return with the audio), `/sitemap.xml` and `/robots.txt`.
+  - `GET /rss.xml` (optionally `?topic=games`), `/sitemap.xml` and
+    `/robots.txt`.
   - For every HTML page it rewrites the title, description and Open Graph /
     Twitter tags for that URL (article cover as the share image), injects
     `Article` JSON-LD for `/blog/<slug>` (`src/worker/jsonld.ts`, fields omitted

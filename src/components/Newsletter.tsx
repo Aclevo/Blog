@@ -10,6 +10,9 @@ import { Button, Check, Input } from './ui'
 
 type Status = 'idle' | 'loading' | 'done' | 'error'
 
+/** The one list the site has: a placeholder, not a running newsletter. */
+const DEFAULT_LIST = NEWSLETTERS[0]?.id ?? ''
+
 /** POSTs to the Worker's /api/subscribe. Shared by the modal and inline forms. */
 export function useSubscribe() {
   const [status, setStatus] = useState<Status>('idle')
@@ -45,7 +48,7 @@ export function NewsletterModal() {
 
 function ModalBody({ preselect, onClose }: { preselect?: string; onClose: () => void }) {
   const [email, setEmail] = useState('')
-  const [lists, setLists] = useState<string[]>(preselect ? [preselect] : ['the-hub'])
+  const [lists, setLists] = useState<string[]>(preselect ? [preselect] : DEFAULT_LIST ? [DEFAULT_LIST] : [])
   const { status, error, subscribe } = useSubscribe()
 
   const toggle = (id: string) => setLists((l) => (l.includes(id) ? l.filter((x) => x !== id) : [...l, id]))
@@ -82,9 +85,11 @@ function ModalBody({ preselect, onClose }: { preselect?: string; onClose: () => 
             <Mail className="size-6" />
           </span>
           <h2 id="newsletter-title" className="mt-5 text-[26px] leading-tight font-bold tracking-[-0.02em]">
-            Get the best of Aclevo Blog
+            Get Aclevo Blog by email
           </h2>
-          <p className="mt-2 text-[15.5px] leading-relaxed text-muted">Try the newsletter form. This demo does not save subscriptions or send email.</p>
+          <p className="mt-2 text-[15.5px] leading-relaxed text-muted">
+            There is no newsletter yet. This demo validates an address, saves no subscription and sends no email.
+          </p>
 
           <fieldset className="mt-6 space-y-2.5">
             <legend className="sr-only">Newsletters</legend>
@@ -153,9 +158,11 @@ export function NewsletterBand() {
       </svg>
       <div className="relative grid items-center gap-8 lg:grid-cols-[1.1fr_1fr]">
         <div>
-          <p className="font-display text-[12.5px] tracking-[0.12em] text-white/80 uppercase">The Hub newsletter</p>
-          <h2 className="mt-3 text-[29px] leading-[1.1] font-extrabold tracking-[-0.03em] sm:text-[36px]">Books, code and community notes, every Tuesday.</h2>
-          <p className="mt-3 max-w-[520px] text-[16px] leading-relaxed text-white/85">Join 412,000 readers who start their week with The Hub.</p>
+          <p className="font-display text-[12.5px] tracking-[0.12em] text-white/80 uppercase">Aclevo Blog newsletter</p>
+          <h2 className="mt-3 text-[29px] leading-[1.1] font-extrabold tracking-[-0.03em] sm:text-[36px]">A note when there is something worth sharing.</h2>
+          <p className="mt-3 max-w-[520px] text-[16px] leading-relaxed text-white/85">
+            No issues have been sent yet. This form is a demo: your address is not saved and no email is sent.
+          </p>
         </div>
         <AnimatePresence mode="wait" initial={false}>
           {status === 'done' ? (
@@ -171,7 +178,7 @@ export function NewsletterBand() {
               exit={{ opacity: 0, y: -6 }}
               onSubmit={(e) => {
                 e.preventDefault()
-                void subscribe(email, ['the-hub'])
+                if (DEFAULT_LIST) void subscribe(email, [DEFAULT_LIST])
               }}
             >
               <div className="flex flex-col gap-2.5 sm:flex-row">

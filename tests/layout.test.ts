@@ -32,10 +32,9 @@ describe('the shared shell', () => {
     expect(css).toMatch(/@media \(min-width: 64rem\) \{\s*\.content-shell \{\s*padding-inline: 2rem;/)
   })
 
-  test('is used by the nav, footer and player bar', () => {
+  test('is used by the nav and footer', () => {
     expect(read('src/components/Nav.tsx')).toContain('<header className="content-shell')
     expect(read('src/components/Footer.tsx')).toContain('<footer className="content-shell')
-    expect(read('src/components/Podcast.tsx')).toContain('className="content-shell flex h-[76px]')
   })
 
   test('does not use a fixed background (repaints every scroll frame, broken on iOS)', () => {
@@ -77,6 +76,6 @@ describe('the theme', () => {
 
   test('keeps a dark scope for surfaces that stay dark in both themes', () => {
     expect(css).toContain('.on-dark {')
-    expect(read('src/components/Podcast.tsx')).toContain('on-dark fixed inset-x-0 bottom-0')
+    expect(read('src/components/Newsletter.tsx')).toContain('on-dark relative overflow-hidden')
   })
 })

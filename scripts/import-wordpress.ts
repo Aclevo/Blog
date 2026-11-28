@@ -9,8 +9,8 @@
     bun scripts/import-wordpress.ts            # import
     bun scripts/import-wordpress.ts --dry-run  # report only, writes nothing
 
-  The nine placeholder blog posts are removed; the resource and podcast posts
-  are left alone because /resources and /podcasts link to them.
+  Every Markdown file in content/posts is replaced: the archive is the only
+  content the site ships.
 */
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
@@ -32,19 +32,6 @@ const IMAGES_DIR = join(ROOT, 'media/images/articles')
 const MEDIA_FILE = join(ROOT, 'src/content/media.generated.ts')
 const REPORT = join(RESTORE, 'import-report.md')
 const DRY = process.argv.includes('--dry-run')
-
-/**
-  The site's own posts. Everything else in content/posts came from the archive,
-  so the importer owns it: it replaces those files on every run and leaves
-  these five alone (`RESOURCES`, `SHOWS` and /podcasts link to them).
-*/
-const SITE_POSTS = [
-  'campaign-launch-checklist',
-  'cold-email-templates',
-  'prompt-library-for-marketers',
-  'loop-podcast-human-touch',
-  'support-is-the-new-marketing',
-]
 
 const dec = (s: string | undefined) => (s ? Buffer.from(s, 'base64').toString('utf8') : '')
 const rows = (file: string) =>
@@ -215,12 +202,11 @@ const published = posts
   .filter((p) => p.type === 'post' && p.status === 'publish')
   .sort((a, b) => b.date.localeCompare(a.date))
 
-// Idempotent: drop every previously imported file up front, keep the site's
-// own posts. Anything written below is the current archive.
+// Idempotent: drop every previously imported file up front. Anything written
+// below is the current archive.
 if (!DRY) {
   for (const file of readdirSync(POSTS_DIR)) {
     if (!file.endsWith('.md')) continue
-    if (SITE_POSTS.includes(file.replace(/\.md$/, ''))) continue
     rmSync(join(POSTS_DIR, file), { force: true })
   }
 }
@@ -284,7 +270,7 @@ for (const post of published) {
   /*
     Cover, in order: the featured image, an override for a post the archive has
     no image for, the post's own first in-body picture, and only then the
-    generated art. Only the site's own posts end up with art covers.
+    generated art when the archive has no usable image.
   */
   let coverLine = `  art: ${(Number(post.id) % 5) + 1}`
   let coverAlt: string = decodeEntities(post.title)

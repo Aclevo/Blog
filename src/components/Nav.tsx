@@ -121,9 +121,9 @@ export function Nav() {
             <Search className="size-[23px]" strokeWidth={1.9} />
           </IconButton>
           {/* Below sm the bar cannot hold the wordmark, search? and a labelled
-              CTA; the mobile menu carries a full-width Subscribe instead. */}
+              CTA; the mobile menu carries a full-width Newsletter button instead. */}
           <Button onClick={() => openNewsletter()} className="ml-1 max-sm:hidden">
-            Subscribe
+            Newsletter
           </Button>
           <IconButton label="Menu" aria-expanded={menu} onClick={() => setMenu(true)} className="lg:hidden">
             <Menu className="size-[22px]" />
@@ -165,7 +165,7 @@ export function Nav() {
           <ThemeToggle />
         </div>
         <Button size="lg" className="mt-auto w-full" onClick={() => openNewsletter()}>
-          Subscribe
+          Newsletter
         </Button>
       </Dialog>
     </header>

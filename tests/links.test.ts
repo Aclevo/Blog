@@ -11,9 +11,9 @@ import { describe, expect, test } from 'bun:test'
 
 import { bodyLinks, headingId, linkProblems, siteIndex } from '../src/content/links'
 import type { Post } from '../src/content/schema'
-import { AUTHORS, allTags, POSTS, SHOWS, slugify, tagSlug } from '../src/data'
+import { AUTHORS, allTags, POSTS, slugify, tagSlug } from '../src/data'
 
-const index = siteIndex(POSTS, { authors: AUTHORS.map((a) => a.id), shows: SHOWS.map((s) => s.id) })
+const index = siteIndex(POSTS, { authors: AUTHORS.map((a) => a.id) })
 
 /** A post whose body links to whatever is passed. */
 const withLinks = (links: string[]): Post => {
@@ -30,13 +30,12 @@ describe('internal links', () => {
   })
 
   test('every route family resolves when the target exists', () => {
-    const target = POSTS.find((p) => p.slug !== 'link-test')!
+    const target = POSTS.find((p) => p.body.some((b) => b.type === 'h2' || b.type === 'h3'))!
     const heading = target.body.flatMap((b) => (b.type === 'h2' || b.type === 'h3' ? [headingId(b.text)] : []))[0]
     const links = [
       '/',
       '/blog',
-      '/resources',
-      '/podcasts',
+      '/newsletters',
       '/styleguide',
       `/blog/${target.slug}`,
       `/blog/${target.slug}#${heading}`,
@@ -44,8 +43,6 @@ describe('internal links', () => {
       '/topics/design', // retired, still a 301
       `/tags/${tagSlug(allTags()[0])}`,
       `/authors/${AUTHORS[0].id}`,
-      `/podcasts/${SHOWS[0].id}`,
-      `/feeds/${SHOWS[0].id}.xml`,
       '/rss.xml',
       'https://example.com/elsewhere',
       'mailto:hello@example.com',
@@ -69,8 +66,8 @@ describe('internal links', () => {
       ['/topics/not-a-topic', /no topic "\/topics\/not-a-topic"/],
       ['/tags/not-a-tag', /no tag "\/tags\/not-a-tag"/],
       ['/authors/not-an-author', /no author "\/authors\/not-an-author"/],
-      ['/podcasts/not-a-show', /no show "\/podcasts\/not-a-show"/],
-      ['/feeds/not-a-show.xml', /no show feed/],
+      ['/resources', /is not a route on this site/],
+      ['/podcasts', /is not a route on this site/],
       ['/nonsense/route', /is not a route on this site/],
       ['blog/relative-path', /internal links must start with \//],
       ['/blog/x#nope', /no post at "\/blog\/x"/],
@@ -93,11 +90,11 @@ describe('internal links', () => {
     const body: Post['body'] = [
       { type: 'p', text: 'See [the plan](/resources).' },
       { type: 'list', items: ['[one](/blog)'] },
-      { type: 'callout', tone: 'tip', title: 'Tip', text: 'Read [two](/podcasts).' },
+      { type: 'callout', tone: 'tip', title: 'Tip', text: 'Read [two](/newsletters).' },
       { type: 'code', lang: 'ts', code: 'const x = "[three](/nope)"' },
       { type: 'quote', text: '[four](/nope)' },
     ]
-    expect(bodyLinks({ ...post, body })).toEqual(['/resources', '/blog', '/podcasts'])
+    expect(bodyLinks({ ...post, body })).toEqual(['/resources', '/blog', '/newsletters'])
   })
 
   test('heading ids match the renderer’s slugify', () => {

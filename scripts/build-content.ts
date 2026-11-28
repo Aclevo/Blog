@@ -13,7 +13,7 @@ import { linkProblems, siteIndex } from '../src/content/links'
 import { parsePost } from '../src/content/parse'
 import { isPublished, today } from '../src/content/publish'
 import { canonicalTags, type Post } from '../src/content/schema'
-import { AUTHORS, SHOWS } from '../src/data'
+import { AUTHORS } from '../src/data'
 
 const root = new URL('../', import.meta.url).pathname
 const contentDir = join(root, 'content/posts')
@@ -58,13 +58,10 @@ if (heroes.length > 1) throw new Error(`only one post can set hero: true (found 
   Internal links must resolve to a route the site actually serves. Drafts and
   scheduled posts are checked too (their own links still have to be right), but
   they are not link targets: the site has no route for them yet, so a link to a
-  draft is reported like any other dead link. Authors and shows come from the
-  site directory, because those pages exist even without a post of their own.
+  draft is reported like any other dead link. Authors come from the site
+  directory, because those pages exist even without a post of their own.
 */
-const broken = linkProblems(
-  posts,
-  siteIndex(published, { authors: AUTHORS.map((a) => a.id), shows: SHOWS.map((s) => s.id) }),
-)
+const broken = linkProblems(posts, siteIndex(published, { authors: AUTHORS.map((a) => a.id) }))
 if (broken.length) {
   throw new Error(
     `${broken.length} broken internal link${broken.length === 1 ? '' : 's'}:\n` +

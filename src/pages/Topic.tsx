@@ -1,13 +1,10 @@
 import { motion } from 'motion/react'
 import { Hash, Rss } from 'lucide-react'
-import { useState } from 'react'
 import { useParams } from 'react-router'
 
 import { Cover } from '../components/Cover'
 import { PostCard } from '../components/PostCard'
 import { PostGrid } from '../components/PostGrid'
-import { Reveal } from '../components/Reveal'
-import { ResourceCard, ResourceDownload } from '../components/Resource'
 import { Avatar, Badge, ChipLink, Container, Pagination, SectionHeading } from '../components/ui'
 import {
   CATEGORIES,
@@ -15,19 +12,17 @@ import {
   paginate,
   postsInCategory,
   postsWithTag,
-  RESOURCES,
   tagFromSlug,
   tagHref,
   topicHref,
   type Post,
-  type Resource,
 } from '../data'
 import { useMeta } from '../lib/meta'
 import { rise } from '../lib/motion'
 import { useListParams } from '../lib/params'
 import { NotFound } from './NotFound'
 
-const TOPIC_ART: Record<string, number> = { marketing: 2, sales: 4, ai: 3, design: 1, service: 5 }
+const TOPIC_ART: Record<string, number> = { games: 1, software: 2, privacy: 3, company: 4, kitchen: 5 }
 
 /** Landing page for a category (/topics/:id) or a tag (/tags/:tag). */
 export function Topic({ kind }: { kind: 'topic' | 'tag' }) {
@@ -37,16 +32,14 @@ export function Topic({ kind }: { kind: 'topic' | 'tag' }) {
   if (!category && !tag) return <NotFound />
 
   const posts = category ? postsInCategory(category.id) : postsWithTag(tag!)
-  const resources = RESOURCES.filter((r) => (category ? r.category === category.id : posts.some((p) => p.slug === r.post)))
   return (
     <TopicView
       key={id}
       kind={kind}
       title={category?.label ?? tag!}
-      blurb={category?.blurb ?? `Everything we have published tagged “${tag}”: articles, episodes and templates.`}
-      art={category ? TOPIC_ART[category.id] : (id.length % 5) + 1}
+      blurb={category?.blurb ?? `Everything in the Aclevo archive tagged “${tag}”.`}
+      art={category ? (TOPIC_ART[category.id] ?? 1) : (id.length % 5) + 1}
       posts={posts}
-      resources={resources}
       feed={category ? `/rss.xml?topic=${category.id}` : undefined}
       related={
         category
@@ -63,7 +56,6 @@ function TopicView({
   blurb,
   art,
   posts,
-  resources,
   feed,
   related,
 }: {
@@ -72,12 +64,10 @@ function TopicView({
   blurb: string
   art: number
   posts: Post[]
-  resources: Resource[]
   feed?: string
   related: { to: string; label: string }[]
 }) {
   const { page, hrefFor } = useListParams()
-  const [active, setActive] = useState<Resource | null>(null)
   useMeta({ title: kind === 'tag' ? `#${title}` : title, description: blurb })
 
   const [lead, ...rest] = posts
@@ -106,11 +96,6 @@ function TopicView({
               <span>
                 <strong className="text-[20px] font-bold text-ink tabular-nums">{posts.length}</strong> {posts.length === 1 ? 'article' : 'articles'}
               </span>
-              {resources.length > 0 && (
-                <span>
-                  <strong className="text-[20px] font-bold text-ink tabular-nums">{resources.length}</strong> free {resources.length === 1 ? 'download' : 'downloads'}
-                </span>
-              )}
               <span className="flex items-center gap-2">
                 <span className="flex -space-x-2">
                   {authors.slice(0, 4).map((a) => (
@@ -168,23 +153,6 @@ function TopicView({
         </Container>
       )}
 
-      {resources.length > 0 && page === 1 && (
-        <Container className="mt-5">
-          <Reveal>
-            <section className="rounded-[2rem] glass p-5 sm:p-8">
-              <SectionHeading title="Free downloads" />
-              <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {resources.slice(0, 3).map((r, i) => (
-                  <Reveal key={r.id} delay={i * 0.06}>
-                    <ResourceCard resource={r} onDownload={setActive} />
-                  </Reveal>
-                ))}
-              </div>
-            </section>
-          </Reveal>
-        </Container>
-      )}
-      <ResourceDownload resource={active} onClose={() => setActive(null)} />
     </>
   )
 }

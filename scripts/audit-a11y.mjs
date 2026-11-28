@@ -15,8 +15,8 @@
 // The second half drives the overlays with real key events, because "focus is
 // trapped in the dialog and comes back to the opener" is not something a static
 // rule set can assert: it opens search from the nav, tabs through it, closes it
-// with Escape, opens the mobile menu and starts the player, and fails if focus
-// escapes, a name is missing or the opener is not restored.
+// with Escape and opens the mobile menu, and fails if focus escapes, a name is
+// missing or the opener is not restored.
 import { spawn } from 'node:child_process'
 import { readFileSync, readdirSync, rmSync } from 'node:fs'
 
@@ -28,7 +28,7 @@ const args = process.argv.slice(2).filter((a) => !a.startsWith('--'))
 const firstPost = readdirSync(new URL('../content/posts/', import.meta.url))
   .filter((f) => f.endsWith('.md'))
   .sort()[0]
-const paths = args.length ? args : ['/', `/blog/${firstPost?.replace(/\.md$/, '') ?? ''}`, '/styleguide', '/podcasts']
+const paths = args.length ? args : ['/', `/blog/${firstPost?.replace(/\.md$/, '') ?? ''}`, '/styleguide', '/newsletters']
 const origin = process.env.AUDIT_ORIGIN ?? 'http://127.0.0.1:5186'
 const themes = ['light', 'dark']
 // 1440 is the desktop shell; 390 is a phone, where target size and the
@@ -246,40 +246,6 @@ for (const width of [390, 768]) {
     const stillOpen = await evaluate(`!!document.querySelector('[role="dialog"]')`)
     if (stillOpen) fail(`menu at ${width}px: Escape did not close the drawer`)
     else console.log(`  ok  menu at ${width}px: named, labelled close, Escape closes`)
-  }
-}
-
-// Player: start an episode from /podcasts and check the bar is a named region
-// with named controls, which is what makes it usable by voice and screen reader.
-await visit('/podcasts', 'light', 1440)
-const started = await evaluate(`(() => {
-  const btn = [...document.querySelectorAll('button')].find((b) => (b.getAttribute('aria-label') || '').startsWith('Preview '))
-  if (!btn) return false
-  btn.click()
-  return true
-})()`)
-if (!started) fail('player: no episode play button on /podcasts')
-else {
-  await sleep(900)
-  const player = await evaluate(`(() => {
-    const bar = document.querySelector('section[aria-label*="player"]')
-    if (!bar) return { open: false }
-    const unnamed = [...bar.querySelectorAll('button,input,select')].filter((el) => {
-      const name = el.getAttribute('aria-label') || el.getAttribute('title') || el.labels?.[0]?.textContent || ''
-      return !name.trim() && !(el.textContent || '').trim()
-    }).length
-    const range = bar.querySelector('input[type="range"]')
-    return { open: true, label: bar.getAttribute('aria-label'), unnamed, rangeLabel: range ? range.getAttribute('aria-label') : null, rangeText: range ? range.getAttribute('aria-valuetext') : null }
-  })()`)
-  if (!player.open) fail('player: the mini player did not appear')
-  else {
-    if (!player.label) fail('player: the bar has no accessible name')
-    if (player.unnamed) fail(`player: ${player.unnamed} control(s) have no accessible name`)
-    if (player.rangeLabel !== 'Seek') fail(`player: the scrubber is labelled "${player.rangeLabel}"`)
-    if (!player.rangeText) fail('player: the scrubber has no aria-valuetext')
-    if (!player.label || player.unnamed || player.rangeLabel !== 'Seek' || !player.rangeText) {
-      // already reported above
-    } else console.log(`  ok  player: "${player.label}", every control named, scrubber reads "${player.rangeText}"`)
   }
 }
 

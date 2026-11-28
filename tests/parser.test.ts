@@ -16,7 +16,7 @@ dek: A test.
 category: games
 section: blog
 tags: [Design, "Research, ops"]
-author: amy-rigby
+author: theoceanbreeze
 date: 2026-01-01
 cover:
   art: 1

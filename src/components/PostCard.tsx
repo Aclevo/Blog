@@ -1,19 +1,17 @@
-import { Headphones } from 'lucide-react'
 import { Link } from 'react-router'
 
-import { authorById, categoryLabel, hasPlayableAudio, readMinutes, topicHref, type Post } from '../data'
+import { authorById, categoryLabel, readMinutes, topicHref, type Post } from '../data'
 import { cx } from '../lib/cx'
 import { shortDate } from '../lib/format'
 import { BookmarkButton } from './BookmarkButton'
 import { Cover } from './Cover'
-import { Badge, Eyebrow } from './ui'
+import { Eyebrow } from './ui'
 
 export const postHref = (post: Post) => `/blog/${post.slug}`
 
-export const readLabel = (post: Post) =>
-  `${readMinutes(post)} min ${post.section === 'podcasts' && hasPlayableAudio() ? 'listen' : 'read'}`
+export const readLabel = (post: Post) => `${readMinutes(post)} min read`
 
-/** "Jessica Martinez  2/15/26" — author links to their page. `readTime` appends "· 6 min read". */
+/** "TheOceanBreeze  3/22/17" — author links to their page. `readTime` appends "· 6 min read". */
 export function Byline({ post, className, spread, readTime }: { post: Post; className?: string; spread?: boolean; readTime?: boolean }) {
   const author = authorById(post.author)
   return (
@@ -50,7 +48,7 @@ export function PostCard({
   return (
     <article
       className={cx(
-        'group relative flex h-full flex-col rounded-[1.6rem] border border-line bg-surface p-3 shadow-[0_24px_60px_-42px_rgb(9_14_46/0.9)] backdrop-blur-xl transition-[background-color,border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-line-strong hover:bg-surface-2 hover:shadow-[0_32px_70px_-36px_rgb(9_14_46/0.95)]',
+        'group relative flex h-full min-w-0 flex-col rounded-[1.6rem] border border-line bg-surface p-3 shadow-[0_24px_60px_-42px_rgb(9_14_46/0.9)] backdrop-blur-xl transition-[background-color,border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-line-strong hover:bg-surface-2 hover:shadow-[0_32px_70px_-36px_rgb(9_14_46/0.95)]',
         feature && 'lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center lg:gap-6 lg:p-4',
         className,
       )}
@@ -61,11 +59,6 @@ export function PostCard({
           rounded="rounded-[1.1rem]"
           className={cx(size === 'lg' ? 'aspect-[16/10]' : 'aspect-[3/2]', feature && 'lg:aspect-[4/3]')}
         />
-        {post.section === 'podcasts' && (
-          <Badge tone="solid" className="absolute bottom-3 left-3">
-            <Headphones className="size-3.5" /> {post.duration}
-          </Badge>
-        )}
         <BookmarkButton slug={post.slug} variant="card" className="absolute top-3 right-3" />
       </div>
       <div className={cx('flex flex-1 flex-col', feature && 'lg:justify-center')}>

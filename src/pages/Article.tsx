@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { Archive, ArrowDown, Check, ChevronDown, Headphones, Link2, Mail } from 'lucide-react'
+import { Archive, ArrowDown, Check, ChevronDown, Link2, Mail } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 
@@ -7,21 +7,18 @@ import { Blocks } from '../components/Blocks'
 import { BookmarkButton } from '../components/BookmarkButton'
 import { Cover } from '../components/Cover'
 import { NewsletterBand } from '../components/Newsletter'
-import { Equalizer, PlayButton } from '../components/Podcast'
 import { PostCard, readLabel } from '../components/PostCard'
 import { ReadingProgress } from '../components/ReadingProgress'
 import { Reveal } from '../components/Reveal'
 import { Toc } from '../components/Toc'
 import { Avatar, ChipLink, Container, Eyebrow, IconButton, SectionHeading } from '../components/ui'
 import { archiveNote } from '../content/archive'
-import { authorById, categoryLabel, EPISODES, postBySlug, relatedPosts, shareImageFor, showById, tagHref, topicHref, type Post } from '../data'
+import { authorById, categoryLabel, postBySlug, relatedPosts, shareImageFor, tagHref, topicHref, type Post } from '../data'
 import { cx } from '../lib/cx'
 import { ARTICLE_COVER_SIZES } from '../lib/images'
 import { longDate } from '../lib/format'
 import { useMeta } from '../lib/meta'
-import { playerNotice } from '../lib/player'
 import { rise } from '../lib/motion'
-import { clock, usePlayer } from '../lib/player'
 import { progressStore, saveProgress, useProgress } from '../lib/reading'
 import { useUi } from '../lib/ui'
 import { NotFound } from './NotFound'
@@ -155,7 +152,6 @@ function ArticleView({ post }: { post: Post }) {
         <div className="panel-gutter relative mx-auto mt-9 grid max-w-[1168px] gap-10 pb-10 sm:mt-12 lg:grid-cols-[minmax(0,1fr)_240px] 3xl:grid-cols-[64px_minmax(0,1fr)_240px]">
           <ShareRail post={post} vertical className="hidden 3xl:flex" />
           <div ref={bodyRef} className="mx-auto w-full max-w-[720px] min-w-0">
-            {post.section === 'podcasts' && <EpisodeCard slug={post.slug} />}
             <MobileToc post={post} />
             <Blocks blocks={post.body} />
 
@@ -263,36 +259,6 @@ function ShareRail({ post, vertical, className }: { post: Post; vertical?: boole
           <Mail className="size-4.5" />
         </IconButton>
         <BookmarkButton slug={post.slug} variant="outline" />
-      </div>
-    </div>
-  )
-}
-
-/** Show-notes posts: the episode, wired to the global player (keeps playing as you browse). */
-function EpisodeCard({ slug }: { slug: string }) {
-  const episode = EPISODES.find((e) => e.post === slug)
-  const { episode: current, playing, pos } = usePlayer()
-  if (!episode) return null
-  const show = showById(episode.show)
-  const loaded = current?.id === episode.id
-  const total = episode.minutes * 60
-  return (
-    <div className="on-dark mb-10 flex items-center gap-4 rounded-[1.4rem] border border-line bg-code p-4 text-ink backdrop-blur-xl sm:gap-5 sm:p-5">
-      <PlayButton episode={episode} size="lg" />
-      <div className="min-w-0 flex-1">
-        <div className="flex items-center gap-2 text-[13px] text-ink-2">
-          <Headphones className="size-3.5" aria-hidden /> {show?.name} · Ep. {episode.number} · {episode.minutes} min
-          {loaded && playing && <Equalizer className="ml-1 text-[#7ee2b8]" />}
-        </div>
-        <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-surface">
-          <div className="h-full rounded-full bg-[#6aa5ff] transition-[width] duration-1000 ease-linear" style={{ width: `${loaded ? (pos / total) * 100 : 0}%` }} />
-        </div>
-        {playerNotice() && <p className="mt-1.5 text-[11.5px] leading-snug text-ink-2">{playerNotice()}</p>}
-        <div className="mt-1.5 flex justify-between text-[12px] text-ink-2 tabular-nums">
-          <span>{clock(loaded ? pos : 0)}</span>
-          <span>{loaded ? 'Previewing in the mini player' : 'Preview plays in the mini player'}</span>
-          <span>{clock(total)}</span>
-        </div>
       </div>
     </div>
   )

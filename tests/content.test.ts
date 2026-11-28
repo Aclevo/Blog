@@ -28,18 +28,6 @@ const canon = (v: unknown): unknown =>
       : v
 const same = (a: unknown, b: unknown) => JSON.stringify(canon(a)) === JSON.stringify(canon(b))
 
-/**
-  The site's own non-article posts. `RESOURCES`, `SHOWS` and `/podcasts` link to
-  these by slug, so the WordPress import must leave them in place.
-*/
-const SITE_POSTS = [
-  'campaign-launch-checklist',
-  'cold-email-templates',
-  'prompt-library-for-marketers',
-  'loop-podcast-human-touch',
-  'support-is-the-new-marketing',
-]
-
 describe('the generated post index', () => {
   test('matches the Markdown it was built from', () => {
     // Drafts and future-dated posts are parsed but not published (see B2).
@@ -56,13 +44,9 @@ describe('the generated post index', () => {
     }
   })
 
-  test('keeps the resource and podcast posts the site links to', () => {
-    const slugs = new Set(POSTS.map((p) => p.slug))
-    for (const slug of SITE_POSTS) expect(slugs.has(slug), `${slug} is linked from data.ts but no longer exists`).toBe(true)
-  })
-
-  test('has article content beyond the site posts', () => {
-    expect(POSTS.filter((p) => p.section === 'blog').length).toBeGreaterThan(5)
+  test('the archive is the only content', () => {
+    expect(POSTS.length).toBe(25)
+    for (const p of POSTS) expect(p.section).toBe('blog')
   })
 
   test('never publishes a draft or a post dated in the future', () => {
@@ -105,9 +89,5 @@ describe('editorial rules', () => {
     // The flags are optional overrides; nothing in the import sets them today.
     expect(POSTS.filter((p) => p.hero)).toHaveLength(0)
     expect(POSTS.filter((p) => p.featured)).toHaveLength(0)
-  })
-
-  test('podcast posts carry a duration, blog and resource posts do not need one', () => {
-    for (const p of POSTS.filter((x) => x.section === 'podcasts')) expect(p.duration).toBeTruthy()
   })
 })

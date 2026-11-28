@@ -5,7 +5,6 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router'
 import { Footer } from './components/Footer'
 import { Nav } from './components/Nav'
 import { NewsletterModal } from './components/Newsletter'
-import { MiniPlayer } from './components/Podcast'
 import { SearchOverlay } from './components/SearchOverlay'
 import { Toaster } from './components/Toaster'
 import { UiProvider } from './lib/ui'
@@ -19,9 +18,6 @@ const Author = lazy(async () => ({ default: (await import('./pages/Author')).Aut
 const Listing = lazy(async () => ({ default: (await import('./pages/Listing')).Listing }))
 const Newsletters = lazy(async () => ({ default: (await import('./pages/Newsletters')).Newsletters }))
 const NotFound = lazy(async () => ({ default: (await import('./pages/NotFound')).NotFound }))
-const Podcasts = lazy(async () => ({ default: (await import('./pages/Podcasts')).Podcasts }))
-const ShowPage = lazy(async () => ({ default: (await import('./pages/Podcasts')).ShowPage }))
-const Resources = lazy(async () => ({ default: (await import('./pages/Resources')).Resources }))
 const Saved = lazy(async () => ({ default: (await import('./pages/Saved')).Saved }))
 const StyleGuide = lazy(async () => ({ default: (await import('./pages/StyleGuide')).StyleGuide }))
 const Topic = lazy(async () => ({ default: (await import('./pages/Topic')).Topic }))
@@ -69,9 +65,6 @@ function Pages() {
           <Route path="blog/:slug" element={<Article />} />
           <Route path="topics/:id" element={<Topic kind="topic" />} />
           <Route path="tags/:id" element={<Topic kind="tag" />} />
-          <Route path="resources" element={<Resources />} />
-          <Route path="podcasts" element={<Podcasts />} />
-          <Route path="podcasts/:show" element={<ShowPage />} />
           <Route path="newsletters" element={<Newsletters />} />
           <Route path="authors/:id" element={<Author />} />
           <Route path="saved" element={<Saved />} />
@@ -93,7 +86,6 @@ export function App() {
           <Nav />
           <Pages />
           <Footer />
-          <MiniPlayer />
           <SearchOverlay />
           <NewsletterModal />
           <Toaster />

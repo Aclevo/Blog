@@ -16,7 +16,7 @@ import { isPublished } from '../src/content/publish'
 import { POSTS } from '../src/data'
 
 const article = (cover: string) =>
-  `---\ntitle: "A title"\ndek: "A dek"\ncategory: games\nsection: blog\ntags: []\nauthor: amy-rigby\ndate: 2026-01-01\ncover:\n${cover}\n---\n\nA paragraph of body text.\n`
+  `---\ntitle: "A title"\ndek: "A dek"\ncategory: games\nsection: blog\ntags: []\nauthor: theoceanbreeze\ndate: 2026-01-01\ncover:\n${cover}\n---\n\nA paragraph of body text.\n`
 
 const dir = new URL('../content/posts/', import.meta.url)
 const files = readdirSync(dir).filter((f) => f.endsWith('.md'))

@@ -4,7 +4,9 @@ Twenty-five posts on this site were restored from the original Aclevo blog,
 published between 22 March 2017 and 1 July 2021. They are not new writing: the
 dates on them are the original publication dates, and the bylines are the ones
 the authors used then (`theoceanbreeze`, `jparchive`, `lemonarchive`,
-`officialtcgmatt`). The rebuild's own posts start in December 2025.
+`officialtcgmatt`). The five demo posts that briefly followed the archive were
+removed in the 28 November 2026 credibility pass; the site now ships only these
+25 restored posts.
 
 ## Why the label exists
 
@@ -68,7 +70,8 @@ rate-limited, so it is run on demand, not inside `verify`. `--unwrap` rewrites
 only the wrappers whose original answers 2xx; every other judgement stays a
 human one.
 
-The sweep of 28 November 2026 found **64 external links across the 30 posts**,
+The sweep of 28 November 2026 found **64 external links across the 30 posts then
+in the tree** (the five demo posts were removed later that day),
 31 of them Wayback wrappers, none malformed. It unwrapped the **18** whose
 original still answers, in five posts:
 
@@ -119,31 +122,26 @@ on purpose are still present.
 
 ## Tags
 
-The archive also brought 75 tags with it, most used once: four spellings of
-"pacman", four of "mario kart", "slushie tutorial" / "juice to slushie" /
+The import brought 67 tags across the 25 posts, most used once: four spellings
+of "pacman", four of "mario kart", "slushie tutorial" / "juice to slushie" /
 "drink to slushie" on one post, and so on. Each generated a `/tags/<name>` page
 with a single article on it, which made that page a dead end and split the tag
-links across 75 of them.
+links across 67 of them.
 
 They are merged, not deleted: `TAG_ALIASES` in `src/content/schema.ts` maps each
 tag to the vocabulary the site actually uses — `slushie tutorial` → `Recipes`,
 `pacman package manager` → `Software`, `mario kart review` → `Games`, `discord
 update` → `Privacy`, `aclevo 2021 update` → `Aclevo` — and the build applies the
-alias, so the `.md` files keep what the authors wrote while the site serves 17
+alias, so the `.md` files keep what the authors wrote while the site serves 7
 tags. The Worker 301s the 63 old tag URLs to the page that now lists the same
 posts, the same way `RETIRED_TOPICS` handles the old topic URLs, and the sitemap
-lists only the 17. Every archive tag now points at a page with at least two
-articles except `Brand`, which it shares with the site's support post.
-
-The site's own five posts keep the tags their editors gave them (`AI`,
-`Templates`, `Planning`, `Sales`, …); eight of those still have one article
-each. Merging those further is an editorial decision about the current site, not
-archive cleanup, so it is left to the owner.
+lists only the 7. Every broad tag groups at least two articles; `Brand` is the
+one exception, with a single merger post.
 
 `tests/tags.test.ts` pins the result against the real posts and the real Worker:
 every tag in `content/posts` lands in the vocabulary, the four-spelling posts
 now carry one tag, each tag has one page whose slug round-trips, the old URLs
-301 to the merged pages (and never shadow a live one), the sitemap lists 17, and
+301 to the merged pages (and never shadow a live one), the sitemap lists 7, and
 the served JSON-LD for a merged post carries `keywords: "Recipes"` rather than
 `slushie tutorial`.
 

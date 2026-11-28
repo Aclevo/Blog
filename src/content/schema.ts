@@ -41,47 +41,34 @@ export const PHOTO_KEYS = Object.keys(PHOTOS) as PhotoKey[]
   that a game review was once filed under "Design". Order is the order the
   topic pickers use, so the archive's topics come first.
 */
-export type CategoryId = 'games' | 'software' | 'privacy' | 'company' | 'kitchen' | 'marketing' | 'ai'
-export const CATEGORY_IDS: CategoryId[] = ['games', 'software', 'privacy', 'company', 'kitchen', 'marketing', 'ai']
+export type CategoryId = 'games' | 'software' | 'privacy' | 'company' | 'kitchen'
+export const CATEGORY_IDS: CategoryId[] = ['games', 'software', 'privacy', 'company', 'kitchen']
 
 /** Topic ids that no longer exist, and where their URLs now point. */
-export const RETIRED_TOPICS: Record<string, CategoryId> = { design: 'games', sales: 'marketing', service: 'marketing' }
+export const RETIRED_TOPICS: Record<string, CategoryId> = { design: 'games' }
 
 /*
   Tags are a small vocabulary, not a keyword dump.
 
   The original WordPress posts carried 75 near-duplicate tags — four spellings
   of "pacman", four of "mario kart", "slushie tutorial" / "juice to slushie" /
-  "drink to slushie" on one post — and every one of them generated a page with a
-  single article, splitting the tag links across 75 dead ends. An alias maps the
-  frontmatter tag to the tag the site actually uses; `canonicalTags` applies
+  "drink to slushie" on one post — and every one of them generated a page with   a single article, splitting the tag links across 75 dead ends. An alias maps
+  the frontmatter tag to the tag the site actually uses; `canonicalTags` applies
   them when the content is built, so the Markdown keeps what the author wrote
-  and the site serves the vocabulary below. Unlisted tags are kept as written,
-  which is how the site's own posts keep their editorial tags (AI, Templates,
-  Planning, …).
+  and the site serves the vocabulary below. Unlisted tags are kept as written.
 
   Keys match exactly, including case, because "brand" (the archive's) and
   "Brand" (a site post's) are different tags that would otherwise collide on
   the same URL.
 */
 export const TAG_VOCABULARY = [
-  'AI',
   'Aclevo',
   'Blogging',
   'Brand',
-  'Content',
-  'Customer Service',
-  'Email',
   'Games',
-  'Leadership',
-  'Loop',
-  'Marketing',
-  'Planning',
   'Privacy',
   'Recipes',
-  'Sales',
   'Software',
-  'Templates',
 ] as const
 
 export const TAG_ALIASES: Record<string, string> = {
@@ -167,8 +154,8 @@ export const canonicalTag = (raw: string) => TAG_ALIASES[raw] ?? raw
 /** A post's tags, aliased and de-duplicated, in the order they were written. */
 export const canonicalTags = (tags: string[]) => [...new Set(tags.map(canonicalTag))]
 
-export type Section = 'blog' | 'resources' | 'podcasts'
-export const SECTIONS: Section[] = ['blog', 'resources', 'podcasts']
+export type Section = 'blog'
+export const SECTIONS: Section[] = ['blog']
 
 export type Block =
   | { type: 'p'; text: string }
@@ -198,7 +185,5 @@ export interface Post {
   featured?: number
   /** The home page hero. Exactly one post should set this. */
   hero?: boolean
-  /** Podcasts only. */
-  duration?: string
   body: Block[]
 }

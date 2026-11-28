@@ -91,7 +91,7 @@ describe('server-rendered article body', () => {
   })
 
   test('non-article routes inject nothing, including the 404', async () => {
-    for (const path of ['/', '/blog', '/topics/games', '/authors/jessica-martinez', '/podcasts', '/blog/no-such-post']) {
+    for (const path of ['/', '/blog', '/topics/games', '/authors/theoceanbreeze', '/newsletters', '/blog/no-such-post']) {
       const res = await get(path)
       const html = await res.text()
       expect(html, `${path} should have no injected article`).not.toContain('data-ssr="article"')
@@ -107,7 +107,7 @@ describe('server-rendered article body', () => {
       category: 'games',
       section: 'blog',
       tags: [],
-      author: 'jessica-martinez',
+      author: 'theoceanbreeze',
       date: '2026-02-03',
       cover: { photo: 'office', alt: '" onerror="alert(1)' },
       body: [

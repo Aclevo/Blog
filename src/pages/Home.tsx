@@ -6,11 +6,11 @@ import { Link } from 'react-router'
 import { ContinueReading } from '../components/ContinueReading'
 import { Cover } from '../components/Cover'
 import { NewsletterBand } from '../components/Newsletter'
-import { EpisodeRow } from '../components/Podcast'
 import { Byline, PostCard, PostRow, postHref } from '../components/PostCard'
 import { Reveal } from '../components/Reveal'
 import { ArrowLink, buttonClass, Chip, Container, SectionHeading } from '../components/ui'
-import { byDateDesc, CATEGORIES, featuredPosts, heroPost, latestEpisodes, POSTS, topicHref, type CategoryId } from '../data'
+import { isArchivePost } from '../content/archive'
+import { byDateDesc, CATEGORIES, featuredPosts, heroPost, POSTS, SITE, topicHref, type CategoryId } from '../data'
 import { useMeta } from '../lib/meta'
 
 const rise = (i: number) => ({
@@ -23,10 +23,8 @@ export function Home() {
   useMeta({})
   const hero = heroPost()
   const featured = featuredPosts()
-  const latest = POSTS.filter((p) => p !== hero && p.section !== 'podcasts')
-    .sort(byDateDesc)
-    .slice(0, 6)
-  const [cat, setCat] = useState<CategoryId>('marketing')
+  const latest = POSTS.filter((p) => p !== hero).sort(byDateDesc).slice(0, 6)
+  const [cat, setCat] = useState<CategoryId>(CATEGORIES[0].id)
   const inCat = POSTS.filter((p) => p.category === cat).sort(byDateDesc).slice(0, 4)
 
   return (
@@ -38,7 +36,7 @@ export function Home() {
             <div aria-hidden className="pointer-events-none absolute -top-28 -right-16 size-80 rounded-full bg-surface blur-3xl" />
             <motion.div {...rise(0)} className="relative">
               <span className="inline-flex h-7 items-center rounded-full border border-line bg-surface px-3 font-display text-[12.5px] tracking-[0.12em] text-ink uppercase">
-                Top story
+                {isArchivePost(hero) ? 'From the archive' : 'Top story'}
               </span>
             </motion.div>
             <motion.h1
@@ -144,24 +142,33 @@ export function Home() {
         </Reveal>
       </Container>
 
-      {/* Newsletter */}
-      <Container className="mt-6 sm:mt-8">
-        <Reveal>
-          <NewsletterBand />
-        </Reveal>
-      </Container>
-
-      {/* Podcasts */}
+      {/* About: the real Aclevo, with the destinations its own site links to. */}
       <Container className="mt-6 sm:mt-8">
         <Reveal>
           <section className="rounded-[2rem] glass p-5 sm:p-8">
-            <SectionHeading title="Listen: Aclevo Blog podcasts" action={<ArrowLink to="/podcasts">All episodes</ArrowLink>} />
-            <div>
-              {latestEpisodes(3).map((e) => (
-                <EpisodeRow key={e.id} episode={e} showName />
+            <SectionHeading title="About Aclevo" />
+            <p className="mt-4 max-w-[760px] text-[16px] leading-relaxed text-muted">{SITE.about}</p>
+            <div className="mt-5 flex flex-wrap gap-2.5">
+              {SITE.links.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={buttonClass('secondary', 'sm', 'h-10')}
+                >
+                  {link.label} <ArrowUpRight className="size-3.5" />
+                </a>
               ))}
             </div>
           </section>
+        </Reveal>
+      </Container>
+
+      {/* Newsletter (a clearly labelled demo: there is no list yet) */}
+      <Container className="mt-6 sm:mt-8">
+        <Reveal>
+          <NewsletterBand />
         </Reveal>
       </Container>
     </>

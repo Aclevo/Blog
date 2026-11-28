@@ -8,9 +8,9 @@ import { useMeta } from '../lib/meta'
 import { useListParams } from '../lib/params'
 
 /**
- * The blog: every post, filterable by category tab, tag chips and sort, all
- * kept in the URL (?category=ai&tag=Templates&sort=oldest&page=2) so any
- * filtered view can be linked to.
+ * The blog: every archived post, filterable by category tab, tag chips and
+ * sort, all kept in the URL (?category=games&tag=Software&sort=oldest&page=2)
+ * so any filtered view can be linked to.
  */
 export function Listing() {
   const { params, setParams, page, hrefFor, update } = useListParams()
@@ -38,8 +38,8 @@ export function Listing() {
   return (
     <Container className="pt-3 sm:pt-6">
       <PageHeader
-        title={activeCategory ? activeCategory.label : 'The Aclevo Blog'}
-        intro={activeCategory ? activeCategory.blurb : 'Playbooks, research and examples for marketing, sales, service and design teams.'}
+        title={activeCategory ? activeCategory.label : 'The archive'}
+        intro={activeCategory ? activeCategory.blurb : 'Every post restored from the original Aclevo blog, newest first.'}
       />
 
       <div className="mt-5 rounded-[1.5rem] glass px-5 py-5 sm:px-7">

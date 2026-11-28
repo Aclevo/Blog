@@ -5,8 +5,8 @@
   happily renders an anchor that lands on the 404 page. `bun run content` now
   resolves every site-absolute link against the routes the site actually
   serves — published posts and their heading anchors, topic and tag pages,
-  shows, authors, feeds and the static pages — and fails with the file and the
-  link when one cannot resolve. External URLs are left alone.
+  authors, feeds and the static pages — and fails with the file and the link
+  when one cannot resolve. External URLs are left alone.
 
   Link-bearing text is the text `Inline` renders (components/Blocks.tsx):
   paragraphs, list items and callouts.
@@ -18,7 +18,7 @@ import {
 } from './schema'
 
 /** Routes the app serves with no parameter; keep in step with src/App.tsx. */
-const STATIC_PAGES = ['/', '/blog', '/resources', '/podcasts', '/newsletters', '/saved', '/styleguide']
+const STATIC_PAGES = ['/', '/blog', '/newsletters', '/saved', '/styleguide']
 
 export interface SiteIndex {
   /** Published slug -> its heading ids, for `/blog/<slug>#anchor`. */
@@ -26,7 +26,6 @@ export interface SiteIndex {
   tags: Set<string>
   topics: Set<string>
   authors: Set<string>
-  shows: Set<string>
 }
 
 /** The id the article renderer and ToC use (src/data.ts `slugify`, same rule). */
@@ -53,14 +52,13 @@ export function bodyLinks(post: Post): string[] {
   return links
 }
 
-export function siteIndex(posts: Post[], directory: { authors: string[]; shows: string[] }): SiteIndex {
+export function siteIndex(posts: Post[], directory: { authors: string[] }): SiteIndex {
   const index: SiteIndex = {
     posts: new Map(),
     tags: new Set(),
     // Retired topics still serve a 301, so they are valid targets.
     topics: new Set([...CATEGORY_IDS, ...Object.keys(RETIRED_TOPICS)]),
     authors: new Set(directory.authors),
-    shows: new Set(directory.shows),
   }
   for (const post of posts) {
     index.posts.set(
@@ -106,10 +104,6 @@ function problem(href: string, post: Post, index: SiteIndex): string | null {
   if (first === 'topics') return index.topics.has(second ?? '') ? null : `no topic "/topics/${second}"`
   if (first === 'tags') return index.tags.has(second ?? '') ? null : `no tag "/tags/${second}"`
   if (first === 'authors') return index.authors.has(second ?? '') ? null : `no author "/authors/${second}"`
-  if (first === 'podcasts') return index.shows.has(second ?? '') ? null : `no show "/podcasts/${second}"`
-  if (first === 'feeds' && second?.endsWith('.xml')) {
-    return index.shows.has(second.slice(0, -4)) ? null : `no show feed "/feeds/${second}"`
-  }
   return `"${path}" is not a route on this site`
 }
 

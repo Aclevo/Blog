@@ -5,7 +5,7 @@
   same code that builds the site.
 
   Frontmatter keys: title, dek, category, section, tags, author, date, draft,
-  cover ({ photo | art, alt }), featured, hero, duration. The slug is the
+  cover ({ photo | art, alt }), featured, hero. The slug is the
   filename. `alt` is required on covers and figures: an image without usable
   alt text is a content error, not a default. `draft: true` and future dates are filtered by the generator (see
   publish.ts), so they parse here but never reach the site.
@@ -184,7 +184,6 @@ export function parsePost(slug: string, source: string): Post {
   if (fm.draft === true) post.draft = true
   if (fm.featured != null) post.featured = Number(fm.featured)
   if (fm.hero === true) post.hero = true
-  if (str('duration')) post.duration = str('duration')
   return post
 }
 
