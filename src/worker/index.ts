@@ -11,6 +11,7 @@ import {
   categoryById,
   categoryLabel,
   CATEGORIES,
+  LEGACY_POST_SLUGS,
   RETIRED_TOPICS,
   RETIRED_TAGS,
   POSTS,
@@ -46,6 +47,18 @@ app.use('/blog/:year/:month/:day/:slug', async (c, next) => {
   const { year, month, day, slug } = c.req.param()
   if (!/^\d{4}$/.test(year ?? '') || !/^\d{2}$/.test(month ?? '') || !/^\d{2}$/.test(day ?? '')) return next()
   const post = slug ? postBySlug(decodeURIComponent(slug)) : undefined
+  if (!post) return next()
+  return c.redirect(`/blog/${post.slug}`, 301)
+})
+
+// The Nuxt incarnation of the blog served posts at /blog/post/<slug>/ before
+// the WordPress permalink shape. Most old slugs equal the current one; the
+// exceptions are listed in LEGACY_POST_SLUGS. Anything else falls through to
+// the 404 instead of guessing at a near match.
+app.use('/blog/post/*', async (c, next) => {
+  const old = decodeURIComponent(c.req.path.replace(/^\/blog\/post\//, '').replace(/\/+$/, ''))
+  if (!old || old.includes('/')) return next()
+  const post = postBySlug(old) ?? postBySlug(LEGACY_POST_SLUGS[old] ?? '')
   if (!post) return next()
   return c.redirect(`/blog/${post.slug}`, 301)
 })

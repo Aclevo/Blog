@@ -1151,11 +1151,13 @@ pass. Items that need an owner decision say so instead of inventing an answer.
       inspected representation differences; `tests/archive.test.ts` keeps the
       report complete.
 
-- [ ] **A2. Legacy Nuxt URL redirects.** The Worker already 301s WordPress
+- [x] **A2. Legacy Nuxt URL redirects.** The Worker already 301s WordPress
       date permalinks, but the old site also served `/blog/post/<old-slug>/`.
       Add an explicit old-to-current slug table and a `/blog/post/:slug` redirect
       so old inbound links and search results keep working, with tests for known
-      aliases, current slugs and unknown slugs.
+      aliases, current slugs and unknown slugs. **Done:** `/blog/post/*` now
+      301s through `LEGACY_POST_SLUGS` (starting with the known LateralGM
+      alias) and tests cover current, aliased and unknown slugs.
 
 - [ ] **A3. Italic rendering.** Seven archive passages use single-asterisk
       emphasis, but both inline renderers only understand bold, code and links,

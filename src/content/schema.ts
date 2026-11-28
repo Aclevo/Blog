@@ -38,6 +38,16 @@ export const CATEGORY_IDS: CategoryId[] = ['games', 'software', 'privacy', 'comp
 /** Topic ids that no longer exist, and where their URLs now point. */
 export const RETIRED_TOPICS: Record<string, CategoryId> = { design: 'games' }
 
+/**
+  Slugs the old Nuxt blog served under `/blog/post/<slug>/` that no longer
+  match the WordPress `post_name`. Keep this explicit: a generated guess would
+  send a reader to the wrong article, and an unknown old slug should 404 rather
+  than resolve by similarity.
+*/
+export const LEGACY_POST_SLUGS: Record<string, string> = {
+  'lateralgm-gamemaker-os-alt': 'lateralgm-an-open-source-alternative-to-gamemaker',
+}
+
 /*
   Tags are a small vocabulary, not a keyword dump.
 

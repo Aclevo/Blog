@@ -4,7 +4,7 @@ import type { CategoryId, PhotoKey, Post } from './content/schema'
 
 export { PHOTOS }
 export type { Block, CategoryId, Cover, PhotoKey, Post, Section } from './content/schema'
-export { RETIRED_TOPICS, TAG_ALIASES, TAG_VOCABULARY } from './content/schema'
+export { LEGACY_POST_SLUGS, RETIRED_TOPICS, TAG_ALIASES, TAG_VOCABULARY } from './content/schema'
 export { POSTS }
 
 /*

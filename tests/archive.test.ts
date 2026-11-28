@@ -65,6 +65,23 @@ describe('archive provenance', () => {
     }
   })
 
+  test('old Nuxt /blog/post URLs 301 to the current post, including aliases', async () => {
+    for (const [old, current] of [
+      ['is-neverware-cloudready-for-your-laptop', 'is-neverware-cloudready-for-your-laptop'],
+      ['lateralgm-gamemaker-os-alt', 'lateralgm-an-open-source-alternative-to-gamemaker'],
+    ]) {
+      const res = await get(`/blog/post/${old}/`)
+      expect(res.status, old).toBe(301)
+      expect(res.headers.get('location'), old).toBe(`/blog/${current}`)
+    }
+  })
+
+  test('an unknown old Nuxt slug is not redirected to a similar post', async () => {
+    const res = await get('/blog/post/not-a-real-aclevo-post/')
+    expect(res.status).not.toBe(301)
+    expect(res.headers.get('location')).toBeNull()
+  })
+
   test('ARCHIVE-SOURCES.md records the source audit for every restored post', () => {
     const doc = readFileSync(new URL('../ARCHIVE-SOURCES.md', import.meta.url), 'utf8')
     expect(doc).toContain('All **25 published posts**')
