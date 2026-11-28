@@ -1186,10 +1186,13 @@ pass. Items that need an owner decision say so instead of inventing an answer.
       auxiliary, two missing verbs, and the `a MMORPG` article; recorded the
       repaired posts and the reviewed-but-untouched voice examples.
 
-- [ ] **A6. Archive-integrity guard.** Add a test that scans every Markdown file
+- [x] **A6. Archive-integrity guard.** Add a test that scans every Markdown file
       for the damage classes fixed by hand: glued bold markers, malformed link
       boundaries, known brand fragments and repeated import artifacts. The guard
-      must fail with the file and line, and must not rewrite content.
+      must fail with the file and line, and must not rewrite content. **Done:**
+      `tests/archive-integrity.test.ts` checks all 25 files for glued emphasis
+      and links, doubled connectors, known brand fragments and the typos fixed
+      in A1–A5; it reports `file:line` and changes nothing.
 
 - [ ] **A7. Archive alt-text and caption audit.** Inspect the covers and in-body
       images, replace clearly wrong or empty descriptions (for example the
