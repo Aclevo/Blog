@@ -74,6 +74,10 @@ describe('archive provenance', () => {
       'make-your-own-slushie-in-only-5-easy-steps',
       'ensuring-software-remains-free-the-gpl-license',
       'cobweb-development-aclevo-brand-merger-agreement',
+      'how-to-remove-your-facebook-why-you-should',
+      'mario-kart-tour-review',
+      'discord-and-their-new-policies-how-they-affect-you',
+      'freeoffice-suite-review',
     ]
     for (const slug of damaged) expect(doc, `ARCHIVE.md should list ${slug}`).toContain(slug)
     expect(doc).toContain('Twenty-five')
@@ -130,10 +134,34 @@ describe('archive text repairs', () => {
     expect(html).not.toContain('th[e')
   })
 
-  test('the merger agreement excerpt uses the hyphenated brand', () => {
+  test('the merger agreement uses the hyphenated brand in its excerpt and body', async () => {
     const post = POSTS.find((p) => p.slug === 'cobweb-development-aclevo-brand-merger-agreement')
+    const html = await page('cobweb-development-aclevo-brand-merger-agreement')
     expect(post?.dek).toContain('Cob:web-Aclevo agreement')
     expect(post?.dek).not.toContain('Cob:webAclevo')
+    expect(html).toContain('The Cobweb-Aclevo Twitter')
+    expect(html).not.toContain('CobwebAclevo')
+  })
+
+  test('link labels and surrounding words keep their spaces', async () => {
+    const facebook = await page('how-to-remove-your-facebook-why-you-should')
+    const mario = await page('mario-kart-tour-review')
+    const discord = await page('discord-and-their-new-policies-how-they-affect-you')
+    const freeoffice = await page('freeoffice-suite-review')
+
+    expect(facebook).toContain('go to <a href="http://www.facebook.com/help/delete_account"')
+    expect(facebook).toContain('the Delete Account Page</a>.')
+    expect(facebook).not.toContain('Pag</a>e.')
+
+    expect(mario).toContain('paying coins</a> or chancing')
+    expect(mario).toContain('easy to <a href=')
+    expect(mario).not.toContain('easy to<a href=')
+
+    expect(discord).toContain('and the <a href="http://discord.com/terms"')
+    expect(discord).not.toContain('and the<a href=')
+
+    expect(freeoffice).toContain('features.</a> In the end')
+    expect(freeoffice).not.toContain('</a>In the end')
   })
 
   test('ARCHIVE.md records the repairs as made, and the link sweep as done with its fallout named', () => {

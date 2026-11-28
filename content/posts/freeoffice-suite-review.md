@@ -30,7 +30,7 @@ computers running windows and mac os
 
 ## Software Compatibility and Features
 
-Windows, Mac OS, and Linux are supported for both 32-bit and 64-bit platforms. They also have versions for both Android and iOS. Unfortunately, I do not have information on whether or not this will work on a Raspberry Pi. Regardless of the operating system, this is a satisfactory alternative. [Consider checking out the suite yourself to see more features.](https://www.freeoffice.com/en/)In the end, the user knows what's best. Play around to see if it meets your requirements and needs.
+Windows, Mac OS, and Linux are supported for both 32-bit and 64-bit platforms. They also have versions for both Android and iOS. Unfortunately, I do not have information on whether or not this will work on a Raspberry Pi. Regardless of the operating system, this is a satisfactory alternative. [Consider checking out the suite yourself to see more features.](https://www.freeoffice.com/en/) In the end, the user knows what's best. Play around to see if it meets your requirements and needs.
 
 ::: figure photo:wp-freeoffice-suite-review-2
 consulting, information, conversation

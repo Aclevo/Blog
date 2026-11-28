@@ -41,7 +41,7 @@ The posts came from a server disk image, not an export file
 
 ## Repairs made to the archive text
 
-Six passages were damaged by the old site's exports or the conversion. They
+Ten passages were damaged by the old site's exports or the conversion. They
 were repaired in the Markdown files themselves, keeping the meaning and voice,
 and restoring the original wording from the Wayback copy where one still
 exists:
@@ -53,7 +53,11 @@ exists:
 | `lateralgm-an-open-source-alternative-to-gamemaker.md` | "here" pointed at `.../lateralgm-gamemaker-os-alt/github.com/enigma-dev/enigma-dev.html`: two URLs concatenated by the old link shortener. | Points at `https://github.com/enigma-dev/enigma-dev`. |
 | `make-your-own-slushie-in-only-5-easy-steps.md` | The milkshake cross-link went to a Wayback copy of our own post. | Points at `/blog/vegan-dairy-free-oreo-milkshake-ice-cream-optional`, which the build-time link check resolves. |
 | `ensuring-software-remains-free-the-gpl-license.md` | The header said `Cob:webAclevo` and `to th[e GNU General Public…`; the body said `to th[e GNU General Public License 3.0](…)`, so the link began at `e GNU…`. | The header reads `Cob:web-Aclevo` and `to the GNU General Public License…`; the body links `[the GNU General Public License 3.0](https://opensource.org/license/gpl-3-0)`. |
-| `cobweb-development-aclevo-brand-merger-agreement.md` | The header said `Cob:webAclevo agreement`. | The header reads `Cob:web-Aclevo agreement`. |
+| `cobweb-development-aclevo-brand-merger-agreement.md` | The header said `Cob:webAclevo agreement`, and the body said `The CobwebAclevo Twitter`. | The header reads `Cob:web-Aclevo agreement`, and the body reads `The Cobweb-Aclevo Twitter`. |
+| `how-to-remove-your-facebook-why-you-should.md` | `go to[the Delete Account Pag](…)e.` — no space before the link, and the final `e` sat outside the label. | `go to [the Delete Account Page](…).` — the whole name is linked. |
+| `mario-kart-tour-review.md` | `…free-#)or chancing` and `easy to[get rubies…` — links glued to the following and preceding words. | Spaces restored on both sides: `…free-#) or chancing` and `easy to [get rubies…`. |
+| `discord-and-their-new-policies-how-they-affect-you.md` | `…and the[terms of service](…)` — no space before the link. | `…and the [terms of service](…)`. |
+| `freeoffice-suite-review.md` | `…features.](…)In the end` — no space after the link. | `…features.](…) In the end`. |
 
 The table is checked twice: `bun run content`'s internal-link check resolves the
 internal links, and `tests/archive.test.ts` asserts each repaired sentence and

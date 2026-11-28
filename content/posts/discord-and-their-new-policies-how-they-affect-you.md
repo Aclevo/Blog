@@ -32,7 +32,7 @@ Additions to the Privacy Policy require users to be thirteen (13) or older in or
 
 In other positive news, users are entitled to stop having data collected from Discord's advertisements on other services. Updates to the [Privacy Policy](https://discordapp.com/privacy?next) now entitle users to exercise opt-out programs administered by third-parties such as [Network Advertising Initiative](http://optout.networkadvertising.org/#/) (NAI), and the more common [Digital Advertising Alliance](https://web.archive.org/web/20210618170829/http://optout.aboutads.info/#/) (DAA).
 
-On May 1st, 2017, they will enact the new Privacy Policy. Users must read and accept it in order to use their services, as well as the Terms Of Service. Therefore, read the [privacy policy](http://discord.com/privacy) and the[terms of service](http://discord.com/terms), as well as the [support article](https://support.discordapp.com/) discussing this.
+On May 1st, 2017, they will enact the new Privacy Policy. Users must read and accept it in order to use their services, as well as the Terms Of Service. Therefore, read the [privacy policy](http://discord.com/privacy) and the [terms of service](http://discord.com/terms), as well as the [support article](https://support.discordapp.com/) discussing this.
 
 ## 5. New Community Guidelines
 

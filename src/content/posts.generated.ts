@@ -126,7 +126,7 @@ export const POSTS: Post[] = [
           "All original Cob:web Development projects, including blog posts, will go back to their respective owners.",
           "All original Aclevo projects, including blog posts, will go back to their respective owners.",
           "Both will get their respective projects pre-merger back.",
-          "The CobwebAclevo Twitter will go back to the original owners after a period of time in where we can migrate followers to the Cob:web Twitter.",
+          "The Cobweb-Aclevo Twitter will go back to the original owners after a period of time in where we can migrate followers to the Cob:web Twitter.",
           "Any projects created as part of the Cob:web-Aclevo group will be split in the withdrawal agreement."
         ],
         "ordered": false
@@ -311,7 +311,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "You unlock characters by [paying coins](https://faq.mariokarttour.com/hc/en-us/articles/4409262983321-Can-I-play-Mario-Kart-Tour-for-free-#)or chancing it with a \"loot box\" system. Don't worry, it's really easy to[get rubies (the things you pay to burst the pipe or whatever)](https://faq.mariokarttour.com/hc/en-us/articles/4409314447257-What-can-I-do-with-rubies-#). You get them when you complete achievements, level up, or as a daily login award. Another thing is with each track, characters, karts, and gliders have different properties. Characters give you more items, karts and gliders increase score, and each item gives you points at the start of the game. Now in some tracks and cups (usually later in the game) you need to get first to get all 5 Grand Stars (what you use to progress through cups)."
+        "text": "You unlock characters by [paying coins](https://faq.mariokarttour.com/hc/en-us/articles/4409262983321-Can-I-play-Mario-Kart-Tour-for-free-#) or chancing it with a \"loot box\" system. Don't worry, it's really easy to [get rubies (the things you pay to burst the pipe or whatever)](https://faq.mariokarttour.com/hc/en-us/articles/4409314447257-What-can-I-do-with-rubies-#). You get them when you complete achievements, level up, or as a daily login award. Another thing is with each track, characters, karts, and gliders have different properties. Characters give you more items, karts and gliders increase score, and each item gives you points at the start of the game. Now in some tracks and cups (usually later in the game) you need to get first to get all 5 Grand Stars (what you use to progress through cups)."
       },
       {
         "type": "h2",
@@ -386,7 +386,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "Windows, Mac OS, and Linux are supported for both 32-bit and 64-bit platforms. They also have versions for both Android and iOS. Unfortunately, I do not have information on whether or not this will work on a Raspberry Pi. Regardless of the operating system, this is a satisfactory alternative. [Consider checking out the suite yourself to see more features.](https://www.freeoffice.com/en/)In the end, the user knows what's best. Play around to see if it meets your requirements and needs."
+        "text": "Windows, Mac OS, and Linux are supported for both 32-bit and 64-bit platforms. They also have versions for both Android and iOS. Unfortunately, I do not have information on whether or not this will work on a Raspberry Pi. Regardless of the operating system, this is a satisfactory alternative. [Consider checking out the suite yourself to see more features.](https://www.freeoffice.com/en/) In the end, the user knows what's best. Play around to see if it meets your requirements and needs."
       },
       {
         "type": "image",
@@ -1599,7 +1599,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "Next, instead of navigating your way through a bunch of random menus, simply go to[the Delete Account Pag](http://www.facebook.com/help/delete_account)e. Select \"Delete My Account,\" follow the steps, and you're good to go."
+        "text": "Next, instead of navigating your way through a bunch of random menus, simply go to [the Delete Account Page](http://www.facebook.com/help/delete_account). Select \"Delete My Account,\" follow the steps, and you're good to go."
       },
       {
         "type": "p",
@@ -1742,7 +1742,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "On May 1st, 2017, they will enact the new Privacy Policy. Users must read and accept it in order to use their services, as well as the Terms Of Service. Therefore, read the [privacy policy](http://discord.com/privacy) and the[terms of service](http://discord.com/terms), as well as the [support article](https://support.discordapp.com/) discussing this."
+        "text": "On May 1st, 2017, they will enact the new Privacy Policy. Users must read and accept it in order to use their services, as well as the Terms Of Service. Therefore, read the [privacy policy](http://discord.com/privacy) and the [terms of service](http://discord.com/terms), as well as the [support article](https://support.discordapp.com/) discussing this."
       },
       {
         "type": "h2",

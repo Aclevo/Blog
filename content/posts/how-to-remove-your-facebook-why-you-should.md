@@ -20,7 +20,7 @@ It has never before been easier to completely remove Facebook from your life —
 
 If you're going to live without Facebook, your first step should be actually deleting your account. Thankfully, it's not that tricky. Kick off the liberating process by logging into your account. Savor the knowledge that this will be the last time you ever need to do this.
 
-Next, instead of navigating your way through a bunch of random menus, simply go to[the Delete Account Pag](http://www.facebook.com/help/delete_account)e. Select "Delete My Account," follow the steps, and you're good to go.
+Next, instead of navigating your way through a bunch of random menus, simply go to [the Delete Account Page](http://www.facebook.com/help/delete_account). Select "Delete My Account," follow the steps, and you're good to go.
 
 Wasn't that easy?
 

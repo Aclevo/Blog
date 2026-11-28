@@ -45,7 +45,7 @@ This following agreement will lay upon the foundations of merging the brands of 
 - All original Cob:web Development projects, including blog posts, will go back to their respective owners.
 - All original Aclevo projects, including blog posts, will go back to their respective owners.
 - Both will get their respective projects pre-merger back.
-- The CobwebAclevo Twitter will go back to the original owners after a period of time in where we can migrate followers to the Cob:web Twitter.
+- The Cobweb-Aclevo Twitter will go back to the original owners after a period of time in where we can migrate followers to the Cob:web Twitter.
 - Any projects created as part of the Cob:web-Aclevo group will be split in the withdrawal agreement.
 
 Upon the signing of this agreement, both whyAdamSalt#9054 and Reasonably Selenium#3815 agree to merge Cob:web Development and Aclevo into “The Cob:web-Aclevo Group”, “Cob:web-Aclevo Group” and “Cob:web-Aclevo” as the official brand names. The two brands will officially merge upon the signing of this agreement.
