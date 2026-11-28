@@ -116,10 +116,16 @@ describe('archive text repairs', () => {
     expect(html).not.toContain('web.archive.org/web/20210618174828')
   })
 
-  test('ARCHIVE.md records the repairs as made, not as outstanding work', () => {
+  test('ARCHIVE.md records the repairs as made, and the link sweep as done with its fallout named', () => {
     const doc = readFileSync(new URL('../ARCHIVE.md', import.meta.url), 'utf8')
     expect(doc).toContain('## Repairs made to the archive text')
     expect(doc).not.toContain('A repair would')
-    expect(doc).toContain('What is still not repaired')
+    // C6 left link rot to C7 in a "What is still not repaired" note; C7 ran the
+    // audit and replaced that note with the sweep and the handful of links that
+    // genuinely need an owner's decision, which the doc has to keep saying.
+    expect(doc).not.toContain('What is still not repaired')
+    expect(doc).toContain('## External links')
+    expect(doc).toContain('LINK-REPORT.md')
+    expect(doc).toContain('Still needs a decision, not a guess')
   })
 })

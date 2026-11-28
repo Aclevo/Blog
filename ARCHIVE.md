@@ -55,10 +55,67 @@ internal links, and `tests/archive.test.ts` asserts each repaired sentence and
 link is in the served HTML for that route, and that the damaged fragments are
 gone.
 
-What is still not repaired: other external links in the archive still point at
-`web.archive.org` (the Discord post has several). That is link rot rather than
-text damage, and it belongs to C7 — an external-link audit, run on demand, that
-reports dead URLs instead of guessing at them.
+## External links
+
+Internal links are checked at build time (B12); external ones are taken on
+trust. C7 added the audit that closes that gap: `bun run audit:links`
+(`scripts/audit-links.ts`, sharing `src/content/external-links.ts` with the
+tests) reads every post in `content/posts`, probes each external URL with a HEAD
+and falls back to GET, looks up the original behind every `web.archive.org`
+wrapper, and writes `LINK-REPORT.md` with one row per link — status, original
+status, and a verdict. It needs the network and the archive is slow and
+rate-limited, so it is run on demand, not inside `verify`. `--unwrap` rewrites
+only the wrappers whose original answers 2xx; every other judgement stays a
+human one.
+
+The sweep of 28 November 2026 found **64 external links across the 30 posts**,
+31 of them Wayback wrappers, none malformed. It unwrapped the **18** whose
+original still answers, in five posts:
+
+| Post | Links put back to their original |
+| --- | --- |
+| `a-new-aclevo-the-may-update.md` | `material.io/design/color`, the Ostrich Sans and Coda pages on `1001fonts.com` |
+| `arch-linux-experiments-1-removing-pacman.md` | two `bbs.archlinux.org` threads, two `wiki.archlinux.org` Pacman sections, `repo.manjaro.org` |
+| `discord-and-their-new-policies-how-they-affect-you.md` | `blog.discordapp.com/safety-boost-part-two-…`, `discordapp.com/privacy?next`, `discordapp.com/guidelines`, `optout.networkadvertising.org` |
+| `how-to-be-anonymous-online-using-a-vpn.md` | `en.wikipedia.org/wiki/Five_Eyes`, `securevpn.to`, `thatoneprivacysite.net`, `hola.org`, the PCWorld article on Hola |
+| `how-to-remove-your-facebook-why-you-should.md` | `np.reddit.com/r/AntiFacebook/wiki/index` |
+
+One of those was invisible in a different way: the four Arch Linux links were
+wrapped in `**…**`, and the inline renderer reads that as bold text, so they had
+never rendered as links at all. The bold is gone, so the links work.
+
+**Thirteen wrappers stay, deliberately.** Their originals no longer answer, so
+the archived copy is the only working destination left: `aclevo.xyz`'s
+`contact.html` and archived post, `github.com/Aclevo/SuperNova`, two archived
+`cobweb-aclevo.org/blog` posts, the Discord support article and
+`optout.aboutads.info` (which answers 429 to scripts but works in a browser),
+the two `guide.neverware.com` pages, and three image captures in the May update.
+
+**Still needs a decision, not a guess:**
+
+- `a-new-aclevo-the-may-update.md` — three `[Image: …]` links point at archived
+  `aclevo.xyz` uploads that the archive never captured (its copies are 404) and
+  that have no local file in `media/`. They need the images, or a decision to
+  drop the links; nothing on disk can stand in for them.
+- `aclevo-live-more-the-august-update.md` — `aclevo.xyz/blog/contact.html` and
+  `github.com/Aclevo/SuperNova`: both the original and the archived copy are
+  gone (404). The surrounding sentences still read correctly; only the
+  destinations are dead.
+- `how-to-be-anonymous-online-using-a-vpn.md` — the WebRTC Control link is
+  truncated in the source itself (`addons.mozilla.org/en-US/firefox...le-webrtc/`),
+  so the target cannot be recovered from the text; an archived page would be
+  needed to identify it.
+- Direct links whose site is gone or moved: `cobweb-aclevo.org`,
+  `maplestory2.nexon.net`, `finalfantasyxv.squareenixgames.com`,
+  `aclevo.com/blog`, `oreo.com/oreo-cookies`, and the two `faq.mariokarttour.com`
+  articles (404). Replacing any of these means choosing a new destination, which
+  is the owner's call, not the audit's.
+
+`tests/external-links.test.ts` pins the reading rules (a wrapper's timestamp and
+original, the doubled-host case that has to stay flagged, no double-counting)
+and, against the served HTML, each of the five repaired posts: the direct links
+are there and the wrapper fragments they replaced are not, while the copies kept
+on purpose are still present.
 
 ## Policy
 

@@ -27,16 +27,16 @@ For example, your network peers may be snooping and peeking on your private Inte
 There are a lot of VPN providers out there, so I understand it's difficult to choose. (Trust me, I know. I had to do this myself.) Here are a few points that you need to consider when choosing a VPN:
 
 - Logging of any kind (If your VPN provider keeps logs, it is a wise decision not to utilize their service.)
-- Location of HQ (If your VPN provider is operating in a five, nine or fourteen-eyes country, you may want to reconsider. [Read here why this matters.](https://web.archive.org/web/20210618181555/https://en.wikipedia.org/wiki/Five_Eyes) )
+- Location of HQ (If your VPN provider is operating in a five, nine or fourteen-eyes country, you may want to reconsider. [Read here why this matters.](https://en.wikipedia.org/wiki/Five_Eyes) )
 - Their policies (Not everyone may want to do this, but for your privacy's sake I recommend you to check the VPN provider's ToS. Some of them may not care too much about your privacy or not at all, which is quite ironic.)
 
-I myself use [SecureVPN.to](https://web.archive.org/web/20210618181555/https://securevpn.to/) since they have proof that they don't log, but also have a lot of countries to choose a server from, a fast network and accept secure payment methods such as Bitcoin, Ethereum and PaySafecard.
+I myself use [SecureVPN.to](https://securevpn.to/) since they have proof that they don't log, but also have a lot of countries to choose a server from, a fast network and accept secure payment methods such as Bitcoin, Ethereum and PaySafecard.
 
-If you're unsure what VPN provider you should choose, then you can consult [That One Privacy Site](https://web.archive.org/web/20210618181555/https://thatoneprivacysite.net/) for comparisons and reviews.
+If you're unsure what VPN provider you should choose, then you can consult [That One Privacy Site](https://thatoneprivacysite.net/) for comparisons and reviews.
 
 ## What about a free VPN?
 
-Definitely not recommended. Free VPN's are absolutely not trustworthy and may even be more dangerous than not using a VPN at all. The most notorious example of this was [Hola](https://web.archive.org/web/20210618181555/https://hola.org/). Well, we all had to say ["Adios"](https://web.archive.org/web/20210618181555/http://www.pcworld.com/article/2928340/ultra-popular-hola-vpn-extension-sold-your-bandwidth-for-use-in-a-botnet-attack.html) to that service. And they're not the only one.
+Definitely not recommended. Free VPN's are absolutely not trustworthy and may even be more dangerous than not using a VPN at all. The most notorious example of this was [Hola](https://hola.org/). Well, we all had to say ["Adios"](http://www.pcworld.com/article/2928340/ultra-popular-hola-vpn-extension-sold-your-bandwidth-for-use-in-a-botnet-attack.html) to that service. And they're not the only one.
 
 **Okay, so a paid VPN is all I need?**
 

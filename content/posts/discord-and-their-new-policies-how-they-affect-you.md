@@ -16,7 +16,7 @@ Just recently, Discord released new policies regarding text channels and persona
 
 Discord now provides a **Report** button to make it easier to report message that have offended you. The user you are reporting cannot be on your friends list, and you must unfriend them first by right clicking on their username and selecting "**Remove Friend**". To report a message, click on the hamburger icon next to the offensive message, and selecting "**Report**". From there, you will see this message:
 
-Here, you can select from several different reasons to be sent to the Discord abuse team for review. The following reasons are provided: Illegal Content, Harassment, Spam or Phishing Links, Self Harm, or NSFW (*Not Safe For Work*) content. In addition, learn more with [this article about how to report a user](https://web.archive.org/web/20210618170829/https://support.discordapp.com/hc/en-us/articles/115000083792), and [this article about the recent changes](https://web.archive.org/web/20210618170829/https://blog.discordapp.com/safety-boost-part-two-7b9069428437).
+Here, you can select from several different reasons to be sent to the Discord abuse team for review. The following reasons are provided: Illegal Content, Harassment, Spam or Phishing Links, Self Harm, or NSFW (*Not Safe For Work*) content. In addition, learn more with [this article about how to report a user](https://web.archive.org/web/20210618170829/https://support.discordapp.com/hc/en-us/articles/115000083792), and [this article about the recent changes](https://blog.discordapp.com/safety-boost-part-two-7b9069428437).
 
 ## 2. Hiding NSFW Content
 
@@ -30,13 +30,13 @@ Additions to the Privacy Policy require users to be thirteen (13) or older in or
 
 ## 4. Advertisement Data Collection
 
-In other positive news, users are entitled to stop having data collected from Discord's advertisements on other services. Updates to the [Privacy Policy](https://web.archive.org/web/20210618170829/https://discordapp.com/privacy?next) now entitle users to exercise opt-out programs administered by third-parties such as [Network Advertising Initiative](https://web.archive.org/web/20210618170829/http://optout.networkadvertising.org/#/) (NAI), and the more common [Digital Advertising Alliance](https://web.archive.org/web/20210618170829/http://optout.aboutads.info/#/) (DAA).
+In other positive news, users are entitled to stop having data collected from Discord's advertisements on other services. Updates to the [Privacy Policy](https://discordapp.com/privacy?next) now entitle users to exercise opt-out programs administered by third-parties such as [Network Advertising Initiative](http://optout.networkadvertising.org/#/) (NAI), and the more common [Digital Advertising Alliance](https://web.archive.org/web/20210618170829/http://optout.aboutads.info/#/) (DAA).
 
 On May 1st, 2017, they will enact the new Privacy Policy. Users must read and accept it in order to use their services, as well as the Terms Of Service. Therefore, read the [privacy policy](http://discord.com/privacy) and the[terms of service](http://discord.com/terms), as well as the [support article](https://support.discordapp.com/) discussing this.
 
 ## 5. New Community Guidelines
 
-Discord now has a Community Guidelines page, just like YouTube does. The guidelines can be found [here](https://web.archive.org/web/20210618170829/https://discordapp.com/guidelines). These guidelines talk about the rules of Discord. They explain the consequences for violating such rules, which can include suspension of the service for a certain amount of time, and/or account deletion. Discord makes it clear that misconduct is **not tolerated**, in simple terms, and that they will punish those who disobey.
+Discord now has a Community Guidelines page, just like YouTube does. The guidelines can be found [here](https://discordapp.com/guidelines). These guidelines talk about the rules of Discord. They explain the consequences for violating such rules, which can include suspension of the service for a certain amount of time, and/or account deletion. Discord makes it clear that misconduct is **not tolerated**, in simple terms, and that they will punish those who disobey.
 
 ## Conclusion
 

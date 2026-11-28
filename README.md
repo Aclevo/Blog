@@ -296,6 +296,13 @@ The individual commands are still there for working on one thing:
 `bun run audit:layout`, `bun run audit:text`, `bun run contrast` expect a dev
 server on `127.0.0.1:5186` (override with `AUDIT_ORIGIN`).
 
+`bun run audit:links` is the one audit that is not in the gate: it needs the
+network, so it runs on demand. It probes every external link in
+`content/posts`, follows each `web.archive.org` wrapper back to its original,
+and writes `LINK-REPORT.md` with a verdict per link; `--unwrap` rewrites only
+the wrappers whose original still answers. The last sweep and what it left
+alone are recorded in `ARCHIVE.md`.
+
 ## Deploy with Freebuff Sites
 
 `deploy.json` already points at the build output. After `bun run build`, deploy

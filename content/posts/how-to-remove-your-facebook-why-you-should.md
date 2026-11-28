@@ -14,7 +14,7 @@ If you’re reading this article you may have considered deleting your Facebook 
 
 Don't be.
 
-It has never before been easier to completely remove Facebook from your life — not missing a single social beat in the process. And when you finally do, you'll wonder what took you so long in the first place. In case you’re wondering why you should delete your Facebook, [here’s a list of all the bad things Facebook has done since 2007](https://web.archive.org/web/20210618182107/https://np.reddit.com/r/AntiFacebook/wiki/index).
+It has never before been easier to completely remove Facebook from your life — not missing a single social beat in the process. And when you finally do, you'll wonder what took you so long in the first place. In case you’re wondering why you should delete your Facebook, [here’s a list of all the bad things Facebook has done since 2007](https://np.reddit.com/r/AntiFacebook/wiki/index).
 
 ## First things first: Hitting "delete"
 

@@ -16,6 +16,7 @@
     "typecheck": "tsc --noEmit",
     "test": "bun test tests",
     "audit:text": "node scripts/audit-text.mjs",
+    "audit:links": "bun scripts/audit-links.ts",
     "images": "node scripts/images.mjs",
     "audit:layout": "node scripts/audit-layout.mjs",
     "contrast": "node scripts/contrast.mjs",

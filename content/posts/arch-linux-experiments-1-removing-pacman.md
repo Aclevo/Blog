@@ -44,10 +44,10 @@ Please read the following forum posts and wikis. The latter also provides two sp
 
 The links are available below:
 
-- **[Pacman Command Not Found - Arch Linux Forum](https://web.archive.org/web/20210618172724/https://bbs.archlinux.org/viewtopic.php?id=241213)**
-- **[Pacman Commands Not Working From Command Line](https://web.archive.org/web/20210618172724/https://bbs.archlinux.org/viewtopic.php?id=62968) - Arch Linux Forum**
-- **[Pacman Crashes During An Update](https://web.archive.org/web/20210618172724/https://wiki.archlinux.org/index.php/Pacman#Pacman_crashes_during_an_upgrade) - Arch Linux Wiki**
-- **[Manually Reinstalling Pacman](https://web.archive.org/web/20210618172724/https://wiki.archlinux.org/index.php/Pacman#Manually_reinstalling_pacman) - Arch Linux Wiki**
+- [Pacman Command Not Found - Arch Linux Forum](https://bbs.archlinux.org/viewtopic.php?id=241213)
+- [Pacman Commands Not Working From Command Line](https://bbs.archlinux.org/viewtopic.php?id=62968) - Arch Linux Forum
+- [Pacman Crashes During An Update](https://wiki.archlinux.org/index.php/Pacman#Pacman_crashes_during_an_upgrade) - Arch Linux Wiki
+- [Manually Reinstalling Pacman](https://wiki.archlinux.org/index.php/Pacman#Manually_reinstalling_pacman) - Arch Linux Wiki
 
 ## Do Not Attempt This On Manjaro
 
@@ -61,7 +61,7 @@ Once again, Manjaro will specify that this package is being held, requiring conf
 
 To reinstall Manjaro's Package Manager without a Live CD, you must download it from one of the Manjaro Repos, as downloading the one Arch uses could cause issues with other packages, being released on an entirely different release schedule, causing version dependency issues.
 
-To get a list of repos to download the correct file from, [go to the Manjaro Repo List Website](https://web.archive.org/web/20210618172724/https://repo.manjaro.org/). Select the mirror closest to you, then click the branch that you are using (Usually Stable or x32-stable if you are using a 32-bit Operating System), core, amd64 (Normal) or i386 (x32), then scroll down to find the appropriate **pacman** package you need.
+To get a list of repos to download the correct file from, [go to the Manjaro Repo List Website](https://repo.manjaro.org/). Select the mirror closest to you, then click the branch that you are using (Usually Stable or x32-stable if you are using a 32-bit Operating System), core, amd64 (Normal) or i386 (x32), then scroll down to find the appropriate **pacman** package you need.
 
 Use the Find Tool to find it faster. CTRL+F or CMD+F are the usual shortcuts. Once you download this package, follow the steps mentioned above. Installation is similar to a package install.
 

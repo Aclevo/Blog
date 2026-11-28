@@ -1193,10 +1193,10 @@ export const POSTS: Post[] = [
       {
         "type": "list",
         "items": [
-          "**[Pacman Command Not Found - Arch Linux Forum](https://web.archive.org/web/20210618172724/https://bbs.archlinux.org/viewtopic.php?id=241213)**",
-          "**[Pacman Commands Not Working From Command Line](https://web.archive.org/web/20210618172724/https://bbs.archlinux.org/viewtopic.php?id=62968) - Arch Linux Forum**",
-          "**[Pacman Crashes During An Update](https://web.archive.org/web/20210618172724/https://wiki.archlinux.org/index.php/Pacman#Pacman_crashes_during_an_upgrade) - Arch Linux Wiki**",
-          "**[Manually Reinstalling Pacman](https://web.archive.org/web/20210618172724/https://wiki.archlinux.org/index.php/Pacman#Manually_reinstalling_pacman) - Arch Linux Wiki**"
+          "[Pacman Command Not Found - Arch Linux Forum](https://bbs.archlinux.org/viewtopic.php?id=241213)",
+          "[Pacman Commands Not Working From Command Line](https://bbs.archlinux.org/viewtopic.php?id=62968) - Arch Linux Forum",
+          "[Pacman Crashes During An Update](https://wiki.archlinux.org/index.php/Pacman#Pacman_crashes_during_an_upgrade) - Arch Linux Wiki",
+          "[Manually Reinstalling Pacman](https://wiki.archlinux.org/index.php/Pacman#Manually_reinstalling_pacman) - Arch Linux Wiki"
         ],
         "ordered": false
       },
@@ -1226,7 +1226,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "To get a list of repos to download the correct file from, [go to the Manjaro Repo List Website](https://web.archive.org/web/20210618172724/https://repo.manjaro.org/). Select the mirror closest to you, then click the branch that you are using (Usually Stable or x32-stable if you are using a 32-bit Operating System), core, amd64 (Normal) or i386 (x32), then scroll down to find the appropriate **pacman** package you need."
+        "text": "To get a list of repos to download the correct file from, [go to the Manjaro Repo List Website](https://repo.manjaro.org/). Select the mirror closest to you, then click the branch that you are using (Usually Stable or x32-stable if you are using a 32-bit Operating System), core, amd64 (Normal) or i386 (x32), then scroll down to find the appropriate **pacman** package you need."
       },
       {
         "type": "p",
@@ -1385,10 +1385,10 @@ export const POSTS: Post[] = [
       {
         "type": "list",
         "items": [
-          "Primary Color: Material Blue (#2196f3) – from 2014 Material Design Standards (More information about Material Design's Color System can be found [here](https://web.archive.org/web/20210618182732/https://material.io/design/color).)",
+          "Primary Color: Material Blue (#2196f3) – from 2014 Material Design Standards (More information about Material Design's Color System can be found [here](https://material.io/design/color).)",
           "Secondary Color: White (#ffffff)",
-          "Heading Font: Ostrich Sans (Heavy) – [View & Download](https://web.archive.org/web/20210618182732/https://www.1001fonts.com/ostrich-sans-font.html) (Free for Commercial Use)",
-          "Subtitle Font: Coda (Normal) – [View & Download](https://web.archive.org/web/20210618182732/https://www.1001fonts.com/coda-font.html) (Free for Commercial Use)"
+          "Heading Font: Ostrich Sans (Heavy) – [View & Download](https://www.1001fonts.com/ostrich-sans-font.html) (Free for Commercial Use)",
+          "Subtitle Font: Coda (Normal) – [View & Download](https://www.1001fonts.com/coda-font.html) (Free for Commercial Use)"
         ],
         "ordered": false
       },
@@ -1959,7 +1959,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "It has never before been easier to completely remove Facebook from your life — not missing a single social beat in the process. And when you finally do, you'll wonder what took you so long in the first place. In case you’re wondering why you should delete your Facebook, [here’s a list of all the bad things Facebook has done since 2007](https://web.archive.org/web/20210618182107/https://np.reddit.com/r/AntiFacebook/wiki/index)."
+        "text": "It has never before been easier to completely remove Facebook from your life — not missing a single social beat in the process. And when you finally do, you'll wonder what took you so long in the first place. In case you’re wondering why you should delete your Facebook, [here’s a list of all the bad things Facebook has done since 2007](https://np.reddit.com/r/AntiFacebook/wiki/index)."
       },
       {
         "type": "h2",
@@ -2088,7 +2088,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "Here, you can select from several different reasons to be sent to the Discord abuse team for review. The following reasons are provided: Illegal Content, Harassment, Spam or Phishing Links, Self Harm, or NSFW (*Not Safe For Work*) content. In addition, learn more with [this article about how to report a user](https://web.archive.org/web/20210618170829/https://support.discordapp.com/hc/en-us/articles/115000083792), and [this article about the recent changes](https://web.archive.org/web/20210618170829/https://blog.discordapp.com/safety-boost-part-two-7b9069428437)."
+        "text": "Here, you can select from several different reasons to be sent to the Discord abuse team for review. The following reasons are provided: Illegal Content, Harassment, Spam or Phishing Links, Self Harm, or NSFW (*Not Safe For Work*) content. In addition, learn more with [this article about how to report a user](https://web.archive.org/web/20210618170829/https://support.discordapp.com/hc/en-us/articles/115000083792), and [this article about the recent changes](https://blog.discordapp.com/safety-boost-part-two-7b9069428437)."
       },
       {
         "type": "h2",
@@ -2116,7 +2116,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "In other positive news, users are entitled to stop having data collected from Discord's advertisements on other services. Updates to the [Privacy Policy](https://web.archive.org/web/20210618170829/https://discordapp.com/privacy?next) now entitle users to exercise opt-out programs administered by third-parties such as [Network Advertising Initiative](https://web.archive.org/web/20210618170829/http://optout.networkadvertising.org/#/) (NAI), and the more common [Digital Advertising Alliance](https://web.archive.org/web/20210618170829/http://optout.aboutads.info/#/) (DAA)."
+        "text": "In other positive news, users are entitled to stop having data collected from Discord's advertisements on other services. Updates to the [Privacy Policy](https://discordapp.com/privacy?next) now entitle users to exercise opt-out programs administered by third-parties such as [Network Advertising Initiative](http://optout.networkadvertising.org/#/) (NAI), and the more common [Digital Advertising Alliance](https://web.archive.org/web/20210618170829/http://optout.aboutads.info/#/) (DAA)."
       },
       {
         "type": "p",
@@ -2128,7 +2128,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "Discord now has a Community Guidelines page, just like YouTube does. The guidelines can be found [here](https://web.archive.org/web/20210618170829/https://discordapp.com/guidelines). These guidelines talk about the rules of Discord. They explain the consequences for violating such rules, which can include suspension of the service for a certain amount of time, and/or account deletion. Discord makes it clear that misconduct is **not tolerated**, in simple terms, and that they will punish those who disobey."
+        "text": "Discord now has a Community Guidelines page, just like YouTube does. The guidelines can be found [here](https://discordapp.com/guidelines). These guidelines talk about the rules of Discord. They explain the consequences for violating such rules, which can include suspension of the service for a certain amount of time, and/or account deletion. Discord makes it clear that misconduct is **not tolerated**, in simple terms, and that they will punish those who disobey."
       },
       {
         "type": "h2",
@@ -2230,18 +2230,18 @@ export const POSTS: Post[] = [
         "type": "list",
         "items": [
           "Logging of any kind (If your VPN provider keeps logs, it is a wise decision not to utilize their service.)",
-          "Location of HQ (If your VPN provider is operating in a five, nine or fourteen-eyes country, you may want to reconsider. [Read here why this matters.](https://web.archive.org/web/20210618181555/https://en.wikipedia.org/wiki/Five_Eyes) )",
+          "Location of HQ (If your VPN provider is operating in a five, nine or fourteen-eyes country, you may want to reconsider. [Read here why this matters.](https://en.wikipedia.org/wiki/Five_Eyes) )",
           "Their policies (Not everyone may want to do this, but for your privacy's sake I recommend you to check the VPN provider's ToS. Some of them may not care too much about your privacy or not at all, which is quite ironic.)"
         ],
         "ordered": false
       },
       {
         "type": "p",
-        "text": "I myself use [SecureVPN.to](https://web.archive.org/web/20210618181555/https://securevpn.to/) since they have proof that they don't log, but also have a lot of countries to choose a server from, a fast network and accept secure payment methods such as Bitcoin, Ethereum and PaySafecard."
+        "text": "I myself use [SecureVPN.to](https://securevpn.to/) since they have proof that they don't log, but also have a lot of countries to choose a server from, a fast network and accept secure payment methods such as Bitcoin, Ethereum and PaySafecard."
       },
       {
         "type": "p",
-        "text": "If you're unsure what VPN provider you should choose, then you can consult [That One Privacy Site](https://web.archive.org/web/20210618181555/https://thatoneprivacysite.net/) for comparisons and reviews."
+        "text": "If you're unsure what VPN provider you should choose, then you can consult [That One Privacy Site](https://thatoneprivacysite.net/) for comparisons and reviews."
       },
       {
         "type": "h2",
@@ -2249,7 +2249,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "Definitely not recommended. Free VPN's are absolutely not trustworthy and may even be more dangerous than not using a VPN at all. The most notorious example of this was [Hola](https://web.archive.org/web/20210618181555/https://hola.org/). Well, we all had to say [\"Adios\"](https://web.archive.org/web/20210618181555/http://www.pcworld.com/article/2928340/ultra-popular-hola-vpn-extension-sold-your-bandwidth-for-use-in-a-botnet-attack.html) to that service. And they're not the only one."
+        "text": "Definitely not recommended. Free VPN's are absolutely not trustworthy and may even be more dangerous than not using a VPN at all. The most notorious example of this was [Hola](https://hola.org/). Well, we all had to say [\"Adios\"](http://www.pcworld.com/article/2928340/ultra-popular-hola-vpn-extension-sold-your-bandwidth-for-use-in-a-botnet-attack.html) to that service. And they're not the only one."
       },
       {
         "type": "p",

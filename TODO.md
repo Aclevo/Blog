@@ -807,8 +807,8 @@ the risk of decay, per unit of effort.
 
 ## Ranked follow-up proposals — brainstorm, 2026-11-28
 
-Ranked by value to this blog, newest review first. C2, C3, C4 and C6 are done
-(below); C5 waits on the product decision that is yours, and C7 onward is
+Ranked by value to this blog, newest review first. C2, C3, C4, C6 and C7 are
+done (below); C5 waits on the product decision that is yours, and C8 onward is
 unstarted. The mission executes them one at a time, top down, each getting its
 own verified entry above when it is done. The already-tracked open
 items are **#6 / B1** (newsletter provider), **B10** (full-content RSS decision),
@@ -936,12 +936,46 @@ says otherwise.
    `href="/blog/vegan-dairy-free-oreo-milkshake-ice-cream-optional"` — with every
    damaged fragment absent. `bun run verify` 9/9 in 121.0s; `dist/client`
    10,008,569 bytes (95.5% of cap, 477,191 left). No deploy.
-7. **C7. External-link audit for the archive.** Internal links are gated (B12),
-   external ones are not: many archive links were rewritten to `web.archive.org`
-   and some are malformed (a doubled host inside the archive URL). A report
-   script that checks every external URL and writes rot to a Markdown report
-   (run on demand, not in `verify` — it needs the network, and archives are slow
-   or rate-limited). Effort: S–M.
+7. **C7. External-link audit for the archive.** — **Done.** `bun run audit:links`
+   (`scripts/audit-links.ts`, with the reading rules in
+   `src/content/external-links.ts`) reads every post in `content/posts`, probes
+   each external URL with HEAD then GET, resolves the original behind each
+   `web.archive.org` wrapper, and writes `LINK-REPORT.md`: one row per link with
+   its status, the original's status and a verdict. It is deliberately not a
+   `verify` step — it needs the network and the archive is slow and
+   rate-limited. `--unwrap` applies the one verdict that needs no judgement (a
+   clean wrapper whose original answers 2xx) and nothing else; malformed
+   wrappers are flagged, never stripped (the old shortener's doubled host,
+   pinned in the tests). The sweep found **64 external links across 30 posts**,
+   31 wrapped, 0 malformed, and **18 wrappers whose original still answers** —
+   those 18 are now direct links in five posts: `a-new-aclevo-the-may-update`
+   (material.io, two 1001fonts pages), `arch-linux-experiments-1` (two forum
+   threads, two wiki sections, Manjaro repo list), `discord-and-their-new-…`
+   (blog post, privacy, guidelines, NAI opt-out), `how-to-be-anonymous-…`
+   (Wikipedia, SecureVPN, That One Privacy Site, Hola, PCWorld) and
+   `how-to-remove-your-facebook-…` (the Reddit list). The four Arch Linux links
+   had also been wrapped in `**…**`, which the inline renderer reads as bold
+   text, so they had never rendered as links; the bold is removed and they do
+   now. **Thirteen wrappers stay on purpose** because the original is gone and
+   the archived copy is the only working destination (`aclevo.xyz` contact
+   page, `github.com/Aclevo/SuperNova`, two `cobweb-aclevo.org` posts, the
+   Discord support article, `optout.aboutads.info`, two `guide.neverware.com`
+   pages, three image captures). **Needs a decision, not a guess** (also in
+   `ARCHIVE.md`): the three `[Image: …]` links in the May update point at
+   archived `aclevo.xyz` uploads that were never captured and have no local
+   file; the WebRTC Control URL is truncated in the source itself
+   (`addons.mozilla.org/en-US/firefox...le-webrtc/`) so its target cannot be
+   recovered; and `aclevo.com/blog`, `oreo.com/oreo-cookies`,
+   `maplestory2.nexon.net`, `finalfantasyxv.squareenixgames.com`,
+   `cobweb-aclevo.org` and two `faq.mariokarttour.com` articles are 404 or their
+   host is gone — each replacement would be choosing a new destination for the
+   author. Verified: new `tests/external-links.test.ts` (9 tests) pins the
+   wrapper/timestamp/original reading, the doubled-host flag, that a wrapper's
+   payload is not counted twice, that no post on disk carries a malformed
+   wrapper, and — against the served HTML — each of the five repaired posts: the
+   direct links are present and the wrapper fragments they replaced are absent,
+   with the archived copies kept on purpose still there. `bun run verify`: 9/9,
+   146 tests, `dist/client` 10,007,779 bytes (95.4%, 477,981 left). No deploy.
 8. **C8. Accessibility audit beside the contrast and layout ones.** Alt text and
    palette contrast are enforced; focus order, labels, landmarks, target sizes
    and the dialog/player/menu behaviours are not. An `audit:a11y` step (axe-core

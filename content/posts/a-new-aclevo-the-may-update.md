@@ -20,10 +20,10 @@ As you may have noticed, we have updated our branding to be simpler and more ele
 
 To help everyone, including our graphics team, to understand how to design using the new branding, here is a list of some specifications to help you make your designs:
 
-- Primary Color: Material Blue (#2196f3) – from 2014 Material Design Standards (More information about Material Design's Color System can be found [here](https://web.archive.org/web/20210618182732/https://material.io/design/color).)
+- Primary Color: Material Blue (#2196f3) – from 2014 Material Design Standards (More information about Material Design's Color System can be found [here](https://material.io/design/color).)
 - Secondary Color: White (#ffffff)
-- Heading Font: Ostrich Sans (Heavy) – [View & Download](https://web.archive.org/web/20210618182732/https://www.1001fonts.com/ostrich-sans-font.html) (Free for Commercial Use)
-- Subtitle Font: Coda (Normal) – [View & Download](https://web.archive.org/web/20210618182732/https://www.1001fonts.com/coda-font.html) (Free for Commercial Use)
+- Heading Font: Ostrich Sans (Heavy) – [View & Download](https://www.1001fonts.com/ostrich-sans-font.html) (Free for Commercial Use)
+- Subtitle Font: Coda (Normal) – [View & Download](https://www.1001fonts.com/coda-font.html) (Free for Commercial Use)
 
 ## YouTube Channel Cleanup
 
