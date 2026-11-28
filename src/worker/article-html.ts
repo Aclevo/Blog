@@ -16,6 +16,7 @@
   keeps the site's palette in light and dark instead of inheriting Tailwind's
   zeroed margins.
 */
+import { archiveNote } from '../content/archive'
 import type { Block, Post } from '../content/schema'
 import { authorById, categoryLabel, PHOTOS, slugify } from '../data'
 import { ARTICLE_COVER_SIZES, srcSetFor } from '../lib/images'
@@ -64,6 +65,7 @@ const STYLE = `<style>
 [data-ssr="article"] dd{margin:2px 0 0;font-size:.85em;color:var(--muted)}
 [data-ssr="article"] .dek{font-size:1.15em;color:var(--muted);margin-bottom:20px}
 [data-ssr="article"] .byline{font-size:.9em;color:var(--muted)}
+[data-ssr="article"] .archive{display:inline-block;margin:0 0 4px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:.85em;color:var(--muted)}
 </style>`
 
 /** One block, as the HTML the article should carry without JavaScript. */
@@ -108,7 +110,9 @@ export function articleBodyHtml(post: Post): string {
     .filter(Boolean)
     .join(' · ')
 
+  const note = archiveNote(post)
+
   return `<article data-ssr="article">${STYLE}<header><h1>${esc(post.title)}</h1>${
     post.dek ? `<p class="dek">${esc(post.dek)}</p>` : ''
-  }<p class="byline">${byline}</p></header>${post.body.map(block).join('')}</article>`
+  }${note ? `<p class="archive">${esc(note)}</p>` : ''}<p class="byline">${byline}</p></header>${post.body.map(block).join('')}</article>`
 }

@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { ArrowDown, Check, ChevronDown, Headphones, Link2, Mail } from 'lucide-react'
+import { Archive, ArrowDown, Check, ChevronDown, Headphones, Link2, Mail } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 
@@ -13,6 +13,7 @@ import { ReadingProgress } from '../components/ReadingProgress'
 import { Reveal } from '../components/Reveal'
 import { Toc } from '../components/Toc'
 import { Avatar, ChipLink, Container, Eyebrow, IconButton, SectionHeading } from '../components/ui'
+import { archiveNote } from '../content/archive'
 import { authorById, categoryLabel, EPISODES, postBySlug, relatedPosts, shareImageFor, showById, tagHref, topicHref, type Post } from '../data'
 import { cx } from '../lib/cx'
 import { ARTICLE_COVER_SIZES } from '../lib/images'
@@ -87,6 +88,7 @@ function ArticleView({ post }: { post: Post }) {
   const author = authorById(post.author)!
   const related = relatedPosts(post)
   const resume = useReadingPosition(post, bodyRef)
+  const archive = archiveNote(post)
   useMeta({ title: post.title, description: post.dek, image: shareImageFor(post), type: 'article' })
 
   return (
@@ -122,6 +124,13 @@ function ArticleView({ post }: { post: Post }) {
             <span className="mx-1 h-8 w-px bg-line" />
             <BookmarkButton slug={post.slug} variant="outline" />
           </motion.div>
+          {/* The date below is the original one; say so rather than let a 2017 post read as new. */}
+          {archive && (
+            <motion.p {...rise(3)} className="mt-5 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-[13px] text-ink-2">
+              <Archive aria-hidden className="size-3.5 shrink-0 text-muted" />
+              {archive}
+            </motion.p>
+          )}
           {resume.offer && (
             <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-6 flex justify-center">
               <div className="inline-flex items-center gap-1 rounded-full bg-accent-soft py-1 pr-1 pl-4 text-[14px] text-ink-2">

@@ -807,9 +807,10 @@ the risk of decay, per unit of effort.
 
 ## Ranked follow-up proposals — brainstorm, 2026-11-28
 
-Ranked by value to this blog, newest review first. C2, C3 and C4 are done
-(below); the rest are unstarted, and the mission executes them one at a time,
-top down, each getting its own verified entry above when it is done. The already-tracked open
+Ranked by value to this blog, newest review first. C2, C3, C4 and C6 are done
+(below); C5 waits on the product decision that is yours, and C7 onward is
+unstarted. The mission executes them one at a time, top down, each getting its
+own verified entry above when it is done. The already-tracked open
 items are **#6 / B1** (newsletter provider), **B10** (full-content RSS decision),
 **B11b** (real gating), **H11** and **H12**; everything below is new unless it
 says otherwise.
@@ -887,13 +888,35 @@ says otherwise.
 5. **C5. Decide full-content RSS (B10).** Already tracked, listed here because
    it is the cheapest distribution win: an archive blog is read in feed readers,
    and dek-only items force a site visit for every post. Effort: S once decided.
-6. **C6. Tell the truth about the archive.** 26 posts carry 2017–2021 dates and
-   pseudonymous bylines (`theoceanbreeze`, `jparchive`, …), and their prose still
-   has import damage ("Soalternative to Wordpressme even embed features"). A
-   visible "From the archive, first published 2019" label plus a documented list
-   of repairs keeps the honesty line the podcast player, alt text and JSON-LD
-   already hold, and stops old posts reading as new. Effort: S for the label,
-   M–L for the repair pass.
+6. **C6. Tell the truth about the archive.** — **Done** as the label plus the
+   documented repairs; the prose repair pass itself remains the open half and is
+   listed in `ARCHIVE.md`. New `src/content/archive.ts` holds the provenance
+   rule (`ARCHIVE_CUTOFF = '2022-01-01'`, the archive ends in July 2021 and the
+   rebuild starts in December 2025) and `archiveNote`, the single string both
+   renderers use. Every one of the 25 restored posts now shows a pill under its
+   byline — "From the archive — first published March 22, 2017" — in the page
+   React renders (`src/pages/Article.tsx`, with an `Archive` icon) **and** in the
+   no-JS HTML the Worker serves (`src/worker/article-html.ts`), so the label
+   cannot exist in one and not the other; current posts get nothing. `ARCHIVE.md`
+   documents where the posts came from, what the import already repaired
+   (Gutenberg → Markdown, local images, WordPress permalink 301s, dropped
+   `#<uuid>` footnote anchors, required alt text) and a table of the four known
+   text repairs still outstanding, with the sentence, file and intended fix for
+   each. README points at it. Verified: new `tests/archive.test.ts` (5 tests,
+   132 total) pins 25 archive / 5 current posts with the 2017-03-22 and
+   2021-07-01 ends, checks all 30 served articles (the 25 carry the note with
+   their own date, the 5 carry no "From the archive" text at all), checks the
+   note names the original date alongside the byline `<time>`, checks the page
+   and serve-time note are the same function, and checks `ARCHIVE.md` still
+   lists every damaged post. Real output from `vite preview` (built client):
+   `/blog/is-neverware-cloudready-for-your-laptop` serves
+   `<p class="archive">From the archive — first published March 22, 2017</p>`
+   and `/blog/campaign-launch-checklist` serves none; in the browser
+   `/blog/arch-linux-experiments-1-removing-pacman` renders the pill with its
+   icon at 13px and a full pill radius, text "… June 17, 2019" matching the
+   byline date, while the 2025 post shows no note. `bun run verify` 9/9 in
+   120.8s; client 10,009,083 bytes (+584, 95.5% of cap, 476,677 left). No
+   deploy.
 7. **C7. External-link audit for the archive.** Internal links are gated (B12),
    external ones are not: many archive links were rewritten to `web.archive.org`
    and some are malformed (a doubled host inside the archive URL). A report
