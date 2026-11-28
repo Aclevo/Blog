@@ -41,9 +41,10 @@ The posts came from a server disk image, not an export file
 
 ## Repairs made to the archive text
 
-Four sentences were damaged by the old site's exports. They were repaired in
-the Markdown files themselves, keeping the meaning and voice, and restoring the
-original wording from the Wayback copy where one still exists:
+Six passages were damaged by the old site's exports or the conversion. They
+were repaired in the Markdown files themselves, keeping the meaning and voice,
+and restoring the original wording from the Wayback copy where one still
+exists:
 
 | Post | Was | Now |
 | --- | --- | --- |
@@ -51,6 +52,8 @@ original wording from the Wayback copy where one still exists:
 | `discord-and-their-new-policies-how-they-affect-you.md` | `to comply with"**COPPA**", Discord will delete knowingly collect personal information`, plus a contact link to an archived Cloudflare email-protection page that hides the address. | `to comply with **COPPA**, Discord will delete or not knowingly collect personal information` — the missing "or not" restored — and "contact Discord staff" now points at `support.discord.com`. |
 | `lateralgm-an-open-source-alternative-to-gamemaker.md` | "here" pointed at `.../lateralgm-gamemaker-os-alt/github.com/enigma-dev/enigma-dev.html`: two URLs concatenated by the old link shortener. | Points at `https://github.com/enigma-dev/enigma-dev`. |
 | `make-your-own-slushie-in-only-5-easy-steps.md` | The milkshake cross-link went to a Wayback copy of our own post. | Points at `/blog/vegan-dairy-free-oreo-milkshake-ice-cream-optional`, which the build-time link check resolves. |
+| `ensuring-software-remains-free-the-gpl-license.md` | The header said `Cob:webAclevo` and `to th[e GNU General Public…`; the body said `to th[e GNU General Public License 3.0](…)`, so the link began at `e GNU…`. | The header reads `Cob:web-Aclevo` and `to the GNU General Public License…`; the body links `[the GNU General Public License 3.0](https://opensource.org/license/gpl-3-0)`. |
+| `cobweb-development-aclevo-brand-merger-agreement.md` | The header said `Cob:webAclevo agreement`. | The header reads `Cob:web-Aclevo agreement`. |
 
 The table is checked twice: `bun run content`'s internal-link check resolves the
 internal links, and `tests/archive.test.ts` asserts each repaired sentence and

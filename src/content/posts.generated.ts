@@ -6,7 +6,7 @@ export const POSTS: Post[] = [
   {
     "slug": "ensuring-software-remains-free-the-gpl-license",
     "title": "Ensuring software remains free - The GPL License",
-    "dek": "After a lot of reflection from the team and board members at Cob:webAclevo, we have discussed and come to an agreement that we should make the switch from MIT Licenses to th[e GNU General Public…",
+    "dek": "After a lot of reflection from the team and board members at Cob:web-Aclevo, we have discussed and come to an agreement that we should make the switch from MIT Licenses to the GNU General Public License…",
     "category": "software",
     "section": "blog",
     "tags": [
@@ -21,7 +21,7 @@ export const POSTS: Post[] = [
     "body": [
       {
         "type": "p",
-        "text": "After a lot of reflection from the team and board members at Cob:web-Aclevo, we have discussed and come to an agreement that we should make the switch from MIT Licenses to th[e GNU General Public License 3.0](https://opensource.org/license/gpl-3-0) (also referred to as: GPL or GPL3)."
+        "text": "After a lot of reflection from the team and board members at Cob:web-Aclevo, we have discussed and come to an agreement that we should make the switch from MIT Licenses to [the GNU General Public License 3.0](https://opensource.org/license/gpl-3-0) (also referred to as: GPL or GPL3)."
       },
       {
         "type": "p",
@@ -49,7 +49,7 @@ export const POSTS: Post[] = [
   {
     "slug": "cobweb-development-aclevo-brand-merger-agreement",
     "title": "Cob:web Development-Aclevo brand merger agreement",
-    "dek": "This following agreement will lay upon the foundations of merging the brands of Cob:web Development and Aclevo in a fair manner. As part of the Cob:webAclevo agreement, Cob:web Development and Aclevo…",
+    "dek": "This following agreement will lay upon the foundations of merging the brands of Cob:web Development and Aclevo in a fair manner. As part of the Cob:web-Aclevo agreement, Cob:web Development and Aclevo…",
     "category": "company",
     "section": "blog",
     "tags": [

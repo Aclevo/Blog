@@ -72,6 +72,8 @@ describe('archive provenance', () => {
       'discord-and-their-new-policies-how-they-affect-you',
       'lateralgm-an-open-source-alternative-to-gamemaker',
       'make-your-own-slushie-in-only-5-easy-steps',
+      'ensuring-software-remains-free-the-gpl-license',
+      'cobweb-development-aclevo-brand-merger-agreement',
     ]
     for (const slug of damaged) expect(doc, `ARCHIVE.md should list ${slug}`).toContain(slug)
     expect(doc).toContain('Twenty-five')
@@ -112,6 +114,26 @@ describe('archive text repairs', () => {
     const html = await page('make-your-own-slushie-in-only-5-easy-steps')
     expect(html).toContain('href="/blog/vegan-dairy-free-oreo-milkshake-ice-cream-optional"')
     expect(html).not.toContain('web.archive.org/web/20210618174828')
+  })
+
+  test('the GPL excerpt names Cob:web-Aclevo and links the whole licence name', async () => {
+    const html = await page('ensuring-software-remains-free-the-gpl-license')
+    const post = POSTS.find((p) => p.slug === 'ensuring-software-remains-free-the-gpl-license')
+    expect(post?.dek).toContain('Cob:web-Aclevo')
+    expect(post?.dek).toContain('to the GNU General Public License…')
+    expect(post?.dek).not.toContain('Cob:webAclevo')
+    expect(post?.dek).not.toContain('th[e')
+    expect(html).toContain('Cob:web-Aclevo')
+    expect(html).toContain('href="https://opensource.org/license/gpl-3-0"')
+    expect(html).toContain('>the GNU General Public License 3.0</a>')
+    expect(html).not.toContain('Cob:webAclevo')
+    expect(html).not.toContain('th[e')
+  })
+
+  test('the merger agreement excerpt uses the hyphenated brand', () => {
+    const post = POSTS.find((p) => p.slug === 'cobweb-development-aclevo-brand-merger-agreement')
+    expect(post?.dek).toContain('Cob:web-Aclevo agreement')
+    expect(post?.dek).not.toContain('Cob:webAclevo')
   })
 
   test('ARCHIVE.md records the repairs as made, and the link sweep as done with its fallout named', () => {

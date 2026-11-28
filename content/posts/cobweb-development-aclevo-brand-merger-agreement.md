@@ -1,6 +1,6 @@
 ---
 title: "Cob:web Development-Aclevo brand merger agreement"
-dek: "This following agreement will lay upon the foundations of merging the brands of Cob:web Development and Aclevo in a fair manner. As part of the Cob:webAclevo agreement, Cob:web Development and Aclevo…"
+dek: "This following agreement will lay upon the foundations of merging the brands of Cob:web Development and Aclevo in a fair manner. As part of the Cob:web-Aclevo agreement, Cob:web Development and Aclevo…"
 category: company
 section: blog
 tags: ["brand", "merger", "agreement", "aclevo"]
