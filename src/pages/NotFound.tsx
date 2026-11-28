@@ -2,9 +2,8 @@ import { motion } from 'motion/react'
 import { Search } from 'lucide-react'
 import { Link } from 'react-router'
 
-import { PostCard } from '../components/PostCard'
-import { Button, buttonClass, Container, SectionHeading } from '../components/ui'
-import { featuredPosts } from '../data'
+import { MostReadRail } from '../components/MostRead'
+import { Button, buttonClass, Container } from '../components/ui'
 import { useMeta } from '../lib/meta'
 import { useUi } from '../lib/ui'
 
@@ -35,16 +34,10 @@ export function NotFound() {
           </Link>
         </div>
       </div>
-      <section className="mt-5 rounded-[2rem] glass p-5 sm:p-8">
-        <SectionHeading title="Popular right now" />
-        <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {featuredPosts()
-            .slice(0, 3)
-            .map((p) => (
-              <PostCard key={p.slug} post={p} />
-            ))}
-        </div>
-      </section>
+      {/* "Popular right now" was editor picks wearing a reader-number label:
+          there is no analytics, so the rail is a ranking only when MOST_READ
+          has real slugs in it. */}
+      <MostReadRail />
     </Container>
   )
 }

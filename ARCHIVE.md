@@ -147,6 +147,19 @@ now carry one tag, each tag has one page whose slug round-trips, the old URLs
 the served JSON-LD for a merged post carries `keywords: "Recipes"` rather than
 `slushie tutorial`.
 
+## What the site knows about readers
+
+Nothing: the site ships no analytics snippet, no tracking script and no
+placeholder id. That is why the archive is not ranked anywhere — the 404 page's
+rail used to say "Popular right now" over an editor's list of posts, and now it
+says "Start here" and says out loud that it is not a ranking
+(`src/components/MostRead.tsx`). A real most-read rail is one list away:
+`MOST_READ` in `src/data.ts` takes post slugs in read order, and the rail
+switches to "Most read" as soon as it has any, ignoring a slug that is no
+longer a published post. Filling it needs reader numbers, which needs an
+analytics provider and its key — the owner's choice, recorded in `TODO.md` C10
+rather than invented here.
+
 ## Policy
 
 - The label is generated from the date, so it cannot drift from the post.

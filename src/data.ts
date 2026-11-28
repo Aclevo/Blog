@@ -193,6 +193,30 @@ export const featuredPosts = (n = 5) => {
   const lead = heroPost()
   return [...POSTS].sort(byDateDesc).filter((x) => x.slug !== lead?.slug).slice(0, n)
 }
+/**
+  The most-read rail, in order, as slugs.
+
+  It is empty on purpose: this site does not ship an analytics snippet, so it
+  has no reader numbers and must not pretend to. Fill it from your analytics
+  (top posts over whatever window you care about, best first) and the 404
+  page's rail becomes a real "Most read" list; `mostReadPosts` ignores a slug
+  that is not a published post, so a deleted article cannot leave a hole.
+  Until then the rail is labelled "Start here" and shows editor picks — it is
+  a reading suggestion, not a ranking.
+*/
+export const MOST_READ: string[] = []
+
+/** Published posts from MOST_READ, in order, de-duplicated and capped. */
+export function mostReadPosts(n = 3): Post[] {
+  const posts: Post[] = []
+  for (const slug of MOST_READ) {
+    const post = postBySlug(slug)
+    if (post && !posts.includes(post)) posts.push(post)
+    if (posts.length === n) break
+  }
+  return posts
+}
+
 export const allTags = () => [...new Set(POSTS.flatMap((x) => x.tags))].sort()
 
 export function relatedPosts(post: Post, n = 3): Post[] {

@@ -807,9 +807,9 @@ the risk of decay, per unit of effort.
 
 ## Ranked follow-up proposals — brainstorm, 2026-11-28
 
-Ranked by value to this blog, newest review first. C2, C3, C4, C6, C7, C8 and
-C9 are done (below); C5 waits on the product decision that is yours, and C10
-onward is unstarted. The mission executes them one at a time, top down, each getting its
+Ranked by value to this blog, newest review first. C2, C3, C4, C6, C7, C8, C9
+and C10 are done (below); C5 waits on the product decision that is yours, and
+C11 is unstarted. The mission executes them one at a time, top down, each getting its
 own verified entry above when it is done. The already-tracked open
 items are **#6 / B1** (newsletter provider), **B10** (full-content RSS decision),
 **B11b** (real gating), **H11** and **H12**; everything below is new unless it
@@ -1072,11 +1072,48 @@ says otherwise.
    byte-for-byte for everything else, so a stale module still fails. `bun run
    verify` **10/10 in 214.3s**, 159 tests in 19 files, `dist/client` 10,008,892
    bytes (95.5% of cap, 476,868 left). No deploy.
-10. **C10. Know what gets read.** The 404 page's "Popular right now" rail is
-    editorial guesswork (`featuredPosts`) and the owner has no signal on which
-    archive posts earn attention. A privacy-friendly analytics snippet
-    (provider choice + key) and a most-read rail fed by it, or by a build-time
-    static list. Effort: S with a provider; blocker: provider and key.
+10. **C10. Know what gets read.** — **Done for the part that does not need you;
+    the provider is yours.** The 404 page's rail said "Popular right now" over
+    `featuredPosts()` — editor picks wearing a reader-number label, because the
+    site has no analytics and no reader numbers at all. It now tells the truth
+    and has a real data path:
+
+    - `MOST_READ` in `src/data.ts` is the ranking: post slugs in read order,
+      shipped **empty**. `mostReadPosts()` resolves it against published posts,
+      drops a slug that no longer exists and any duplicate, and caps the list, so
+      a deleted article can never leave a hole in the rail.
+    - `src/components/MostRead.tsx` renders one of two honest states. With
+      entries: "Most read" and "The pieces readers open most, according to the
+      site’s analytics." With none (today): "Start here" and "A few pieces we
+      would hand a first-time reader. The site does not track readers, so this
+      is not a ranking." Cards are real posts either way — no counts, no rank
+      badges, no invented order.
+    - `src/pages/NotFound.tsx` renders that rail instead of the old section. No
+      analytics snippet, no vendor, no placeholder id went into the HTML.
+
+    **Verified:** new `tests/popular.test.ts` (7 tests) server-renders the real
+    component with the real posts and asks the real Worker: as shipped it says
+    "Start here", carries the "does not track readers" copy, links three real
+    `featuredPosts()`, never says "Most read" or "Popular right now"; given real
+    slugs it becomes a "Most read" ranking in that order, drops an unknown or
+    repeated slug, and does not pad a short list with editor picks under a
+    ranking heading; `MOST_READ` is empty and every entry it ever gets must
+    resolve to a published post; `/no-such-page` is a 404 titled "Page not found
+    | Aclevo Blog" with no popularity claim. Against the built client
+    (`vite preview`, `/no-such-page`): h1 "This page went to press without us",
+    rail heading **"Start here"**, the honest copy, links to
+    `/blog/prompt-library-for-marketers`, `/blog/cold-email-templates`,
+    `/blog/support-is-the-new-marketing`, and `Popular right now` absent. Against
+    the Worker (`bun run dev`): `/no-such-page` → **404** with
+    `<title>Page not found | Aclevo Blog</title>` and the same absence; `/` still
+    200. `bun run verify` **10/10 in 212.7s**, 166 tests in 20 files,
+    `dist/client` 10,009,570 bytes (95.5% of cap, 476,190 left).
+
+    **Needs you:** the analytics provider and key. That is the only way
+    `MOST_READ` can ever be filled honestly — nothing is tracked today, so there
+    are no numbers to rank, and inventing a vendor, a script id or a ranking was
+    the one thing this entry could not do. When you have data, paste the top
+    slugs into `MOST_READ`, best first, and the rail becomes a real "Most read".
 11. **C11. Per-post share cards.** Every share uses the post cover, and archive
     covers are low-res screenshots. Generating 1200×630 cards at build would fix
     previews, but ~30 cards at ~60 KB each is ~1.8 MB against 479 KB of

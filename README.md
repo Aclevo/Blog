@@ -194,6 +194,15 @@ Notes:
 - `src/data.ts` holds the site structure: name and nav, categories, authors,
   newsletters, resources, shows and episodes. It re-exports `POSTS`, `PHOTOS`
   and the post types from the content layer, so existing imports keep working.
+- **Most read.** The rail under the 404 page reads `MOST_READ` in
+  `src/data.ts`: post slugs in read order. It ships empty because the site has
+  no analytics, and while it is empty the rail says "Start here" and shows
+  editor picks, with copy that says it is not a ranking — the old "Popular
+  right now" heading claimed reader numbers nobody had. Paste your top slugs
+  (best first) into `MOST_READ` and it becomes a real "Most read"; a slug that
+  is not a published post is ignored. Nothing is tracked client-side today, so
+  adding an analytics provider and its key is your call — `TODO.md` C10 records
+  it as waiting on you.
 - Images: `PHOTOS` in `src/data.ts` is the one place photo paths live (shipped
   files in `public/images`, originals in `media/images`, which is not uploaded).
   Replace the originals or the paths with your own photography, then run
