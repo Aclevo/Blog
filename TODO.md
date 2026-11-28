@@ -1202,10 +1202,13 @@ pass. Items that need an owner decision say so instead of inventing an answer.
       wrong cover descriptions and both FreeOffice figure captions, and pinned
       the corrected text in `tests/archive.test.ts`.
 
-- [ ] **A8. Machine-readable archive source manifest.** Add one entry per post
+- [x] **A8. Machine-readable archive source manifest.** Add one entry per post
       with WordPress ID, original date, known legacy slugs, source availability
       and audit status. Use it from the archive tests so a restored post cannot
-      disappear from the provenance record.
+      disappear from the provenance record. **Done:**
+      `src/content/archive-sources.ts` holds all 25 WordPress IDs, dates, block
+      counts and legacy slugs; `tests/archive-sources.test.ts` checks them and
+      the A2 redirect map is generated from the same manifest.
 
 - [ ] **A9. Archive licensing and attribution decision.** Record that the
       original site declared its content CC-BY-SA 4.0, decide whether that notice

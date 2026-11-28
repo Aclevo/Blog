@@ -24,8 +24,9 @@ rendering with its own edits.
    representation differs from HTML.
 5. Check every source slug against `POSTS` before comparing text.
 
-The temporary database is not committed. `TODO.md` A8 records the durable
-per-post manifest.
+The temporary database is not committed. The durable per-post record lives in
+`src/content/archive-sources.ts`, with the WordPress IDs, original dates,
+legacy slugs and audit counts checked by `tests/archive-sources.test.ts`.
 
 ## Result
 
