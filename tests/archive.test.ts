@@ -235,6 +235,21 @@ describe('archive text repairs', () => {
     expect(vpn).not.toContain("VPN's are")
   })
 
+  test('the remaining clear grammar slips are repaired', async () => {
+    const august = await page('aclevo-live-more-the-august-update')
+    const lateralgm = await page('lateralgm-an-open-source-alternative-to-gamemaker')
+    const maple = await page('maplestory-2-game-review')
+
+    expect(august).toContain('it may be co-hosted as well')
+    expect(august).not.toContain('it may co-hosted')
+    expect(lateralgm).toContain('all of the features that Game Maker offers for free')
+    expect(lateralgm).toContain('Consumers should try this alternative first')
+    expect(lateralgm).not.toContain('features that Game Maker for free')
+    expect(lateralgm).not.toContain('Consumers should this alternative')
+    expect(maple).toContain('MapleStory 2 is an MMORPG')
+    expect(maple).not.toContain('is a MMORPG')
+  })
+
   test('link labels and surrounding words keep their spaces', async () => {
     const facebook = await page('how-to-remove-your-facebook-why-you-should')
     const mario = await page('mario-kart-tour-review')

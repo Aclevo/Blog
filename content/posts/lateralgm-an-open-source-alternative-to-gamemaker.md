@@ -16,7 +16,7 @@ Why should you consider LateralGM? Let's face it, Game Maker (the one by YoYo Ga
 
 ## Why LateralGM? Is it Stable?
 
-With LateralGM, you get all of the features that Game Maker for free. On top of that, all of the code is public on GitHub. You can find all the code available [here](https://github.com/enigma-dev/enigma-dev). Clone the repository there to install the software. It's the best way to use the software. It basically works just like Game Maker (8) would, however there are some takeaways from using this over YoYo Game's version. Some differences include:
+With LateralGM, you get all of the features that Game Maker offers for free. On top of that, all of the code is public on GitHub. You can find all the code available [here](https://github.com/enigma-dev/enigma-dev). Clone the repository there to install the software. It's the best way to use the software. It basically works just like Game Maker (8) would, however there are some takeaways from using this over YoYo Game's version. Some differences include:
 
 - Some bugs need to be worked out. For instance, the built-in editor for working with in-game sprites doesn't function well. A workaround is to use an external program to work with the game's objects.
 - The code will be compiled using C++ and Make. You can even read the output to make sure your game is not executing any bad code. This however will cost you some time to compile.
@@ -24,4 +24,4 @@ With LateralGM, you get all of the features that Game Maker for free. On top of 
 
 ## Conclusion
 
-Whether to decide between open source software and paying for a commercial product is always a debate. Consumers should this alternative first before going to pick up YoYo Game's version of Game Maker. This version might just save a few hundred dollars depending on your use case. You get to see all the code you are compiling before you release your project to the open world, which may get more users' trust.
+Whether to decide between open source software and paying for a commercial product is always a debate. Consumers should try this alternative first before going to pick up YoYo Game's version of Game Maker. This version might just save a few hundred dollars depending on your use case. You get to see all the code you are compiling before you release your project to the open world, which may get more users' trust.

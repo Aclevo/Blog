@@ -58,6 +58,9 @@ from the Wayback copy where one still exists:
 | `mario-kart-tour-review.md` | `…free-#)or chancing` and `easy to[get rubies…` — links glued to the following and preceding words. | Spaces restored on both sides: `…free-#) or chancing` and `easy to [get rubies…`. |
 | `discord-and-their-new-policies-how-they-affect-you.md` | `…and the[terms of service](…)` — no space before the link. | `…and the [terms of service](…)`. |
 | `freeoffice-suite-review.md` | `…features.](…)In the end` — no space after the link. | `…features.](…) In the end`. |
+| `aclevo-live-more-the-august-update.md` | `it may co-hosted as well` — the passive is missing its auxiliary. | `it may be co-hosted as well`. |
+| `lateralgm-an-open-source-alternative-to-gamemaker.md` | `features that Game Maker for free` — the verb is missing; `Consumers should this alternative first` — the verb is missing too. | `features that Game Maker offers for free`; `Consumers should try this alternative first`. |
+| `maplestory-2-game-review.md` | `a MMORPG` — wrong indefinite article before a vowel sound. | `an MMORPG`. |
 | `arch-linux-experiments-1-removing-pacman.md` | `**pacman**myself` and `**pacman.**Read` glued emphasis to the next word; `warns that is designated at a HoldPkg` dropped two words; `When do you remove it` carried a stray "do". | `**pacman** myself`, `**pacman.** Read`, `warns that it is designated as a HoldPkg`, and `When you remove it`. |
 | `game-review-final-fantasy-xv-first-impressions.md` | `slightly dummed down`. | `slightly dumbed down`. |
 | `a-new-aclevo-the-may-update.md` | `on time and profesionally`, `feedback form our fans`, and `leaving there three official Owners`. | `on time and professionally`, `feedback from our fans`, and `leaving their three official Owners`. |
@@ -68,6 +71,13 @@ The table is checked twice: `bun run content`'s internal-link check resolves the
 internal links, and `tests/archive.test.ts` asserts each repaired sentence and
 link is in the served HTML for that route, and that the damaged fragments are
 gone.
+
+**Reviewed and left alone.** The same pass found `ringing himself him at four
+votes` in the May update. It may be a duplicated word, but the intended verb is
+not certain enough to rewrite in an archive post, so it stays. The same rule
+kept the archive's voice in the `This following agreement…`, `some certain
+system programs` and `an existent Python web-server` phrasings: they read as the
+author wrote them, not as conversion damage.
 
 ## External links
 

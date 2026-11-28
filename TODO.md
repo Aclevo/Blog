@@ -1178,11 +1178,13 @@ pass. Items that need an owner decision say so instead of inventing an answer.
       and the contact-form, SuperNova, Arch cross-post and sign-in-gated Mario
       Kart destinations are recorded as owner decisions.
 
-- [ ] **A5. Policy-bound copyedit pass.** Fix only unambiguous remaining errors
+- [x] **A5. Policy-bound copyedit pass.** Fix only unambiguous remaining errors
       such as `it may co-hosted`, `Consumers should this alternative`, `features
       that Game Maker for free` and `a MMORPG`; leave voice, style and ambiguous
       phrasing alone. Record each fix and the deliberately skipped examples in
-      `ARCHIVE.md` and pin the changed text in tests.
+      `ARCHIVE.md` and pin the changed text in tests. **Done:** fixed the missing
+      auxiliary, two missing verbs, and the `a MMORPG` article; recorded the
+      repaired posts and the reviewed-but-untouched voice examples.
 
 - [ ] **A6. Archive-integrity guard.** Add a test that scans every Markdown file
       for the damage classes fixed by hand: glued bold markers, malformed link

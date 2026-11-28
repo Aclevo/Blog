@@ -444,7 +444,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "[MapleStory 2 is a MMORPG for the fans of the original MapleStory](https://maplestory.nexon.net/ms2archive), although it's not designed in that aspect it's aimed at people that like MapleStory but would like more to the story and quite a bit better graphics."
+        "text": "[MapleStory 2 is an MMORPG for the fans of the original MapleStory](https://maplestory.nexon.net/ms2archive), although it's not designed in that aspect it's aimed at people that like MapleStory but would like more to the story and quite a bit better graphics."
       },
       {
         "type": "p",
@@ -608,7 +608,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "Gameplay of the life simulator games \"The Sims 3\" and \"The Sims 4\" by Maxis and Electronic Arts with commentary by Reasonably Selenium. Like the previous series idea, it may co-hosted as well. This series may also be livestreamed."
+        "text": "Gameplay of the life simulator games \"The Sims 3\" and \"The Sims 4\" by Maxis and Electronic Arts with commentary by Reasonably Selenium. Like the previous series idea, it may be co-hosted as well. This series may also be livestreamed."
       },
       {
         "type": "h3",
@@ -1350,7 +1350,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "With LateralGM, you get all of the features that Game Maker for free. On top of that, all of the code is public on GitHub. You can find all the code available [here](https://github.com/enigma-dev/enigma-dev). Clone the repository there to install the software. It's the best way to use the software. It basically works just like Game Maker (8) would, however there are some takeaways from using this over YoYo Game's version. Some differences include:"
+        "text": "With LateralGM, you get all of the features that Game Maker offers for free. On top of that, all of the code is public on GitHub. You can find all the code available [here](https://github.com/enigma-dev/enigma-dev). Clone the repository there to install the software. It's the best way to use the software. It basically works just like Game Maker (8) would, however there are some takeaways from using this over YoYo Game's version. Some differences include:"
       },
       {
         "type": "list",
@@ -1367,7 +1367,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "Whether to decide between open source software and paying for a commercial product is always a debate. Consumers should this alternative first before going to pick up YoYo Game's version of Game Maker. This version might just save a few hundred dollars depending on your use case. You get to see all the code you are compiling before you release your project to the open world, which may get more users' trust."
+        "text": "Whether to decide between open source software and paying for a commercial product is always a debate. Consumers should try this alternative first before going to pick up YoYo Game's version of Game Maker. This version might just save a few hundred dollars depending on your use case. You get to see all the code you are compiling before you release your project to the open world, which may get more users' trust."
       }
     ]
   },

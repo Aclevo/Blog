@@ -72,7 +72,7 @@ Gameplay of the train simulator game "Train Simulator 2019" by DoveTail Games wi
 
 ### Let's Play The Sims
 
-Gameplay of the life simulator games "The Sims 3" and "The Sims 4" by Maxis and Electronic Arts with commentary by Reasonably Selenium. Like the previous series idea, it may co-hosted as well. This series may also be livestreamed.
+Gameplay of the life simulator games "The Sims 3" and "The Sims 4" by Maxis and Electronic Arts with commentary by Reasonably Selenium. Like the previous series idea, it may be co-hosted as well. This series may also be livestreamed.
 
 ### Let's Play Cities: Skylines
 
