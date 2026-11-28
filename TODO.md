@@ -807,9 +807,9 @@ the risk of decay, per unit of effort.
 
 ## Ranked follow-up proposals — brainstorm, 2026-11-28
 
-Ranked by value to this blog, newest review first. C2 and C3 are done (below);
-the rest are unstarted, and the mission executes them one at a time, top down,
-each getting its own verified entry above when it is done. The already-tracked open
+Ranked by value to this blog, newest review first. C2, C3 and C4 are done
+(below); the rest are unstarted, and the mission executes them one at a time,
+top down, each getting its own verified entry above when it is done. The already-tracked open
 items are **#6 / B1** (newsletter provider), **B10** (full-content RSS decision),
 **B11b** (real gating), **H11** and **H12**; everything below is new unless it
 says otherwise.
@@ -862,12 +862,28 @@ says otherwise.
    `h1`, title unchanged), so it is replaced, not duplicated. `bun run verify`
    9/9 in 120.7s; `dist/client` unchanged at 10,006,759 bytes (Worker-only
    change), budget still 95.4%. No deploy.
-4. **C4. Full-text search.** Search scores title, dek, tags and author only
-   (`src/components/SearchOverlay.tsx`), so "pacman" finds a post only if it is
-   tagged that. The archive is long-form and topic-dense (the 30 Markdown files
-   are 99 KB on disk, so a body index stays around 100 KB) and letting results
-   show a matching snippet with the term highlighted makes the archive findable.
-   Effort: S–M.
+4. **C4. Full-text search.** — **Done.** Search now reads each post's body
+   (`src/lib/search.ts`), not just its card: `searchPosts` flattens every
+   prose-bearing block (paragraphs, headings, quotes and cites, lists, callouts,
+   stats, code, image captions), strips the inline Markdown markers, and
+   requires every term (AND). Ranking keeps its shape — title 3, dek/tag/author
+   1, body-only 1, newest first on a tie — and a body-only hit carries a
+   `…`-trimmed snippet around the earliest match, which the palette renders with
+   each term in `<mark>`. Bodies were already in the bundle through
+   `posts.generated.ts`, so no separate index ships; the client grew 1,740 bytes
+   to 10,008,499 (95.5% of cap, 477,261 left). Verified: new
+   `tests/search.test.ts` (7 tests, 127 total) against the real corpus — a word
+   that appears only in a body is findable and its snippet contains it,
+   "neocities" resolves to the static-blog post while that post's card never
+   mentions the word, a title match outranks a body-only match, `neocities
+   zzzqqq` returns nothing (AND), case and spacing do not matter, author/topic/
+   tag terms still match, the empty query is the five newest with no snippets,
+   and regex characters in a query are searched as text. Real interaction on
+   `vite preview` (built client): Ctrl+K, typed "neocities" → 1 result,
+   "… Publishing on GeoCities A Classic Static Web-host: NeoCities – …" with two
+   `<mark>NeoCities</mark>`, `aria-activedescendant` pointing at that post, Enter
+   navigated to `/blog/blogging-with-a-static-blog-static-vs-dynamic-websites`,
+   and the console stayed empty. `bun run verify` 9/9 in 120.7s.
 5. **C5. Decide full-content RSS (B10).** Already tracked, listed here because
    it is the cheapest distribution win: an archive blog is read in feed readers,
    and dek-only items force a site visit for every post. Effort: S once decided.

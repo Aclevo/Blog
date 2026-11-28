@@ -12,7 +12,9 @@ downloadable templates and guides with type tabs and a sample download form;
 podcast pages (`/podcasts`, `/podcasts/:show`) with a sticky mini player that
 previews progress (no audio files ship, so every playback surface is labelled a
 preview); saved posts (`/saved`); author pages; Newsletters;
-a search palette (Ctrl/Cmd K or `/`); a light/dark theme toggle; a 404 page; and a live
+a search palette (Ctrl/Cmd K or `/`) over titles, topics, tags, authors and full
+article text, with a highlighted snippet from the body; a light/dark theme
+toggle; a 404 page; and a live
 [style guide](/styleguide) (`/styleguide`, also linked in the footer).
 
 ## Run it
@@ -215,8 +217,10 @@ Notes:
 - `src/lib/` holds the state: `storage.ts` (a tiny persisted store used for
   theme, bookmarks, reading progress, the player and the download lead),
   `player.ts` (global podcast player), `meta.ts` (per-route title and
-  share-card tags), `params.ts` (`?page=` and filter URLs), `motion.ts`
-  (motion tokens mirrored from the CSS).
+  share-card tags),   `params.ts` (`?page=` and filter URLs), `motion.ts`
+  (motion tokens mirrored from the CSS), `search.ts` (full-text search over post
+  bodies — AND across terms, title beats dek/tag/author beats body-only — plus
+  the snippet window the palette highlights).
 - Resources and podcasts live in `src/data.ts` too (`RESOURCES`, `SHOWS`,
   `EPISODES`). Episodes have no audio in this template, so the player runs a
   clock; set `audio` on an episode and drive an `<audio>` element from
