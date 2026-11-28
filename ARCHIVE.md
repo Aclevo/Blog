@@ -79,6 +79,25 @@ kept the archive's voice in the `This following agreement…`, `some certain
 system programs` and `an existent Python web-server` phrasings: they read as the
 author wrote them, not as conversion damage.
 
+## Alt text and captions
+
+The 28 November 2026 pass checked the covers and the in-body figure descriptions
+against the images. The clearly wrong or generic descriptions were replaced:
+
+- the static-blog cover now describes the blackboard of hand-drawn icons, not
+  `icon, finance, bank`;
+- the merger cover describes the two people at the table, not an `open book with
+  person s hand on top`;
+- the Discord, 2021, GPL, Mario Kart, milkshake, CloudReady and LateralGM
+  covers now name what is actually in the image instead of clip-art or stock
+  shorthand;
+- the two FreeOffice figures and their captions now describe the two-monitor
+  desk and the silhouetted conversation, rather than claiming Windows and macOS
+  or listing abstract tags.
+
+Descriptions that were already specific were left alone. No alt text was
+generated from a filename or from the article topic.
+
 ## External links
 
 Internal links are checked at build time (B12); external ones are taken on

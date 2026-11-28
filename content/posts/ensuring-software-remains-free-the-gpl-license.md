@@ -8,7 +8,7 @@ author: theoceanbreeze
 date: 2021-07-01
 cover:
   photo: wp-ensuring-software-remains-free-the-gpl-license-cover
-  alt: "black flat screen computer monitor"
+  alt: "A laptop screen showing a property list file open in a code editor"
 ---
 After a lot of reflection from the team and board members at Cob:web-Aclevo, we have discussed and come to an agreement that we should make the switch from MIT Licenses to [the GNU General Public License 3.0](https://opensource.org/license/gpl-3-0) (also referred to as: GPL or GPL3).
 

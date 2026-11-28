@@ -8,7 +8,7 @@ author: theoceanbreeze
 date: 2019-09-11
 cover:
   photo: wp-freeoffice-suite-review-1
-  alt: "A screenshot from the FreeOffice review"
+  alt: "Two desktop monitors on a desk, one showing Windows and the other a software review page"
 ---
 [FreeOffice Suite Review Video made by TheOceanBreeze](https://www.youtube.com/watch?v=Qh4ODF5TiRo)
 
@@ -23,9 +23,9 @@ FreeOffice is an office application made by SoftMaker, a company based in German
 - Finally, instead of Microsoft PowerPoint for presentations: try Presentations
 
 ::: figure photo:wp-freeoffice-suite-review-1
-computers running windows and mac os
+Two desktop monitors on a desk, one showing Windows and the other a software review page
 ---
-computers running windows and mac os
+Two desktop monitors on a desk, one showing Windows and the other a software review page
 :::
 
 ## Software Compatibility and Features
@@ -33,9 +33,9 @@ computers running windows and mac os
 Windows, Mac OS, and Linux are supported for both 32-bit and 64-bit platforms. They also have versions for both Android and iOS. Unfortunately, I do not have information on whether or not this will work on a Raspberry Pi. Regardless of the operating system, this is a satisfactory alternative. [Consider checking out the suite yourself to see more features.](https://www.freeoffice.com/en/) In the end, the user knows what's best. Play around to see if it meets your requirements and needs.
 
 ::: figure photo:wp-freeoffice-suite-review-2
-consulting, information, conversation
+Silhouettes of two people talking in chairs
 ---
-consulting, information, conversation
+Silhouettes of two people talking in chairs
 :::
 
 ## FreeOffice: A Manjaro Linux Debacle?

@@ -310,6 +310,30 @@ describe('archive text repairs', () => {
     expect(finalFantasy?.dek).not.toContain('squareenixgames.com')
   })
 
+  test('the archive covers and figures carry the corrected descriptions', () => {
+    const alt = (slug: string) => POSTS.find((p) => p.slug === slug)?.cover.alt
+    expect(alt('blogging-with-a-static-blog-static-vs-dynamic-websites')).toContain('blackboard covered in hand-drawn')
+    expect(alt('cobweb-development-aclevo-brand-merger-agreement')).toContain('Two people seated at a table')
+    expect(alt('discord-and-their-new-policies-how-they-affect-you')).toContain('three-dimensional blue Discord logo')
+    expect(alt('what-is-aclevo-in-2021')).toContain('2021 written in sparkler light')
+    expect(alt('ensuring-software-remains-free-the-gpl-license')).toContain('property list file')
+    expect(alt('mario-kart-tour-review')).toBe('A screenshot of Mario Kart Tour on the Google Play Store')
+    expect(alt('vegan-dairy-free-oreo-milkshake-ice-cream-optional')).toContain('chocolate-drizzled milkshake')
+    expect(alt('is-neverware-cloudready-for-your-laptop')).toContain('CloudReady logo')
+    expect(alt('lateralgm-an-open-source-alternative-to-gamemaker')).toContain('LateralGM interface')
+
+    const freeoffice = POSTS.find((p) => p.slug === 'freeoffice-suite-review')
+    const figures = freeoffice?.body.filter((b): b is { type: 'image'; cover: { alt: string }; caption?: string } => b.type === 'image')
+    expect(figures?.map((figure) => figure.cover.alt)).toEqual([
+      'Two desktop monitors on a desk, one showing Windows and the other a software review page',
+      'Silhouettes of two people talking in chairs',
+    ])
+    expect(figures?.map((figure) => figure.caption)).toEqual([
+      'Two desktop monitors on a desk, one showing Windows and the other a software review page',
+      'Silhouettes of two people talking in chairs',
+    ])
+  })
+
   test('ARCHIVE.md records the repairs as made, and the link sweep as done with its fallout named', () => {
     const doc = readFileSync(new URL('../ARCHIVE.md', import.meta.url), 'utf8')
     expect(doc).toContain('## Repairs made to the archive text')

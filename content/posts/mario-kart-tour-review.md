@@ -8,7 +8,7 @@ author: lemonarchive
 date: 2019-10-15
 cover:
   photo: wp-mario-kart-tour-review-cover
-  alt: "a screenshot Mario Kart Tour on the Google Play Store"
+  alt: "A screenshot of Mario Kart Tour on the Google Play Store"
 ---
 Hey! I'm Lemon, and if you're like me, you like Mario Kart. Mario Kart is in my opinion one of the best multiplayer racing games out there. It's fun to play with friends (if they last while playing this game) and by yourself, and Mario Kart Tour is one of their latest additions.
 

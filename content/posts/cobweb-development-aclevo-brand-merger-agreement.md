@@ -8,7 +8,7 @@ author: theoceanbreeze
 date: 2021-06-26
 cover:
   photo: wp-cobweb-development-aclevo-brand-merger-agreement-cover
-  alt: "open book with person s hand on top"
+  alt: "Two people seated at a table with notebooks and laptops, hands clasped in the foreground"
 ---
 This following agreement will lay upon the foundations of merging the brands of Cob:web Development and Aclevo in a fair manner. As part of the Cob:web-Aclevo agreement, Cob:web Development and Aclevo agree to merge brands upon the following conditions:
 

@@ -16,7 +16,7 @@ export const POSTS: Post[] = [
     "date": "2021-07-01",
     "cover": {
       "photo": "wp-ensuring-software-remains-free-the-gpl-license-cover",
-      "alt": "black flat screen computer monitor"
+      "alt": "A laptop screen showing a property list file open in a code editor"
     },
     "body": [
       {
@@ -60,7 +60,7 @@ export const POSTS: Post[] = [
     "date": "2021-06-26",
     "cover": {
       "photo": "wp-cobweb-development-aclevo-brand-merger-agreement-cover",
-      "alt": "open book with person s hand on top"
+      "alt": "Two people seated at a table with notebooks and laptops, hands clasped in the foreground"
     },
     "body": [
       {
@@ -166,7 +166,7 @@ export const POSTS: Post[] = [
     "date": "2021-03-20",
     "cover": {
       "photo": "wp-what-is-aclevo-in-2021-cover",
-      "alt": "yellow and red light streaks"
+      "alt": "The year 2021 written in sparkler light against a black background"
     },
     "body": [
       {
@@ -290,7 +290,7 @@ export const POSTS: Post[] = [
     "date": "2019-10-15",
     "cover": {
       "photo": "wp-mario-kart-tour-review-cover",
-      "alt": "a screenshot Mario Kart Tour on the Google Play Store"
+      "alt": "A screenshot of Mario Kart Tour on the Google Play Store"
     },
     "body": [
       {
@@ -336,7 +336,7 @@ export const POSTS: Post[] = [
     "date": "2019-09-11",
     "cover": {
       "photo": "wp-freeoffice-suite-review-1",
-      "alt": "A screenshot from the FreeOffice review"
+      "alt": "Two desktop monitors on a desk, one showing Windows and the other a software review page"
     },
     "body": [
       {
@@ -376,9 +376,9 @@ export const POSTS: Post[] = [
         "type": "image",
         "cover": {
           "photo": "wp-freeoffice-suite-review-1",
-          "alt": "computers running windows and mac os"
+          "alt": "Two desktop monitors on a desk, one showing Windows and the other a software review page"
         },
-        "caption": "computers running windows and mac os"
+        "caption": "Two desktop monitors on a desk, one showing Windows and the other a software review page"
       },
       {
         "type": "h2",
@@ -392,9 +392,9 @@ export const POSTS: Post[] = [
         "type": "image",
         "cover": {
           "photo": "wp-freeoffice-suite-review-2",
-          "alt": "consulting, information, conversation"
+          "alt": "Silhouettes of two people talking in chairs"
         },
-        "caption": "consulting, information, conversation"
+        "caption": "Silhouettes of two people talking in chairs"
       },
       {
         "type": "h2",
@@ -1227,7 +1227,7 @@ export const POSTS: Post[] = [
     "date": "2019-02-12",
     "cover": {
       "photo": "wp-blogging-with-a-static-blog-static-vs-dynamic-websites-cover",
-      "alt": "icon, finance, bank"
+      "alt": "A blackboard covered in hand-drawn business and technology icons"
     },
     "body": [
       {
@@ -1333,7 +1333,7 @@ export const POSTS: Post[] = [
     "date": "2019-02-11",
     "cover": {
       "photo": "wp-lateralgm-an-open-source-alternative-to-gamemaker-cover",
-      "alt": "a screenshot of the interface of lateralgm"
+      "alt": "A screenshot of the LateralGM interface with its Preferences dialog open"
     },
     "body": [
       {
@@ -1476,7 +1476,7 @@ export const POSTS: Post[] = [
     "date": "2018-12-17",
     "cover": {
       "photo": "wp-super-smash-bros-ultimate-review-cover",
-      "alt": "super mario in blue and red shirt figurine, the main character of Super Smash Bros Ultimate"
+      "alt": "A Mario figurine in a red shirt and blue overalls, held in a hand"
     },
     "body": [
       {
@@ -1644,7 +1644,7 @@ export const POSTS: Post[] = [
     "date": "2017-05-13",
     "cover": {
       "photo": "wp-vegan-dairy-free-oreo-milkshake-ice-cream-optional-cover",
-      "alt": "full-filled glass of a milkshake on a table"
+      "alt": "A chocolate-drizzled milkshake with a striped straw on a wooden table"
     },
     "body": [
       {
@@ -1693,7 +1693,7 @@ export const POSTS: Post[] = [
     "date": "2017-05-01",
     "cover": {
       "photo": "wp-discord-and-their-new-policies-how-they-affect-you-cover",
-      "alt": "clip art of the Discord logo"
+      "alt": "A three-dimensional blue Discord logo on a dark blue background"
     },
     "body": [
       {
@@ -1920,7 +1920,7 @@ export const POSTS: Post[] = [
     "date": "2017-03-22",
     "cover": {
       "photo": "wp-is-neverware-cloudready-for-your-laptop-cover",
-      "alt": "a picture of the Neverware Cloudready Logo on a laptop"
+      "alt": "An open black laptop displaying the CloudReady logo"
     },
     "body": [
       {

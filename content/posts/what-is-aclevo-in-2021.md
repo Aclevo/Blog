@@ -8,7 +8,7 @@ author: jparchive
 date: 2021-03-20
 cover:
   photo: wp-what-is-aclevo-in-2021-cover
-  alt: "yellow and red light streaks"
+  alt: "The year 2021 written in sparkler light against a black background"
 ---
 It's been a long haul for all of these years, we have gone through many hardships and challenges, but things are bright in our future as we make our blog even better.
 

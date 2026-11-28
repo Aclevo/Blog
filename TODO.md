@@ -1194,11 +1194,13 @@ pass. Items that need an owner decision say so instead of inventing an answer.
       and links, doubled connectors, known brand fragments and the typos fixed
       in A1–A5; it reports `file:line` and changes nothing.
 
-- [ ] **A7. Archive alt-text and caption audit.** Inspect the covers and in-body
+- [x] **A7. Archive alt-text and caption audit.** Inspect the covers and in-body
       images, replace clearly wrong or empty descriptions (for example the
       static-blog cover's "icon, finance, bank"), and pin the corrected alt text.
       Captions and credits are checked at the same time; no generated text is
-      added where the image cannot be seen.
+      added where the image cannot be seen. **Done:** corrected nine clearly
+      wrong cover descriptions and both FreeOffice figure captions, and pinned
+      the corrected text in `tests/archive.test.ts`.
 
 - [ ] **A8. Machine-readable archive source manifest.** Add one entry per post
       with WordPress ID, original date, known legacy slugs, source availability

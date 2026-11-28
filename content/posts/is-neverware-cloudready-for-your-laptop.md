@@ -8,7 +8,7 @@ author: theoceanbreeze
 date: 2017-03-22
 cover:
   photo: wp-is-neverware-cloudready-for-your-laptop-cover
-  alt: "a picture of the Neverware Cloudready Logo on a laptop"
+  alt: "An open black laptop displaying the CloudReady logo"
 ---
 Yesterday night, I decided to try out a product that I haven't put to the test in years. My interest in NeverWare CloudReady sparked my interest yet again when I saw that they introduced a Multi-boot feature so that you could install it alongside Windows. NeverWare Cloudready is a port of Chromium OS that can be installed on older computers and laptops,
 

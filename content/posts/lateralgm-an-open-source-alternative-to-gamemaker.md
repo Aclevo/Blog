@@ -8,7 +8,7 @@ author: jparchive
 date: 2019-02-11
 cover:
   photo: wp-lateralgm-an-open-source-alternative-to-gamemaker-cover
-  alt: "a screenshot of the interface of lateralgm"
+  alt: "A screenshot of the LateralGM interface with its Preferences dialog open"
 ---
 ## Introduction
 

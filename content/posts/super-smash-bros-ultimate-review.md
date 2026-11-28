@@ -8,7 +8,7 @@ author: lemonarchive
 date: 2018-12-17
 cover:
   photo: wp-super-smash-bros-ultimate-review-cover
-  alt: "super mario in blue and red shirt figurine, the main character of Super Smash Bros Ultimate"
+  alt: "A Mario figurine in a red shirt and blue overalls, held in a hand"
 ---
 Well, before too many people make me look like a bumhole, I want to say that Smash Bros is a really fun and generally accepted Video Game series. The latest addition to the series is one of the best of the best at this time!
 

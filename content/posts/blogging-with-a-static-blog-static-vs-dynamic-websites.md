@@ -8,7 +8,7 @@ author: theoceanbreeze
 date: 2019-02-12
 cover:
   photo: wp-blogging-with-a-static-blog-static-vs-dynamic-websites-cover
-  alt: "icon, finance, bank"
+  alt: "A blackboard covered in hand-drawn business and technology icons"
 ---
 In the modern age, we are experienced in using blogging platforms like WordPress, Ghost, Blogger, Tumblr, and many other dynamic website generators. However, a new trend has been moving users as they are deciding to host their websites statically instead of using their dynamic counterparts. But why are people deciding to move forward with this new trend? Is it any better to use a static website as opposed to a dynamic one in web development? Why should I consider one of these over the other?
 

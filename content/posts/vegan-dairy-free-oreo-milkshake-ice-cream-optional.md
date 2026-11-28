@@ -8,7 +8,7 @@ author: theoceanbreeze
 date: 2017-05-13
 cover:
   photo: wp-vegan-dairy-free-oreo-milkshake-ice-cream-optional-cover
-  alt: "full-filled glass of a milkshake on a table"
+  alt: "A chocolate-drizzled milkshake with a striped straw on a wooden table"
 ---
 Do you crave milkshakes, but can't digest milk? As a person who cannot digest milk, I had the same problem as you, so I needed to find a good alternative that would satisfy my stomach. Looking around, I found the best way to make a milkshake without the milk, while still finding a way to adding fruit into the mix. Here is a list of ingredients that you will need to get started.
 

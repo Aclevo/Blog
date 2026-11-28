@@ -8,7 +8,7 @@ author: theoceanbreeze
 date: 2017-05-01
 cover:
   photo: wp-discord-and-their-new-policies-how-they-affect-you-cover
-  alt: "clip art of the Discord logo"
+  alt: "A three-dimensional blue Discord logo on a dark blue background"
 ---
 Just recently, Discord released new policies regarding text channels and personal messages. These changes include a new **Report** button, a new **Community Guidelines** policy, and restricting access to minors from using the service. Discord modified their Privacy Policy and Terms Of Service to reflect those changes. Here are five changes to expect with Discord.
 
