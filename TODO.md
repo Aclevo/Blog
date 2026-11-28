@@ -1134,3 +1134,63 @@ says otherwise.
     previews, but ~30 cards at ~60 KB each is ~1.8 MB against 479 KB of
     headroom, so this only works after C2 (or by rendering cards on demand in
     the Worker). Effort: M, and cap-gated.
+
+## Archive cleanup mission — 28 November 2026
+
+Nine ranked follow-ups from the full archive scan. They are worked in order;
+each is checked off only when its change is in the tree and its focused checks
+pass. Items that need an owner decision say so instead of inventing an answer.
+
+- [ ] **A1. Source-fidelity audit.** Compare every restored post with its
+      canonical WordPress post in `import/mysql.tar.gz` (read-only, MariaDB
+      10.11) and record what matches, what differs and what is genuinely
+      missing. The audit must cover all 25 posts, distinguish WordPress source
+      revisions from Wayback Nuxt revisions, and produce `ARCHIVE-SOURCES.md`
+      plus a test that the report still covers every current slug.
+
+- [ ] **A2. Legacy Nuxt URL redirects.** The Worker already 301s WordPress
+      date permalinks, but the old site also served `/blog/post/<old-slug>/`.
+      Add an explicit old-to-current slug table and a `/blog/post/:slug` redirect
+      so old inbound links and search results keep working, with tests for known
+      aliases, current slugs and unknown slugs.
+
+- [ ] **A3. Italic rendering.** Seven archive passages use single-asterisk
+      emphasis, but both inline renderers only understand bold, code and links,
+      so guest commentary and the Discord NSFW label currently show literal
+      asterisks. Add `*italic*` support to `Blocks.Inline` and the Worker's SSR
+      inline renderer, test both, and document the syntax in README.
+
+- [ ] **A4. Resolve dead archive media and links.** Recover the three May-update
+      images if any source survives; otherwise remove the dead image links while
+      keeping their captions as text. Replace the truncated WebRTC Control link
+      with the real add-on if it can be identified. For the remaining dead
+      destinations, either use a working/archived equivalent or record a clear
+      owner-decision entry in `ARCHIVE.md`; never invent a URL.
+
+- [ ] **A5. Policy-bound copyedit pass.** Fix only unambiguous remaining errors
+      such as `it may co-hosted`, `Consumers should this alternative`, `features
+      that Game Maker for free` and `a MMORPG`; leave voice, style and ambiguous
+      phrasing alone. Record each fix and the deliberately skipped examples in
+      `ARCHIVE.md` and pin the changed text in tests.
+
+- [ ] **A6. Archive-integrity guard.** Add a test that scans every Markdown file
+      for the damage classes fixed by hand: glued bold markers, malformed link
+      boundaries, known brand fragments and repeated import artifacts. The guard
+      must fail with the file and line, and must not rewrite content.
+
+- [ ] **A7. Archive alt-text and caption audit.** Inspect the covers and in-body
+      images, replace clearly wrong or empty descriptions (for example the
+      static-blog cover's "icon, finance, bank"), and pin the corrected alt text.
+      Captions and credits are checked at the same time; no generated text is
+      added where the image cannot be seen.
+
+- [ ] **A8. Machine-readable archive source manifest.** Add one entry per post
+      with WordPress ID, original date, known legacy slugs, source availability
+      and audit status. Use it from the archive tests so a restored post cannot
+      disappear from the provenance record.
+
+- [ ] **A9. Archive licensing and attribution decision.** Record that the
+      original site declared its content CC-BY-SA 4.0, decide whether that notice
+      belongs on the rebuilt archive, and implement the smallest honest option
+      (documentation or a reader-facing attribution) without asserting a licence
+      the owner has not chosen.
