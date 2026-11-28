@@ -1210,8 +1210,10 @@ pass. Items that need an owner decision say so instead of inventing an answer.
       counts and legacy slugs; `tests/archive-sources.test.ts` checks them and
       the A2 redirect map is generated from the same manifest.
 
-- [ ] **A9. Archive licensing and attribution decision.** Record that the
+- [x] **A9. Archive licensing and attribution decision.** Record that the
       original site declared its content CC-BY-SA 4.0, decide whether that notice
       belongs on the rebuilt archive, and implement the smallest honest option
       (documentation or a reader-facing attribution) without asserting a licence
-      the owner has not chosen.
+      the owner has not chosen. **Done:** `ARCHIVE.md` records the archived
+      `CC-BY-SA 4.0` footer and the decision to keep it as provenance only; no
+      site-wide licence claim is rendered until the owner confirms it.

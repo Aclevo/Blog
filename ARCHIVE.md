@@ -218,3 +218,21 @@ rather than invented here.
 - New posts are never backdated into the archive: a post dated before 2022 would
   be labelled as archive material, which is why the cutoff (and this file) says
   so out loud.
+
+## Licensing
+
+The archived Nuxt site carried this footer on its blog and about pages:
+
+> Website content is licensed under CC-BY-SA 4.0
+
+The capture is `web.archive.org/web/2021/https://aclevo.xyz/blog` (and the same
+notice on `/about`). That is evidence of the original publisher's notice, not a
+new licence decision by the owner of this rebuild. **Decision:** keep the
+archive's attribution and provenance in `ARCHIVE.md` and
+`ARCHIVE-SOURCES.md`, but do not put a site-wide CC-BY-SA claim in the footer or
+metadata until the owner confirms that the rebuild should carry the same
+licence. Adding the claim now would assert a licence grant the owner has not
+chosen.
+
+The source manifest records the audit date and WordPress provenance; the
+licensing decision is deliberately documentation-only for the same reason.

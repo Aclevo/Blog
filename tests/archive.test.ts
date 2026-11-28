@@ -346,4 +346,13 @@ describe('archive text repairs', () => {
     expect(doc).toContain('LINK-REPORT.md')
     expect(doc).toContain('Still needs a decision, not a guess')
   })
+
+  test('the licensing decision records the original notice without claiming it site-wide', async () => {
+    const doc = readFileSync(new URL('../ARCHIVE.md', import.meta.url), 'utf8')
+    const html = await (await get('/blog/is-neverware-cloudready-for-your-laptop')).text()
+    expect(doc).toContain('Website content is licensed under CC-BY-SA 4.0')
+    expect(doc).toContain('web.archive.org/web/2021/https://aclevo.xyz/blog')
+    expect(doc).toContain('do not put a site-wide CC-BY-SA claim')
+    expect(html).not.toContain('CC-BY-SA')
+  })
 })
