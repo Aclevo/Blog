@@ -5,21 +5,22 @@ import { slugify, type Block } from '../data'
 import { cx } from '../lib/cx'
 import { Cover } from './Cover'
 
-/** **bold**, `code` and [text](href) inside block text. */
+/** **bold**, *italic*, `code` and [text](href) inside block text. */
 export function Inline({ text }: { text: string }) {
   const parts: ReactNode[] = []
-  const re = /\*\*(.+?)\*\*|`(.+?)`|\[(.+?)\]\((.+?)\)/g
+  const re = /\*\*(.+?)\*\*|`(.+?)`|\[(.+?)\]\((.+?)\)|\*([^*\n]+?)\*/g
   let last = 0
   let m: RegExpExecArray | null
   while ((m = re.exec(text))) {
     if (m.index > last) parts.push(text.slice(last, m.index))
     if (m[1]) parts.push(<strong key={m.index}>{m[1]}</strong>)
     else if (m[2]) parts.push(<code key={m.index}>{m[2]}</code>)
-    else parts.push(
+    else if (m[3]) parts.push(
       <a key={m.index} href={m[4]} target="_blank" rel="noreferrer">
         {m[3]}
       </a>,
     )
+    else parts.push(<em key={m.index}>{m[5]}</em>)
     last = re.lastIndex
   }
   if (last < text.length) parts.push(text.slice(last))

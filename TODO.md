@@ -1159,11 +1159,13 @@ pass. Items that need an owner decision say so instead of inventing an answer.
       301s through `LEGACY_POST_SLUGS` (starting with the known LateralGM
       alias) and tests cover current, aliased and unknown slugs.
 
-- [ ] **A3. Italic rendering.** Seven archive passages use single-asterisk
+- [x] **A3. Italic rendering.** Seven archive passages use single-asterisk
       emphasis, but both inline renderers only understand bold, code and links,
       so guest commentary and the Discord NSFW label currently show literal
       asterisks. Add `*italic*` support to `Blocks.Inline` and the Worker's SSR
-      inline renderer, test both, and document the syntax in README.
+      inline renderer, test both, and document the syntax in README. **Done:**
+      both renderers emit `<em>`; React and served-HTML tests cover the May
+      commentary, Discord's NSFW label and the static-blog examples.
 
 - [ ] **A4. Resolve dead archive media and links.** Recover the three May-update
       images if any source survives; otherwise remove the dead image links while

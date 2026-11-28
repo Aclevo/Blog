@@ -60,7 +60,7 @@ hero: true                # optional: exactly one post
 ---
 ```
 
-Body syntax: paragraphs (inline `**bold**`, `` `code` ``, `[links](https://…)`),
+Body syntax: paragraphs (inline `**bold**`, `*italic*`, `` `code` ``, `[links](https://…)`),
 `## Heading` / `### Subheading` (which feed the table of contents), `- item` and
 `1. item` lists, `> quote` with an optional final `> — cite` line, fenced code
 with ```` ```ts filename.ts ````, and three directives:

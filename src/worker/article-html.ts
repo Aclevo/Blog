@@ -24,8 +24,8 @@ import { longDate } from '../lib/format'
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;')
 
-/* The same three inline forms `Blocks.Inline` renders: **bold**, `code`, [text](href). */
-const INLINE = /\*\*(.+?)\*\*|`(.+?)`|\[(.+?)\]\((.+?)\)/g
+/* The same four inline forms `Blocks.Inline` renders: **bold**, *italic*, `code`, [text](href). */
+const INLINE = /\*\*(.+?)\*\*|`(.+?)`|\[(.+?)\]\((.+?)\)|\*([^*\n]+?)\*/g
 
 function inline(text: string): string {
   let out = ''
@@ -36,7 +36,8 @@ function inline(text: string): string {
     out += esc(text.slice(last, m.index))
     if (m[1]) out += `<strong>${esc(m[1])}</strong>`
     else if (m[2]) out += `<code>${esc(m[2])}</code>`
-    else out += `<a href="${esc(m[4])}" rel="noreferrer">${esc(m[3])}</a>`
+    else if (m[3]) out += `<a href="${esc(m[4])}" rel="noreferrer">${esc(m[3])}</a>`
+    else out += `<em>${esc(m[5])}</em>`
     last = INLINE.lastIndex
   }
   return out + esc(text.slice(last))

@@ -65,6 +65,19 @@ describe('archive provenance', () => {
     }
   })
 
+  test('single-asterisk emphasis is rendered as italic, not left literal', async () => {
+    const may = await (await get('/blog/a-new-aclevo-the-may-update')).text()
+    const discord = await (await get('/blog/discord-and-their-new-policies-how-they-affect-you')).text()
+    const staticBlog = await (await get('/blog/blogging-with-a-static-blog-static-vs-dynamic-websites')).text()
+
+    expect(may).toContain('<em>Dottanarus here to explain the three-owner system.')
+    expect(may).toContain('<em>Hello there! I am Logan Swallows')
+    expect(discord).toContain('<em>Not Safe For Work</em>')
+    expect(staticBlog).toContain('<em>Examples: Netlify, GitHub Pages, GitLab Pages, Static.land, Now.sh</em>')
+    expect(may).not.toContain('*Dottanarus')
+    expect(discord).not.toContain('*Not Safe For Work*')
+  })
+
   test('old Nuxt /blog/post URLs 301 to the current post, including aliases', async () => {
     for (const [old, current] of [
       ['is-neverware-cloudready-for-your-laptop', 'is-neverware-cloudready-for-your-laptop'],
