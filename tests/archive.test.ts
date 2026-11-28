@@ -65,6 +65,14 @@ describe('archive provenance', () => {
     }
   })
 
+  test('ARCHIVE-SOURCES.md records the source audit for every restored post', () => {
+    const doc = readFileSync(new URL('../ARCHIVE-SOURCES.md', import.meta.url), 'utf8')
+    expect(doc).toContain('All **25 published posts**')
+    expect(doc).toContain('no missing body text')
+    expect(doc).toContain('275 source blocks')
+    for (const post of POSTS) expect(doc, `ARCHIVE-SOURCES.md should list ${post.slug}`).toContain(`\`${post.slug}\``)
+  })
+
   test('ARCHIVE.md documents the provenance and every outstanding repair', () => {
     const doc = readFileSync(new URL('../ARCHIVE.md', import.meta.url), 'utf8')
     const damaged = [

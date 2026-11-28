@@ -1141,12 +1141,15 @@ Nine ranked follow-ups from the full archive scan. They are worked in order;
 each is checked off only when its change is in the tree and its focused checks
 pass. Items that need an owner decision say so instead of inventing an answer.
 
-- [ ] **A1. Source-fidelity audit.** Compare every restored post with its
+- [x] **A1. Source-fidelity audit.** Compare every restored post with its
       canonical WordPress post in `import/mysql.tar.gz` (read-only, MariaDB
       10.11) and record what matches, what differs and what is genuinely
       missing. The audit must cover all 25 posts, distinguish WordPress source
       revisions from Wayback Nuxt revisions, and produce `ARCHIVE-SOURCES.md`
-      plus a test that the report still covers every current slug.
+      plus a test that the report still covers every current slug. **Done:**
+      `ARCHIVE-SOURCES.md` records all 25 posts, 275 source blocks and the nine
+      inspected representation differences; `tests/archive.test.ts` keeps the
+      report complete.
 
 - [ ] **A2. Legacy Nuxt URL redirects.** The Worker already 301s WordPress
       date permalinks, but the old site also served `/blog/post/<old-slug>/`.
