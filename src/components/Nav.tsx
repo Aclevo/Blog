@@ -13,15 +13,24 @@ import { Button, GithubMark, IconButton } from './ui'
 
 const GITHUB = 'https://github.com/Aclevo'
 
-/** The wordmark: "Aclevo" in white, "Blog" in the pale brand tint. Set in Anta. */
+/**
+ * The wordmark: "Aclevo" in white, "Blog" in the pale brand tint. Set in Anta.
+ *
+ * The two spans are separate for the colour, and the space between them is a
+ * real text node, so the link's own text is "Aclevo Blog" — its accessible name
+ * comes from what is on screen. An `aria-label` saying "Aclevo Blog home" used
+ * to override it, and "AclevoBlog" is not inside that string, which axe reports
+ * as a WCAG 2.5.3 label-in-name mismatch and which stops voice control from
+ * matching the visible text. Bare "Aclevo Blog" needs no "home" suffix to be
+ * understood next to the nav.
+ */
 export function Logo({ className }: { className?: string }) {
   return (
     <Link
       to="/"
-      aria-label={`${SITE.name} home`}
       className={cx('hit-y inline-flex items-baseline gap-1.5 font-display text-[26px] leading-none text-ink transition-opacity hover:opacity-90', className)}
     >
-      <span>{SITE.wordmark[0]}</span>
+      <span>{SITE.wordmark[0]}</span>{' '}
       <span className="text-accent">{SITE.wordmark[1]}</span>
     </Link>
   )

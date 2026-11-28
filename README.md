@@ -26,10 +26,13 @@ bun run build      # dist/client (assets) + dist/blog/index.js (Worker)
 bun run images     # regenerate the JPEG, WebP and AVIF files the site ships
 ```
 
-With the dev server running, three audits check the design contract:
+With the dev server running, four audits check the design contract:
 `bun run audit:layout` (shell alignment, overflow, prose width at 320–1920px),
-`bun run audit:text` (rendered text contrast, both themes) and
-`bun run contrast` (token pairs against the worst-case glass, no browser).
+`bun run audit:text` (rendered text contrast, both themes),
+`bun run audit:a11y` (axe-core at WCAG 2.2 AA plus landmarks, both themes at
+1440 and 390px, and the focus behaviour of search, the mobile menu and the
+player) and `bun run contrast` (token pairs against the worst-case glass, no
+browser).
 
 ## Write a post
 
@@ -113,9 +116,9 @@ cards without a bundler in the loop.
 WordPress site keep their original dates and bylines, and each one carries
 "From the archive — first published <date>" under the byline, both in the page
 React renders and in the no-JS HTML (`src/content/archive.ts`). `ARCHIVE.md`
-records where those posts came from, what the import repaired, and the four
-text repairs made to damaged archive sentences (and which links are still due
-the external-link sweep).
+records where those posts came from, what the import repaired, the four text
+repairs made to damaged archive sentences, and the external-link sweep it has
+had since.
 
 **Publishing is a deploy.** `bun run build` regenerates the content, builds the
 Worker and the SPA into `dist/`, and that is what gets uploaded (`deploy.json`).
@@ -267,7 +270,7 @@ Notes:
 One command runs everything, in order, and stops at the first failure:
 
 ```sh
-bun run verify     # 9 checks, ~2 minutes
+bun run verify     # 10 checks, ~3.5 minutes
 ```
 
 | step | what it proves |
@@ -279,22 +282,24 @@ bun run verify     # 9 checks, ~2 minutes
 | `build` + `postbuild` | the production bundle and Worker build |
 | `budget` | the built client fits the Sites 10 MiB upload cap, with headroom printed |
 | `audit:text` | rendered text, both themes, composited backgrounds |
+| `audit:a11y` | axe-core at WCAG 2.2 AA + landmarks on four routes, both themes, 1440 and 390px, plus search/menu/player focus behaviour |
 | `audit:layout` | 320–1920px: shared shell edges, no horizontal scroll, 720px prose |
 
-The last two drive headless Chromium against `vite preview` (the built client,
-not a dev server), so they measure what ships. Those two are what a stale
-generated module or a contrast/geometry regression used to slip past — both
-fail the gate now, which is verified by deliberately breaking a test and the
-layout and watching it exit 1.
+The last three drive headless Chromium against `vite preview` (the built client,
+not a dev server), so they measure what ships. They are what a stale generated
+module or a contrast, name or geometry regression used to slip past — each
+fails the gate now, which is verified by deliberately breaking a test, the
+layout and a control's accessible name and watching it exit 1.
 
-Without Chromium, `SKIP_AUDITS=1 bun run verify` runs the other six checks. If
+Without Chromium, `SKIP_AUDITS=1 bun run verify` runs the other seven checks. If
 Chromium is installed somewhere off `PATH`, set `CHROME_PATH`. CI
 (`.github/workflows/verify.yml`) installs Chromium through Playwright and runs
 the same command.
 
 The individual commands are still there for working on one thing:
-`bun run audit:layout`, `bun run audit:text`, `bun run contrast` expect a dev
-server on `127.0.0.1:5186` (override with `AUDIT_ORIGIN`).
+`bun run audit:layout`, `bun run audit:text`, `bun run audit:a11y` and
+`bun run contrast` expect a dev server on `127.0.0.1:5186` (override with
+`AUDIT_ORIGIN`).
 
 `bun run audit:links` is the one audit that is not in the gate: it needs the
 network, so it runs on demand. It probes every external link in

@@ -6,8 +6,8 @@
 
   Steps, in order: the Markdown -> module build, typecheck, tests, the token
   contrast check, the production build, the client bundle budget against the
-  Sites upload cap, then the rendered-text and geometry audits against `vite
-  preview` (the built client, not a dev server). Exits
+  Sites upload cap, then the rendered-text, accessibility and geometry audits
+  against `vite preview` (the built client, not a dev server). Exits
   non-zero on the first failure and always stops the preview server.
 
   The audits drive headless Chromium; set CHROME_PATH when it is not on PATH
@@ -63,7 +63,7 @@ try {
   step('budget', 'node', ['scripts/budget.mjs'])
 
   if (skipAudits) {
-    console.log('\nSKIP_AUDITS=1: skipping the two Chromium audits.')
+    console.log('\nSKIP_AUDITS=1: skipping the three Chromium audits.')
   } else {
     server = spawn('bunx', ['vite', 'preview', '--host', '127.0.0.1', '--port', port, '--strictPort'], {
       cwd: root,
@@ -79,6 +79,8 @@ try {
 
     const auditEnv = { ...process.env, AUDIT_ORIGIN: origin }
     step('audit:text', 'node', ['scripts/audit-text.mjs'], auditEnv)
+    // Before the slowest audit, so an accessibility regression reports early.
+    step('audit:a11y', 'node', ['scripts/audit-a11y.mjs'], auditEnv)
     step('audit:layout', 'node', ['scripts/audit-layout.mjs'], auditEnv)
   }
 } catch (error) {

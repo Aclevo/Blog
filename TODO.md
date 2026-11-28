@@ -807,9 +807,9 @@ the risk of decay, per unit of effort.
 
 ## Ranked follow-up proposals — brainstorm, 2026-11-28
 
-Ranked by value to this blog, newest review first. C2, C3, C4, C6 and C7 are
-done (below); C5 waits on the product decision that is yours, and C8 onward is
-unstarted. The mission executes them one at a time, top down, each getting its
+Ranked by value to this blog, newest review first. C2, C3, C4, C6, C7 and C8
+are done (below); C5 waits on the product decision that is yours, and C9 onward
+is unstarted. The mission executes them one at a time, top down, each getting its
 own verified entry above when it is done. The already-tracked open
 items are **#6 / B1** (newsletter provider), **B10** (full-content RSS decision),
 **B11b** (real gating), **H11** and **H12**; everything below is new unless it
@@ -976,12 +976,52 @@ says otherwise.
    direct links are present and the wrapper fragments they replaced are absent,
    with the archived copies kept on purpose still there. `bun run verify`: 9/9,
    146 tests, `dist/client` 10,007,779 bytes (95.4%, 477,981 left). No deploy.
-8. **C8. Accessibility audit beside the contrast and layout ones.** Alt text and
-   palette contrast are enforced; focus order, labels, landmarks, target sizes
-   and the dialog/player/menu behaviours are not. An `audit:a11y` step (axe-core
-   against `vite preview`, both themes, a few routes) would fit the existing
-   gate shape and catch the class of regression the design contract misses.
-   Effort: S–M.
+8. **C8. Accessibility audit beside the contrast and layout ones.** — **Done.**
+   `bun run audit:a11y` (`scripts/audit-a11y.mjs`, running axe-core 4.14.1 as a
+   devDependency only, so nothing ships) drives headless Chromium over CDP
+   against `vite preview` — the built client — on four routes (`/`, the first
+   post, `/styleguide`, `/podcasts`), in both themes, at 1440px and 390px. It
+   runs axe's default rules and counts WCAG 2.0/2.1/2.2 A and AA plus the
+   structural rules C8 names: `region`, `landmark-one-main`, `landmark-unique`,
+   `heading-order`, `page-has-heading-one` (and `target-size`, which is WCAG
+   2.2 AA). The other best-practice rules are neither printed nor counted. The
+   second half of the script drives the overlays with real key events, because
+   focus behaviour is not something a rule set can assert: search opens from the
+   nav at 1440 and 390px, the dialog has an accessible name and `aria-modal`,
+   focus moves into it, Tab stays inside for `focusables + 2` presses, Escape
+   closes it and focus returns to the nav; the mobile menu opens at 390 and
+   768px with a labelled close control, `aria-expanded="true"` on the opener and
+   Escape to close; the player starts from `/podcasts` with a named region,
+   every control named, and a `Seek` scrubber with `aria-valuetext`
+   ("0:00 of 48:00").
+
+   **The one real defect it found** was on every route in both themes: the
+   wordmark link carried `aria-label="Aclevo Blog home"` while its visible text
+   is `Aclevo` + `Blog` with no space between the spans — so the visible text
+   ("AclevoBlog") is not part of the accessible name. That is a WCAG 2.5.3
+   label-in-name mismatch and it breaks voice control ("click Aclevo Blog"
+   matches nothing); axe reported it twice per page (header and footer, the same
+   `Logo`). Fixed in `src/components/Nav.tsx`: the `aria-label` is gone and the
+   space between the two spans is a real text node, so the link's name is the
+   text on screen, "Aclevo Blog", while the two-colour wordmark is unchanged.
+   Everything else the audit covers was already correct — focus trap and
+   restore, `aria-modal`, every control named, landmarks, target size — so the
+   only other change is the gate step itself.
+
+   The shell is React-rendered, not part of the Worker's static HTML, so the
+   test assertion belongs on the markup React produces: `tests/a11y.test.ts`
+   server-renders `Logo` with `react-dom/server` and asserts no `aria-label`, the
+   visible text exactly "Aclevo Blog", the two-colour spans intact, and that
+   `audit:a11y` is a `verify` step while `axe-core` is a devDependency and not
+   a runtime one (it must not reach the bundle). The browser-side proof is the
+   audit itself: 16 route × theme × width runs with 0 violations and all five
+   behaviour probes green, and on the running preview the header link reads
+   `text: "Aclevo Blog"`, `ariaLabel: null`. The audit fails rather than passing
+   quietly if the page has not hydrated (an unhydrated document has no `main`
+   and no `h1`), which is how a stale preview was caught during this work.
+   Verified: `bun run verify` **10/10 in 213.4s** — the gate grew from nine
+   steps to ten because C8 adds the step it asked for; 150 tests in 18 files;
+   `dist/client` 10,007,752 bytes (95.4% of cap, 478,008 left). No deploy.
 9. **C9. Consolidate topics and tags.** Dozens of archive tags appear once
    ("slushie tutorial", "pacman package manager", …), each generating a thin
    page and splitting internal links; the site already has `RETIRED_TOPICS` with
