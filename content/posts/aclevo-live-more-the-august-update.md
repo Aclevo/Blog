@@ -112,7 +112,7 @@ a person is casting a vote into a box
 a person is casting a vote into a box
 :::
 
-To save the best for last, your Latest Election Results are here for your enjoyment. For those who do not know, Aclevo runs elections for it's President, Vice President, and it's Board Members every quarter (around four months).
+To save the best for last, your Latest Election Results are here for your enjoyment. For those who do not know, Aclevo runs elections for its President, Vice President, and its Board Members every quarter (around four months).
 
 This allows Aclevo to maintain a clean and fresh scent for everyone. While the Owners do maintain their positions, every other role that has control of this community is swapped around. Here are the results of the latest election, which ended in July:
 
@@ -136,7 +136,7 @@ Meanwhile, Nova and Scythal have returned to their positions as they greatly ser
 
 The past quarter of Aclevo has been fun and discovering, and who knows what the future holds. With many internal and external changes, we've been working hard on making our community great and successful for everyone.
 
-While summer is nearing it's end, a new door opens for us as we adventure into the school months of autumn (if you live in the Northern Hemisphere). With the new wiki about to be released soon to the public, to the inspiration of more new ideas that we can't wait to share, we believe the future will be fun.
+While summer is nearing its end, a new door opens for us as we adventure into the school months of autumn (if you live in the Northern Hemisphere). With the new wiki about to be released soon to the public, to the inspiration of more new ideas that we can't wait to share, we believe the future will be fun.
 
 You can help us make more fun by leaving a comment down in the comments below providing us feedback as to how we are doing, and even giving us new ideas that we can turn into a few new series.
 

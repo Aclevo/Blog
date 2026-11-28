@@ -41,15 +41,15 @@ The posts came from a server disk image, not an export file
 
 ## Repairs made to the archive text
 
-Ten passages were damaged by the old site's exports or the conversion. They
-were repaired in the Markdown files themselves, keeping the meaning and voice,
-and restoring the original wording from the Wayback copy where one still
-exists:
+These passages were damaged by the old site's exports or the conversion, or
+carried clear typos from publication. They were repaired in the Markdown files
+themselves, keeping the meaning and voice, and restoring the original wording
+from the Wayback copy where one still exists:
 
 | Post | Was | Now |
 | --- | --- | --- |
-| `blogging-with-a-static-blog-static-vs-dynamic-websites.md` | "Soalternative to Wordpressme even embed features…" (words dropped where links had been), with NeoCities and Netlify pointing at `web.archive.org/.../neocities.html` and `.../netlify.html`. | "Some even embed features into the website to make them more dynamic." — the sentence recovered from the archived page — with NeoCities and Netlify linked to `neocities.org` and `netlify.com`. |
-| `discord-and-their-new-policies-how-they-affect-you.md` | `to comply with"**COPPA**", Discord will delete knowingly collect personal information`, plus a contact link to an archived Cloudflare email-protection page that hides the address. | `to comply with **COPPA**, Discord will delete or not knowingly collect personal information` — the missing "or not" restored — and "contact Discord staff" now points at `support.discord.com`. |
+| `blogging-with-a-static-blog-static-vs-dynamic-websites.md` | "Soalternative to Wordpressme even embed features…" (words dropped where links had been), with NeoCities and Netlify pointing at `web.archive.org/.../neocities.html` and `.../netlify.html`. Later, `**s**tatic` split a bold word, the Buster sentence's markers collapsed into `*Buster**. **Buster takes*a snapshot of your*Ghost…*`, and `SmashingMagzine` / `it's pros and it's cons` were misspelled. | "Some even embed features into the website to make them more dynamic." — the sentence recovered from the archived page — with NeoCities and Netlify linked to `neocities.org` and `netlify.com`. The later passage reads `**static**`, the stray Buster markers are gone, and the spellings are `Smashing Magazine` and `its pros and its cons`. |
+| `discord-and-their-new-policies-how-they-affect-you.md` | `to comply with"**COPPA**", Discord will delete knowingly collect personal information`, plus a contact link to an archived Cloudflare email-protection page that hides the address. The same post said `their The Privacy Policy` and `report message that have offended you`. | `to comply with **COPPA**, Discord will delete or not knowingly collect personal information` — the missing "or not" restored — and "contact Discord staff" now points at `support.discord.com`. The duplicate article is gone (`their Privacy Policy`), and the verb agrees (`report messages that have offended you`). |
 | `lateralgm-an-open-source-alternative-to-gamemaker.md` | "here" pointed at `.../lateralgm-gamemaker-os-alt/github.com/enigma-dev/enigma-dev.html`: two URLs concatenated by the old link shortener. | Points at `https://github.com/enigma-dev/enigma-dev`. |
 | `make-your-own-slushie-in-only-5-easy-steps.md` | The milkshake cross-link went to a Wayback copy of our own post. | Points at `/blog/vegan-dairy-free-oreo-milkshake-ice-cream-optional`, which the build-time link check resolves. |
 | `ensuring-software-remains-free-the-gpl-license.md` | The header said `Cob:webAclevo` and `to th[e GNU General Public…`; the body said `to th[e GNU General Public License 3.0](…)`, so the link began at `e GNU…`. | The header reads `Cob:web-Aclevo` and `to the GNU General Public License…`; the body links `[the GNU General Public License 3.0](https://opensource.org/license/gpl-3-0)`. |
@@ -58,6 +58,11 @@ exists:
 | `mario-kart-tour-review.md` | `…free-#)or chancing` and `easy to[get rubies…` — links glued to the following and preceding words. | Spaces restored on both sides: `…free-#) or chancing` and `easy to [get rubies…`. |
 | `discord-and-their-new-policies-how-they-affect-you.md` | `…and the[terms of service](…)` — no space before the link. | `…and the [terms of service](…)`. |
 | `freeoffice-suite-review.md` | `…features.](…)In the end` — no space after the link. | `…features.](…) In the end`. |
+| `arch-linux-experiments-1-removing-pacman.md` | `**pacman**myself` and `**pacman.**Read` glued emphasis to the next word; `warns that is designated at a HoldPkg` dropped two words; `When do you remove it` carried a stray "do". | `**pacman** myself`, `**pacman.** Read`, `warns that it is designated as a HoldPkg`, and `When you remove it`. |
+| `game-review-final-fantasy-xv-first-impressions.md` | `slightly dummed down`. | `slightly dumbed down`. |
+| `a-new-aclevo-the-may-update.md` | `on time and profesionally`, `feedback form our fans`, and `leaving there three official Owners`. | `on time and professionally`, `feedback from our fans`, and `leaving their three official Owners`. |
+| `aclevo-live-more-the-august-update.md` | `for it's President, Vice President, and it's Board Members`, and `nearing it's end`. | `for its President, Vice President, and its Board Members`, and `nearing its end`. |
+| `how-to-be-anonymous-online-using-a-vpn.md` | `Free VPN's are absolutely not trustworthy` — an apostrophe made the plural possessive. | `Free VPNs are absolutely not trustworthy`. |
 
 The table is checked twice: `bun run content`'s internal-link check resolves the
 internal links, and `tests/archive.test.ts` asserts each repaired sentence and

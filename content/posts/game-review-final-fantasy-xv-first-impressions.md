@@ -18,7 +18,7 @@ The whole battle system is a wonderful experience, you can block attack and dodg
 
 ## Graphics: Great on PC
 
-The graphics are very stunning, on the PlayStation 4 console they are slightly dummed down, but on PC I love how they look especially how their hair blows in the wind while driving. The soundtrack is also quite amazing, it fits the Final Fantasy theme perfectly and I can never get enough of the radio while driving.
+The graphics are very stunning, on the PlayStation 4 console they are slightly dumbed down, but on PC I love how they look especially how their hair blows in the wind while driving. The soundtrack is also quite amazing, it fits the Final Fantasy theme perfectly and I can never get enough of the radio while driving.
 
 ## A Sleep Schedule and Leveling Up
 

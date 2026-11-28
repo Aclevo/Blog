@@ -241,7 +241,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "The graphics are very stunning, on the PlayStation 4 console they are slightly dummed down, but on PC I love how they look especially how their hair blows in the wind while driving. The soundtrack is also quite amazing, it fits the Final Fantasy theme perfectly and I can never get enough of the radio while driving."
+        "text": "The graphics are very stunning, on the PlayStation 4 console they are slightly dumbed down, but on PC I love how they look especially how their hair blows in the wind while driving. The soundtrack is also quite amazing, it fits the Final Fantasy theme perfectly and I can never get enough of the radio while driving."
       },
       {
         "type": "h2",
@@ -679,7 +679,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "To save the best for last, your Latest Election Results are here for your enjoyment. For those who do not know, Aclevo runs elections for it's President, Vice President, and it's Board Members every quarter (around four months)."
+        "text": "To save the best for last, your Latest Election Results are here for your enjoyment. For those who do not know, Aclevo runs elections for its President, Vice President, and its Board Members every quarter (around four months)."
       },
       {
         "type": "p",
@@ -727,7 +727,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "While summer is nearing it's end, a new door opens for us as we adventure into the school months of autumn (if you live in the Northern Hemisphere). With the new wiki about to be released soon to the public, to the inspiration of more new ideas that we can't wait to share, we believe the future will be fun."
+        "text": "While summer is nearing its end, a new door opens for us as we adventure into the school months of autumn (if you live in the Northern Hemisphere). With the new wiki about to be released soon to the public, to the inspiration of more new ideas that we can't wait to share, we believe the future will be fun."
       },
       {
         "type": "p",
@@ -769,7 +769,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "I decided to try uninstalling **pacman**myself by installing Arch Linux in a virtual machine and removing it by itself. It is important to only remove that package though by running:"
+        "text": "I decided to try uninstalling **pacman** myself by installing Arch Linux in a virtual machine and removing it by itself. It is important to only remove that package though by running:"
       },
       {
         "type": "list",
@@ -795,7 +795,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "**Pacman** warns that is designated at a HoldPkg for safety reasons. Making sure that the package manager was the only package I was removing, I consented to the removal. I had no other issues removing the package from the system."
+        "text": "**Pacman** warns that it is designated as a HoldPkg for safety reasons. Making sure that the package manager was the only package I was removing, I consented to the removal. I had no other issues removing the package from the system."
       },
       {
         "type": "p",
@@ -827,7 +827,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "Please read the following forum posts and wikis. The latter also provides two specific methods to reinstalling **pacman.**Read all of the instructions carefully before attempting to restore the package manager."
+        "text": "Please read the following forum posts and wikis. The latter also provides two specific methods to reinstalling **pacman.** Read all of the instructions carefully before attempting to restore the package manager."
       },
       {
         "type": "p",
@@ -861,7 +861,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "Once again, Manjaro will specify that this package is being held, requiring confirmation to remove it. When do you remove it, it will probably behave the same way Arch Linux behaved with no package manager and missing libraries. You will also have problems with **Octopi** and **Pamac**, seeing as they no longer have a backend to work with."
+        "text": "Once again, Manjaro will specify that this package is being held, requiring confirmation to remove it. When you remove it, it will probably behave the same way Arch Linux behaved with no package manager and missing libraries. You will also have problems with **Octopi** and **Pamac**, seeing as they no longer have a backend to work with."
       },
       {
         "type": "p",
@@ -1016,7 +1016,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "As you may have noticed, we have updated our branding to be simpler and more elegant. These branding changes included modifications to the logo, and the banner, with updates to the thumbnails (where possible), intro, outro, mascot, fonts, and other branding material coming later on in 2019 and possibly 2020. We have also updated parts of the website to fit the new branding. In the end, the goal is for our branding to be simple and efficient in a way that is enjoyable for everyone. Our inspiration for this idea came from a viewpoint in design known as KISS (Keep It Simple, Stupid), as well as feedback form our fans and our staff."
+        "text": "As you may have noticed, we have updated our branding to be simpler and more elegant. These branding changes included modifications to the logo, and the banner, with updates to the thumbnails (where possible), intro, outro, mascot, fonts, and other branding material coming later on in 2019 and possibly 2020. We have also updated parts of the website to fit the new branding. In the end, the goal is for our branding to be simple and efficient in a way that is enjoyable for everyone. Our inspiration for this idea came from a viewpoint in design known as KISS (Keep It Simple, Stupid), as well as feedback from our fans and our staff."
       },
       {
         "type": "p",
@@ -1076,7 +1076,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "As one of the biggest renovations to Aclevo, we are excited to announce that Reasonably Selenium is no longer the sole owner of Aclevo. As part of a way to improve the Executive Function, in order to create a better community for everyone, we have decided to add two more Owners. TheCodingGuy and Dottanarus now hold some of the ownership of the community, leaving there three official Owners, with each having 33.34% ownership. Both of them have been around since we were founded, and are proud to serve and improve our team. Here is Dottanarus with more information on the new Three Owner Arrangement:"
+        "text": "As one of the biggest renovations to Aclevo, we are excited to announce that Reasonably Selenium is no longer the sole owner of Aclevo. As part of a way to improve the Executive Function, in order to create a better community for everyone, we have decided to add two more Owners. TheCodingGuy and Dottanarus now hold some of the ownership of the community, leaving their three official Owners, with each having 33.34% ownership. Both of them have been around since we were founded, and are proud to serve and improve our team. Here is Dottanarus with more information on the new Three Owner Arrangement:"
       },
       {
         "type": "p",
@@ -1121,7 +1121,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "*Hello there! I am Logan Swallows, one of the Vice Presidents of Aclevo along with Lemon. As part of my duties, I make sure content gets produced and published on time and profesionally. Here is some information about some new content we are working on:*"
+        "text": "*Hello there! I am Logan Swallows, one of the Vice Presidents of Aclevo along with Lemon. As part of my duties, I make sure content gets produced and published on time and professionally. Here is some information about some new content we are working on:*"
       },
       {
         "type": "list",
@@ -1272,7 +1272,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "In the modern age, programmers don't want to have to type all that code manually in order to make a decent website. Use a **s**tatic website generator to help with this problem. The additional features besides the capabilities of HTML are crazy! These generators take dynamic code that programmers use and turn them into static ones by rendering everything on the programmer's side, outputting HTML files. Examples of these include Jekyll, Hugo, Hexo, Nuxt.js, Next.js, Middleman, Gatsby, and *Buster**. **Buster takes*a snapshot of your*Ghost files and spits out static content.* [Here is an article from SmashingMagzine reviewing Jekyll, Middleman, Roots, and Hugo.](https://www.smashingmagazine.com/2015/11/static-website-generators-jekyll-middleman-roots-hugo-review/)"
+        "text": "In the modern age, programmers don't want to have to type all that code manually in order to make a decent website. Use a **static** website generator to help with this problem. The additional features besides the capabilities of HTML are crazy! These generators take dynamic code that programmers use and turn them into static ones by rendering everything on the programmer's side, outputting HTML files. Examples of these include Jekyll, Hugo, Hexo, Nuxt.js, Next.js, Middleman, Gatsby, and Buster. Buster takes a snapshot of your Ghost files and spits out static content. [Here is an article from Smashing Magazine reviewing Jekyll, Middleman, Roots, and Hugo.](https://www.smashingmagazine.com/2015/11/static-website-generators-jekyll-middleman-roots-hugo-review/)"
       },
       {
         "type": "h2",
@@ -1284,7 +1284,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "There are tons of options out there available for those who are looking for this solution. While there are free options available, each one has it's pros and it's cons. Some are very limiting when you only use the free version, and may require payment for a better outcome. Others may also require a good amount of programming experience to integrate into the website. It is important to discuss with your team which solution is right for everyone on your team. Below is an example of a headless CMS. *Examples of Static CMSs: Netlify CMS, Siteleaf (pictured), Publii, DatoCMS, Forestry* [MakeTechEasier has an article about these examples and which one you should pick](https://www.maketecheasier.com/best-static-website-cms/)"
+        "text": "There are tons of options out there available for those who are looking for this solution. While there are free options available, each one has its pros and its cons. Some are very limiting when you only use the free version, and may require payment for a better outcome. Others may also require a good amount of programming experience to integrate into the website. It is important to discuss with your team which solution is right for everyone on your team. Below is an example of a headless CMS. *Examples of Static CMSs: Netlify CMS, Siteleaf (pictured), Publii, DatoCMS, Forestry* [MakeTechEasier has an article about these examples and which one you should pick](https://www.maketecheasier.com/best-static-website-cms/)"
       },
       {
         "type": "image",
@@ -1698,7 +1698,7 @@ export const POSTS: Post[] = [
     "body": [
       {
         "type": "p",
-        "text": "Just recently, Discord released new policies regarding text channels and personal messages. These changes include a new **Report** button, a new **Community Guidelines** policy, and restricting access to minors from using the service. Discord modified their The Privacy Policy and Terms Of Service to reflect those changes. Here are five changes to expect with Discord."
+        "text": "Just recently, Discord released new policies regarding text channels and personal messages. These changes include a new **Report** button, a new **Community Guidelines** policy, and restricting access to minors from using the service. Discord modified their Privacy Policy and Terms Of Service to reflect those changes. Here are five changes to expect with Discord."
       },
       {
         "type": "h2",
@@ -1706,7 +1706,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "Discord now provides a **Report** button to make it easier to report message that have offended you. The user you are reporting cannot be on your friends list, and you must unfriend them first by right clicking on their username and selecting \"**Remove Friend**\". To report a message, click on the hamburger icon next to the offensive message, and selecting \"**Report**\". From there, you will see this message:"
+        "text": "Discord now provides a **Report** button to make it easier to report messages that have offended you. The user you are reporting cannot be on your friends list, and you must unfriend them first by right clicking on their username and selecting \"**Remove Friend**\". To report a message, click on the hamburger icon next to the offensive message, and selecting \"**Report**\". From there, you will see this message:"
       },
       {
         "type": "p",
@@ -1871,7 +1871,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "Definitely not recommended. Free VPN's are absolutely not trustworthy and may even be more dangerous than not using a VPN at all. The most notorious example of this was [Hola](https://hola.org/). Well, we all had to say [\"Adios\"](http://www.pcworld.com/article/2928340/ultra-popular-hola-vpn-extension-sold-your-bandwidth-for-use-in-a-botnet-attack.html) to that service. And they're not the only one."
+        "text": "Definitely not recommended. Free VPNs are absolutely not trustworthy and may even be more dangerous than not using a VPN at all. The most notorious example of this was [Hola](https://hola.org/). Well, we all had to say [\"Adios\"](http://www.pcworld.com/article/2928340/ultra-popular-hola-vpn-extension-sold-your-bandwidth-for-use-in-a-botnet-attack.html) to that service. And they're not the only one."
       },
       {
         "type": "p",

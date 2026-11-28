@@ -78,6 +78,11 @@ describe('archive provenance', () => {
       'mario-kart-tour-review',
       'discord-and-their-new-policies-how-they-affect-you',
       'freeoffice-suite-review',
+      'arch-linux-experiments-1-removing-pacman',
+      'game-review-final-fantasy-xv-first-impressions',
+      'a-new-aclevo-the-may-update',
+      'aclevo-live-more-the-august-update',
+      'how-to-be-anonymous-online-using-a-vpn',
     ]
     for (const slug of damaged) expect(doc, `ARCHIVE.md should list ${slug}`).toContain(slug)
     expect(doc).toContain('Twenty-five')
@@ -93,6 +98,14 @@ describe('archive text repairs', () => {
     expect(html).toContain('Some even embed features into the website to make them more dynamic.')
     expect(html).toContain('href="https://neocities.org"')
     expect(html).toContain('href="https://www.netlify.com"')
+    expect(html).toContain('Use a <strong>static</strong> website generator')
+    expect(html).toContain('and Buster. Buster takes a snapshot of your Ghost files and spits out static content.')
+    expect(html).toContain('Smashing Magazine reviewing Jekyll, Middleman, Roots, and Hugo.')
+    expect(html).toContain('each one has its pros and its cons')
+    expect(html).not.toContain('<strong>s</strong>tatic')
+    expect(html).not.toContain('*Buster**')
+    expect(html).not.toContain('SmashingMagzine')
+    expect(html).not.toContain("it's pros")
     expect(html).not.toContain('Soalternative')
     expect(html).not.toContain('neocities.html')
   })
@@ -103,6 +116,10 @@ describe('archive text repairs', () => {
       'in order to comply with <strong>COPPA</strong>, Discord will delete or not knowingly collect personal information.',
     )
     expect(html).toContain('href="https://support.discord.com"')
+    expect(html).toContain('Discord modified their Privacy Policy')
+    expect(html).toContain('report messages that have offended you')
+    expect(html).not.toContain('their The Privacy Policy')
+    expect(html).not.toContain('report message that have')
     expect(html).not.toContain('delete knowingly')
     expect(html).not.toContain('email-protection')
   })
@@ -141,6 +158,43 @@ describe('archive text repairs', () => {
     expect(post?.dek).not.toContain('Cob:webAclevo')
     expect(html).toContain('The Cobweb-Aclevo Twitter')
     expect(html).not.toContain('CobwebAclevo')
+  })
+
+  test('the pacman article restores emphasis spacing and missing words', async () => {
+    const html = await page('arch-linux-experiments-1-removing-pacman')
+    expect(html).toContain('try uninstalling <strong>pacman</strong> myself')
+    expect(html).toContain('reinstalling <strong>pacman.</strong> Read all of the instructions')
+    expect(html).toContain('warns that it is designated as a HoldPkg')
+    expect(html).toContain('When you remove it, it will probably behave')
+    expect(html).not.toContain('<strong>pacman</strong>myself')
+    expect(html).not.toContain('<strong>pacman.</strong>Read')
+    expect(html).not.toContain('that is designated at')
+    expect(html).not.toContain('When do you remove it')
+  })
+
+  test('clear typos are repaired in the May, August, Final Fantasy and VPN posts', async () => {
+    const may = await page('a-new-aclevo-the-may-update')
+    const august = await page('aclevo-live-more-the-august-update')
+    const finalFantasy = await page('game-review-final-fantasy-xv-first-impressions')
+    const vpn = await page('how-to-be-anonymous-online-using-a-vpn')
+
+    expect(may).toContain('on time and professionally')
+    expect(may).toContain('feedback from our fans')
+    expect(may).toContain('leaving their three official Owners')
+    expect(may).not.toContain('profesionally')
+    expect(may).not.toContain('feedback form our fans')
+    expect(may).not.toContain('leaving there three')
+
+    expect(august).toContain('for its President, Vice President, and its Board Members')
+    expect(august).toContain('nearing its end')
+    expect(august).not.toContain("for it's President")
+    expect(august).not.toContain("nearing it's end")
+
+    expect(finalFantasy).toContain('slightly dumbed down')
+    expect(finalFantasy).not.toContain('dummed down')
+
+    expect(vpn).toContain('Free VPNs are absolutely not trustworthy')
+    expect(vpn).not.toContain("VPN's are")
   })
 
   test('link labels and surrounding words keep their spaces', async () => {

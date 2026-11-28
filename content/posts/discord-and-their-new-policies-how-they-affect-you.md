@@ -10,11 +10,11 @@ cover:
   photo: wp-discord-and-their-new-policies-how-they-affect-you-cover
   alt: "clip art of the Discord logo"
 ---
-Just recently, Discord released new policies regarding text channels and personal messages. These changes include a new **Report** button, a new **Community Guidelines** policy, and restricting access to minors from using the service. Discord modified their The Privacy Policy and Terms Of Service to reflect those changes. Here are five changes to expect with Discord.
+Just recently, Discord released new policies regarding text channels and personal messages. These changes include a new **Report** button, a new **Community Guidelines** policy, and restricting access to minors from using the service. Discord modified their Privacy Policy and Terms Of Service to reflect those changes. Here are five changes to expect with Discord.
 
 ## 1. Reporting Users Is Now Easier
 
-Discord now provides a **Report** button to make it easier to report message that have offended you. The user you are reporting cannot be on your friends list, and you must unfriend them first by right clicking on their username and selecting "**Remove Friend**". To report a message, click on the hamburger icon next to the offensive message, and selecting "**Report**". From there, you will see this message:
+Discord now provides a **Report** button to make it easier to report messages that have offended you. The user you are reporting cannot be on your friends list, and you must unfriend them first by right clicking on their username and selecting "**Remove Friend**". To report a message, click on the hamburger icon next to the offensive message, and selecting "**Report**". From there, you will see this message:
 
 Here, you can select from several different reasons to be sent to the Discord abuse team for review. The following reasons are provided: Illegal Content, Harassment, Spam or Phishing Links, Self Harm, or NSFW (*Not Safe For Work*) content. In addition, learn more with [this article about how to report a user](https://web.archive.org/web/20210618170829/https://support.discordapp.com/hc/en-us/articles/115000083792), and [this article about the recent changes](https://blog.discordapp.com/safety-boost-part-two-7b9069428437).
 

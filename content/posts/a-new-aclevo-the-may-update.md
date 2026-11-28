@@ -16,7 +16,7 @@ Welcome back to Aclevo! During our inactivity, we have been working hard on rest
 
 [Image: Aclevo's New Simplified Logo – Finalized in May 2019](https://web.archive.org/web/20210618182732im_/https://aclevo.xyz/blog/storage/app/media/Blog/Aclevo2019Logo-4.png)
 
-As you may have noticed, we have updated our branding to be simpler and more elegant. These branding changes included modifications to the logo, and the banner, with updates to the thumbnails (where possible), intro, outro, mascot, fonts, and other branding material coming later on in 2019 and possibly 2020. We have also updated parts of the website to fit the new branding. In the end, the goal is for our branding to be simple and efficient in a way that is enjoyable for everyone. Our inspiration for this idea came from a viewpoint in design known as KISS (Keep It Simple, Stupid), as well as feedback form our fans and our staff.
+As you may have noticed, we have updated our branding to be simpler and more elegant. These branding changes included modifications to the logo, and the banner, with updates to the thumbnails (where possible), intro, outro, mascot, fonts, and other branding material coming later on in 2019 and possibly 2020. We have also updated parts of the website to fit the new branding. In the end, the goal is for our branding to be simple and efficient in a way that is enjoyable for everyone. Our inspiration for this idea came from a viewpoint in design known as KISS (Keep It Simple, Stupid), as well as feedback from our fans and our staff.
 
 To help everyone, including our graphics team, to understand how to design using the new branding, here is a list of some specifications to help you make your designs:
 
@@ -50,7 +50,7 @@ A desk with a laptop and a notebook
 Photo by Franck V. / Unsplash
 :::
 
-As one of the biggest renovations to Aclevo, we are excited to announce that Reasonably Selenium is no longer the sole owner of Aclevo. As part of a way to improve the Executive Function, in order to create a better community for everyone, we have decided to add two more Owners. TheCodingGuy and Dottanarus now hold some of the ownership of the community, leaving there three official Owners, with each having 33.34% ownership. Both of them have been around since we were founded, and are proud to serve and improve our team. Here is Dottanarus with more information on the new Three Owner Arrangement:
+As one of the biggest renovations to Aclevo, we are excited to announce that Reasonably Selenium is no longer the sole owner of Aclevo. As part of a way to improve the Executive Function, in order to create a better community for everyone, we have decided to add two more Owners. TheCodingGuy and Dottanarus now hold some of the ownership of the community, leaving their three official Owners, with each having 33.34% ownership. Both of them have been around since we were founded, and are proud to serve and improve our team. Here is Dottanarus with more information on the new Three Owner Arrangement:
 
 *Dottanarus here to explain the three-owner system. Basically, this is an effort to make things more fair for our members within Aclevo. In a standard dictatorship, an entire community will be essentially owned by one person. This one person could oversee a board who makes decisions on their behalf, or they could cut out the middle man and do everything themselves. Believe it or not, this is how most Discord servers are governed. This might keep things simple, but this also reduces the options that a server member has. Any problems that you have? You better hope that the owner cares. The idea of "my way or the highway" springs to mind.*
 
@@ -72,7 +72,7 @@ Here is a list of the new members of our Board Team that were elected in:
 
 We are pleased to announce that we have some new content we are planning to roll out. Here is Vice President Logan Swallows for more information on what is to come:
 
-*Hello there! I am Logan Swallows, one of the Vice Presidents of Aclevo along with Lemon. As part of my duties, I make sure content gets produced and published on time and profesionally. Here is some information about some new content we are working on:*
+*Hello there! I am Logan Swallows, one of the Vice Presidents of Aclevo along with Lemon. As part of my duties, I make sure content gets produced and published on time and professionally. Here is some information about some new content we are working on:*
 
 - Manjaro: The Arch Way
 

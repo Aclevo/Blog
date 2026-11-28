@@ -14,7 +14,7 @@ What happens if you remove the Arch Linux package manager, and what are the risk
 
 ## Arch Linux runs fine without Pacman
 
-I decided to try uninstalling **pacman**myself by installing Arch Linux in a virtual machine and removing it by itself. It is important to only remove that package though by running:
+I decided to try uninstalling **pacman** myself by installing Arch Linux in a virtual machine and removing it by itself. It is important to only remove that package though by running:
 
 - Normal User: `sudo pacman -Rd --nodeps pacman`
 
@@ -24,7 +24,7 @@ Running `sudo pacman -R pacman` fails as there are dependencies that depend on P
 
 **ATTEMPTING TO REMOVE** `sudo pacman -Rs pacman`, or `sudo pacman -Rsc pacman` **WILL REMOVE ALL PACKAGES THROUGH DEPENDENCIES, AND YOU WILL BE LEFT WITH A BROKEN SYSTEM!**
 
-**Pacman** warns that is designated at a HoldPkg for safety reasons. Making sure that the package manager was the only package I was removing, I consented to the removal. I had no other issues removing the package from the system.
+**Pacman** warns that it is designated as a HoldPkg for safety reasons. Making sure that the package manager was the only package I was removing, I consented to the removal. I had no other issues removing the package from the system.
 
 As a consequence of deleting an important package, some breakage occurred. Attempting to use an AUR helper to install packages failed. Some libraries even show up as missing because they were deleted. To put it in simple terms, this is Arch without a package manager.
 
@@ -40,7 +40,7 @@ Without a GUI, I typed the wrong commands into the terminal. Nevertheless, I red
 
 Reinstalling **pacman** this way is not recommended though. The system could end in a worse state and you could lose important files. This could mean reinstalling the system from scratch!
 
-Please read the following forum posts and wikis. The latter also provides two specific methods to reinstalling **pacman.**Read all of the instructions carefully before attempting to restore the package manager.
+Please read the following forum posts and wikis. The latter also provides two specific methods to reinstalling **pacman.** Read all of the instructions carefully before attempting to restore the package manager.
 
 The links are available below:
 
@@ -57,7 +57,7 @@ Attempting to run `sudo pacman -R pacman` will fail with `error: failed to prepa
 
 Attempting to run `sudo pacman -Rs pacman` will yield the same result, requiring the use of `sudo pacman -Rd --nodeps pacman` to continue uninstalling this package without affecting the other ones.
 
-Once again, Manjaro will specify that this package is being held, requiring confirmation to remove it. When do you remove it, it will probably behave the same way Arch Linux behaved with no package manager and missing libraries. You will also have problems with **Octopi** and **Pamac**, seeing as they no longer have a backend to work with.
+Once again, Manjaro will specify that this package is being held, requiring confirmation to remove it. When you remove it, it will probably behave the same way Arch Linux behaved with no package manager and missing libraries. You will also have problems with **Octopi** and **Pamac**, seeing as they no longer have a backend to work with.
 
 To reinstall Manjaro's Package Manager without a Live CD, you must download it from one of the Manjaro Repos, as downloading the one Arch uses could cause issues with other packages, being released on an entirely different release schedule, causing version dependency issues.
 

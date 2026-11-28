@@ -36,7 +36,7 @@ If you're unsure what VPN provider you should choose, then you can consult [That
 
 ## What about a free VPN?
 
-Definitely not recommended. Free VPN's are absolutely not trustworthy and may even be more dangerous than not using a VPN at all. The most notorious example of this was [Hola](https://hola.org/). Well, we all had to say ["Adios"](http://www.pcworld.com/article/2928340/ultra-popular-hola-vpn-extension-sold-your-bandwidth-for-use-in-a-botnet-attack.html) to that service. And they're not the only one.
+Definitely not recommended. Free VPNs are absolutely not trustworthy and may even be more dangerous than not using a VPN at all. The most notorious example of this was [Hola](https://hola.org/). Well, we all had to say ["Adios"](http://www.pcworld.com/article/2928340/ultra-popular-hola-vpn-extension-sold-your-bandwidth-for-use-in-a-botnet-attack.html) to that service. And they're not the only one.
 
 **Okay, so a paid VPN is all I need?**
 
