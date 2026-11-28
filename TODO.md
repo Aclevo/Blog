@@ -1198,9 +1198,9 @@ pass. Items that need an owner decision say so instead of inventing an answer.
       images, replace clearly wrong or empty descriptions (for example the
       static-blog cover's "icon, finance, bank"), and pin the corrected alt text.
       Captions and credits are checked at the same time; no generated text is
-      added where the image cannot be seen. **Done:** corrected nine clearly
-      wrong cover descriptions and both FreeOffice figure captions, and pinned
-      the corrected text in `tests/archive.test.ts`.
+      added where the image cannot be seen. **Done:** corrected eleven clearly
+      wrong cover descriptions and both FreeOffice figure descriptions and
+      captions, and pinned the corrected text in `tests/archive.test.ts`.
 
 - [x] **A8. Machine-readable archive source manifest.** Add one entry per post
       with WordPress ID, original date, known legacy slugs, source availability
