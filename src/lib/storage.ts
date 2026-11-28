@@ -2,9 +2,9 @@ import { useSyncExternalStore } from 'react'
 
 /*
   A tiny persisted store: one localStorage key, JSON value, subscribers.
-  Used for the theme, bookmarks, reading progress, the podcast player and
-  the resource-download lead. Survives reloads, syncs across tabs, and
-  falls back to memory when storage is blocked (private mode).
+  Used for the theme, bookmarks and reading progress. Survives reloads,
+  syncs across tabs, and falls back to memory when storage is blocked
+  (private mode).
 */
 export interface Store<T> {
   get: () => T

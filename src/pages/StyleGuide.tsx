@@ -96,25 +96,25 @@ const COLORS: [string, string][] = [
   ['warn-soft', 'Warning background'],
   ['danger', 'Errors, destructive'],
   ['danger-soft', 'Error background'],
-  ['code', 'Code blocks, episode card'],
+  ['code', 'Code blocks, inline code'],
 ]
 
 const TYPE: { name: string; spec: string; cls: string; sample: string }[] = [
-  { name: 'Topic display', spec: '56 / 1.04 · 700 · -0.03em', cls: 'text-[56px] leading-[1.04] font-bold tracking-[-0.03em]', sample: 'Marketing' },
-  { name: 'Article title', spec: '48 / 1.06 · 700 · -0.025em', cls: 'text-[48px] leading-[1.06] font-bold tracking-[-0.025em]', sample: 'Humans with AI' },
-  { name: 'Page title', spec: '46 / 1.08 · 700 · -0.025em', cls: 'text-[46px] leading-[1.08] font-bold tracking-[-0.025em]', sample: 'Resources' },
+  { name: 'Topic display', spec: '56 / 1.04 · 700 · -0.03em', cls: 'text-[56px] leading-[1.04] font-bold tracking-[-0.03em]', sample: 'Games & Play' },
+  { name: 'Article title', spec: '48 / 1.06 · 700 · -0.025em', cls: 'text-[48px] leading-[1.06] font-bold tracking-[-0.025em]', sample: 'FreeOffice Suite Review' },
+  { name: 'Page title', spec: '46 / 1.08 · 700 · -0.025em', cls: 'text-[46px] leading-[1.08] font-bold tracking-[-0.025em]', sample: 'The archive' },
   { name: 'Hero headline', spec: '45 / 1.04 · 700 · -0.012em', cls: 'text-[45px] leading-[1.04] font-bold tracking-[-0.012em]', sample: 'The future within' },
   { name: 'Article h2', spec: '30 / 1.2 · 700 · -0.02em', cls: 'text-[30px] leading-[1.2] font-bold tracking-[-0.02em]', sample: 'Start with tokens' },
   { name: 'Section heading', spec: '24 / 1.25 · 600 · -0.01em', cls: 'text-[24px] leading-tight font-semibold tracking-[-0.01em]', sample: 'Featured Posts' },
-  { name: 'Card title (lg)', spec: '24 / 1.22 · 700', cls: 'text-[24px] leading-[1.22] font-bold tracking-[-0.01em]', sample: 'Design systems at scale' },
-  { name: 'Card title', spec: '18 / 1.32 · 700', cls: 'text-[18px] leading-[1.32] font-bold tracking-[-0.01em]', sample: 'How to create a sales plan' },
-  { name: 'Lead', spec: '18.5 / 1.5 · 400 · muted', cls: 'text-[18.5px] leading-[1.5] text-muted', sample: "Aclevo's CMO breaks down the new Loop playbook." },
+  { name: 'Card title (lg)', spec: '24 / 1.22 · 700', cls: 'text-[24px] leading-[1.22] font-bold tracking-[-0.01em]', sample: 'Aclevo Is Leaving YouTube' },
+  { name: 'Card title', spec: '18 / 1.32 · 700', cls: 'text-[18px] leading-[1.32] font-bold tracking-[-0.01em]', sample: 'Mario Kart Tour - Review' },
+  { name: 'Lead', spec: '18.5 / 1.5 · 400 · muted', cls: 'text-[18.5px] leading-[1.5] text-muted', sample: 'TheOceanBreeze reviews the games and software the community was using.' },
   { name: 'Prose', spec: '18 / 1.75 · 400 · prose', cls: 'text-[18px] leading-[1.75] text-prose', sample: 'Start small, measure honestly, and write it down.' },
-  { name: 'Rail title', spec: '16.5 / 1.36 · 600', cls: 'text-[16.5px] leading-[1.36] font-semibold', sample: "Here's how marketers are using AI" },
-  { name: 'UI body', spec: '15.5 / 1.6 · 400–600', cls: 'text-[15.5px] leading-[1.6]', sample: 'Pick your newsletters. Free, and one click to unsubscribe.' },
+  { name: 'Rail title', spec: '16.5 / 1.36 · 600', cls: 'text-[16.5px] leading-[1.36] font-semibold', sample: 'Notes on Linux, privacy and games' },
+  { name: 'UI body', spec: '15.5 / 1.6 · 400–600', cls: 'text-[15.5px] leading-[1.6]', sample: 'Saved posts stay in this browser; one click removes one.' },
   { name: 'Small', spec: '14 / 1.5 · 400–600', cls: 'text-[14px]', sample: 'TheOceanBreeze  3/22/17' },
-  { name: 'Meta', spec: '13.5 / 1.4 · 400 · muted', cls: 'text-[13.5px] text-muted', sample: 'Google Sheets · 48K downloads' },
-  { name: 'Eyebrow', spec: '12 · 700 · +0.08em · caps', cls: 'text-[12px] font-bold tracking-[0.08em] text-accent uppercase', sample: 'Marketing' },
+  { name: 'Meta', spec: '13.5 / 1.4 · 400 · muted', cls: 'text-[13.5px] text-muted', sample: 'TheOceanBreeze · March 22, 2017' },
+  { name: 'Eyebrow', spec: '12 · 700 · +0.08em · caps', cls: 'text-[12px] font-bold tracking-[0.08em] text-accent uppercase', sample: 'Games' },
   { name: 'Mono', spec: 'JetBrains Mono 13.5 / 1.7', cls: 'font-mono text-[13.5px] leading-[1.7]', sample: '--color-accent: #0b6cf2;' },
 ]
 
@@ -129,18 +129,17 @@ const RADII: [string, string, string][] = [
 const SHADOWS: [string, string, string][] = [
   ['card', 'Resting cards, hover lift', 'shadow-card'],
   ['nav', 'Header once scrolled', 'shadow-nav'],
-  ['player', 'Sticky mini player', 'shadow-player'],
   ['pop', 'Dialogs, toasts, menus', 'shadow-pop'],
 ]
 
 const SAMPLE_BLOCKS: Block[] = [
   { type: 'h2', text: 'Sample heading' },
   { type: 'p', text: 'Paragraph text with **bold**, `inline code` and [a link](https://example.com).' },
-  { type: 'quote', text: 'We automated the typing, not the thinking.', cite: 'Guest, Loop Ep. 42' },
+  { type: 'quote', text: 'We automated the typing, not the thinking.', cite: 'Style guide sample' },
   { type: 'h3', text: 'A smaller heading' },
   { type: 'list', items: ['Unordered item one', 'Unordered item two'] },
   { type: 'list', ordered: true, items: ['Ordered step', 'Another step'] },
-  { type: 'stat', items: [{ value: '84%', label: 'screens on-system' }, { value: '12', label: 'teams' }, { value: '400', label: 'components' }] },
+  { type: 'stat', items: [{ value: '25', label: 'posts in the archive' }, { value: '7', label: 'tags' }, { value: '4', label: 'authors' }] },
   { type: 'callout', tone: 'info', title: 'Info', text: 'Neutral context, methodology, definitions.' },
   { type: 'callout', tone: 'tip', title: 'Tip', text: 'A shortcut or best practice.' },
   { type: 'callout', tone: 'warning', title: 'Warning', text: 'Something that will bite if ignored.' },
@@ -337,7 +336,7 @@ function Tokens() {
         title="Layout"
         notes={
           <p>
-            One shell, one gutter. <code>.content-shell</code> is the measure and inner gutter the nav, footer, page column and player bar all share, so their edges line up at every width.
+            One shell, one gutter. <code>.content-shell</code> is the measure and inner gutter the nav, footer and page column all share, so their edges line up at every width.
             Inside a panel, <code>.panel-gutter</code> gives the article headline, cover and prose the same left edge. The article grid adds its columns only where they fit beside the prose.
           </p>
         }
@@ -608,8 +607,8 @@ function Components() {
                 {(ids) => (
                   <Select {...ids} defaultValue="">
                     <option value="">Choose one</option>
-                    <option>Marketing</option>
-                    <option>Sales</option>
+                    <option>Games</option>
+                    <option>Software</option>
                   </Select>
                 )}
               </Field>
@@ -644,31 +643,31 @@ function Components() {
         <Specimen label="Chip states">
           <div className="flex flex-wrap items-start gap-4">
             <State label="default">
-              <Chip>Marketing</Chip>
+              <Chip>Games</Chip>
             </State>
             <State label="hover">
-              <Chip data-force="hover">Marketing</Chip>
+              <Chip data-force="hover">Games</Chip>
             </State>
             <State label="focus">
-              <Chip data-force="focus">Marketing</Chip>
+              <Chip data-force="focus">Games</Chip>
             </State>
             <State label="active">
-              <Chip active>Marketing</Chip>
+              <Chip active>Games</Chip>
             </State>
             <State label="disabled">
-              <Chip disabled>Marketing</Chip>
+              <Chip disabled>Games</Chip>
             </State>
             <State label="link (outline)">
-              <ChipLink to="/topics/ai">AI</ChipLink>
+              <ChipLink to="/topics/games">Games</ChipLink>
             </State>
             <State label="link (soft)">
-              <ChipLink to="/tags/templates" tone="soft">
-                #Templates
+              <ChipLink to="/tags/games" tone="soft">
+                #Games
               </ChipLink>
             </State>
           </div>
           <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Demo tag filter">
-            {['AI', 'Sales', 'Templates', 'UX'].map((t) => (
+            {['Aclevo', 'Games', 'Software', 'Privacy'].map((t) => (
               <Chip key={t} active={chips.includes(t)} onClick={() => setChips((c) => (c.includes(t) ? c.filter((x) => x !== t) : [...c, t]))}>
                 {t}
               </Chip>
@@ -682,10 +681,10 @@ function Components() {
             value={tab}
             onChange={setTab}
             items={[
-              { id: null, label: 'All', count: 12 },
-              { id: 'templates', label: 'Templates', count: 5 },
-              { id: 'guides', label: 'Guides', count: 2 },
-              { id: 'ebooks', label: 'Ebooks', count: 2 },
+              { id: null, label: 'All', count: 25 },
+              { id: 'games', label: 'Games', count: 7 },
+              { id: 'software', label: 'Software', count: 5 },
+              { id: 'privacy', label: 'Privacy', count: 4 },
             ]}
           />
         </Specimen>
@@ -780,7 +779,7 @@ function Components() {
         </div>
       </Section>
 
-      <Section id="feedback" title="Feedback & states" notes={<p><code>EmptyState</code> for nothing-to-show (with the way out), <code>ProgressBar</code> for reading and listening progress, <code>Spinner</code> inside loading buttons. “Continue reading” appears on the home page once an article is part-read.</p>}>
+      <Section id="feedback" title="Feedback & states" notes={<p><code>EmptyState</code> for nothing-to-show (with the way out), <code>ProgressBar</code> for reading progress, <code>Spinner</code> inside loading buttons. “Continue reading” appears on the home page once an article is part-read.</p>}>
         <div className="grid gap-6 md:grid-cols-2">
           <Specimen label="EmptyState">
             <EmptyState icon={<Bookmark className="size-5" />} title="Nothing saved yet" action={<Button variant="secondary">Browse the blog</Button>}>

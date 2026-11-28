@@ -29,8 +29,8 @@ With the dev server running, four audits check the design contract:
 `bun run audit:layout` (shell alignment, overflow, prose width at 320–1920px),
 `bun run audit:text` (rendered text contrast, both themes),
 `bun run audit:a11y` (axe-core at WCAG 2.2 AA plus landmarks, both themes at
-1440 and 390px, and the focus behaviour of search, the mobile menu and the
-player) and `bun run contrast` (token pairs against the worst-case glass, no
+1440 and 390px, and the focus behaviour of search and the mobile menu) and
+`bun run contrast` (token pairs against the worst-case glass, no
 browser).
 
 ## Write a post
@@ -289,7 +289,7 @@ bun run verify     # 10 checks, ~3.5 minutes
 | `build` + `postbuild` | the production bundle and Worker build |
 | `budget` | the built client fits the Sites 10 MiB upload cap, with headroom printed |
 | `audit:text` | rendered text, both themes, composited backgrounds |
-| `audit:a11y` | axe-core at WCAG 2.2 AA + landmarks on four routes, both themes, 1440 and 390px, plus search/menu/player focus behaviour |
+| `audit:a11y` | axe-core at WCAG 2.2 AA + landmarks on four routes, both themes, 1440 and 390px, plus search/menu focus behaviour |
 | `audit:layout` | 320–1920px: shared shell edges, no horizontal scroll, 720px prose |
 
 The last three drive headless Chromium against `vite preview` (the built client,

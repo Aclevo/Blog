@@ -15,18 +15,9 @@ import { MEDIA } from './media.generated'
 
 const BASE_PHOTOS = {
   office: '/images/office.jpg',
-  app: '/images/app.jpg',
-  type: '/images/type.jpg',
-  abstract: '/images/abstract.jpg',
-  campaign: '/images/campaign.jpg',
-  flow: '/images/flow.jpg',
-  portrait: '/images/portrait.jpg',
-  studio: '/images/studio.jpg',
-  stillLife: '/images/still-life.jpg',
-  desk: '/images/desk.jpg',
 } as const
 
-/** The ten demo photos plus every image imported from the WordPress archive. */
+/** The site share image plus every image imported from the WordPress archive. */
 export const PHOTOS: Record<string, string> = { ...BASE_PHOTOS, ...MEDIA }
 
 export type PhotoKey = keyof typeof BASE_PHOTOS | string

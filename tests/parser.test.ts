@@ -52,9 +52,9 @@ describe('code fences', () => {
 
 describe('directives', () => {
   test('the first --- line splits the alt text from the caption', () => {
-    const blocks = parseBody('::: figure photo:studio\nWhat it shows\n---\nThe caption\n:::\n', 'test')
+    const blocks = parseBody('::: figure photo:office\nWhat it shows\n---\nThe caption\n:::\n', 'test')
     expect(blocks).toEqual([
-      { type: 'image', cover: { photo: 'studio', alt: 'What it shows' }, caption: 'The caption' },
+      { type: 'image', cover: { photo: 'office', alt: 'What it shows' }, caption: 'The caption' },
     ])
   })
 

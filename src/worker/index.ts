@@ -50,7 +50,7 @@ app.use('/blog/:year/:month/:day/:slug', async (c, next) => {
   return c.redirect(`/blog/${post.slug}`, 301)
 })
 
-// Topic URLs that changed when the archive replaced the marketing taxonomy:
+// Topic URLs that changed when the blog was rebuilt around the archive:
 // a permanent redirect keeps old links and search results working.
 app.use('/topics/:id', async (c, next) => {
   const to = RETIRED_TOPICS[c.req.param('id') ?? '']

@@ -18,7 +18,7 @@
     ```lang filename   … ```
     ::: tip Title      … :::
     ::: stats          value | label   … :::
-    ::: figure photo:studio   alt line (required)   --- caption   ... :::
+    ::: figure photo:office   alt line (required)   --- caption   ... :::
 */
 import {
   CATEGORY_IDS,

@@ -15,7 +15,8 @@ export { POSTS }
 
   The blog is the Aclevo community's archive. It keeps the 25 posts restored
   from the original WordPress site (2017–2021), their original dates and their
-  original bylines. Nothing here invents a person, a readership or a product.
+  original bylines. Nothing here invents a person or a readership; the one
+  newsletter entry is a labelled placeholder.
 */
 
 // Imagery (PHOTOS, Cover, PhotoKey) lives in src/content/schema.ts.
@@ -39,7 +40,7 @@ export const SITE = {
     { label: 'Discord', href: 'https://discord.gg/C6QVUKnJRq' },
     { label: 'Bluesky', href: 'https://bsky.app/profile/theoceanbreeze.aclevo.com' },
     { label: 'Mastodon', href: 'https://fosstodon.org/@TheOceanBreeze' },
-  ] as { label: string; href: string }[],
+  ],
 }
 
 // ---------------------------------------------------------------------------

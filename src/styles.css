@@ -16,8 +16,8 @@
 /*
   Light is the default: an ice-blue canvas with white glass. The dark block
   below swaps the whole set, and `.on-dark` (further down) pins this palette
-  back for surfaces that stay dark in both themes — the podcast player, code
-  slabs and the newsletter band.
+  back for surfaces that stay dark in both themes — code slabs and the
+  newsletter band.
 */
 :root {
   color-scheme: light;
@@ -144,26 +144,15 @@
   --shadow-card: 0 24px 60px -34px rgb(var(--shadow-color) / 0.9), inset 0 1px 0 rgb(255 255 255 / 0.1);
   --shadow-pop: 0 40px 90px -30px rgb(var(--shadow-color) / 0.95), inset 0 1px 0 rgb(255 255 255 / 0.12);
   --shadow-nav: 0 24px 60px -28px rgb(var(--shadow-color) / 0.9);
-  --shadow-player: 0 -10px 40px -18px rgb(var(--shadow-color) / 0.7);
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
 
   --animate-fade-up: fade-up 0.6s var(--ease-out-soft) both;
-  --animate-pulse-dot: pulse-dot 1.6s ease-in-out infinite;
-  --animate-eq: eq 0.9s ease-in-out infinite alternate;
 
   @keyframes fade-up {
     from { opacity: 0; transform: translateY(12px); }
     to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes pulse-dot {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.35; }
-  }
-  @keyframes eq {
-    from { transform: scaleY(0.3); }
-    to { transform: scaleY(1); }
   }
 }
 
@@ -236,10 +225,6 @@
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
-  /* Room for the sticky podcast mini player. */
-  body[data-player='open'] {
-    padding-bottom: 84px;
-  }
 }
 
 /*
@@ -248,15 +233,15 @@
   `glass-soft` the lighter inner panel.
 */
 /*
-  The shell: one measure and one gutter for the nav, the page column, the
-  footer and the player bar, so their edges line up at every width. It is 72rem
+  The shell: one measure and one gutter for the nav, the page column and the
+  footer, so their edges line up at every width. It is 72rem
   (1152px) from 1168px up, then 70% of the viewport. No breakpoint in between,
   so the column never snaps to a new width mid-layout.
 */
 @layer components {
   /*
-    Surfaces that stay dark in both themes (player, code slabs, the newsletter
-    band) pin the dark palette for their subtree, so token-based children keep
+    Surfaces that stay dark in both themes (code slabs, the newsletter band)
+    pin the dark palette for their subtree, so token-based children keep
     working without a second set of component styles.
   */
   .on-dark {
@@ -395,29 +380,6 @@
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-
-/* Range input used by the players: a thin track, the fill is a background gradient. */
-.range {
-  appearance: none;
-  height: 6px;
-  border-radius: 999px;
-  cursor: pointer;
-}
-.range::-webkit-slider-thumb {
-  appearance: none;
-  width: 14px;
-  height: 14px;
-  border-radius: 999px;
-  background: #fff;
-  box-shadow: 0 0 0 3px rgb(91 75 255 / 0.6);
-}
-.range::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
-  border: 0;
-  border-radius: 999px;
-  background: #fff;
 }
 
 @media (prefers-reduced-motion: reduce) {

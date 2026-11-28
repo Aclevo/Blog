@@ -16,7 +16,7 @@ import { initials } from '../lib/format'
 
 // ---------------------------------------------------------------------------
 // Container: the page column. `content-shell` (styles.css) is the measure and
-// gutter the nav, footer and player bar share, so every edge lines up.
+// gutter the nav and footer share, so every edge lines up.
 // ---------------------------------------------------------------------------
 export function Container({ className, children }: { className?: string; children: ReactNode }) {
   return <div className={cx('content-shell', className)}>{children}</div>
@@ -409,7 +409,7 @@ export function EmptyState({ icon, title, children, action, className }: { icon?
   )
 }
 
-/** Thin progress bar (reading progress, episode position). value 0..1 */
+/** Thin progress bar (reading progress). value 0..1 */
 export function ProgressBar({ value, className, label }: { value: number; className?: string; label?: string }) {
   return (
     <div
