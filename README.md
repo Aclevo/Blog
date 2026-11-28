@@ -234,6 +234,13 @@ Notes:
     the file directly and says it needs no details. Details are remembered only
     in this browser; no email is sent. For private downloads, use Sites auth and
     R2 and check authorization before serving file contents.
+  - For an article URL it also writes the post itself into `#root`: the title,
+    dek, byline, date and every body block, rendered by
+    `src/worker/article-html.ts`. A crawler that does not run JavaScript, a text
+    browser or a reader with JS off gets the article instead of an empty shell;
+    `createRoot()` clears `#root` on first render, so the hydrated page replaces
+    that markup rather than duplicating it. Only generated art covers need the
+    bundle.
   - `GET /rss.xml` (optionally `?topic=ai`), `/feeds/:show.xml` (episode
     list; plain RSS with no enclosures until an episode has an `audio` URL,
     then iTunes tags return with the audio), `/sitemap.xml` and `/robots.txt`.

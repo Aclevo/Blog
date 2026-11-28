@@ -2,6 +2,7 @@ import { Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
 
 import { ARTICLE_COVER_SIZES, avifFor, srcSetFor } from '../lib/images'
+import { articleBodyHtml } from './article-html'
 import { articleJsonLdTag } from './jsonld'
 
 import {
@@ -308,6 +309,14 @@ app.all('*', async (c) => {
     date, author and cover cannot drift from what the page shows.
   */
   const jsonLd = article ? articleJsonLdTag(article, canonical) : ''
+  /*
+    The article body itself, so the page is readable before (or without) the
+    bundle: crawlers that do not execute JavaScript, text browsers and readers
+    with JS off all see the title, byline, date and every paragraph. It goes
+    inside #root, which `createRoot()` clears on first render, so hydration
+    replaces this markup instead of duplicating it.
+  */
+  const articleHtml = article ? articleBodyHtml(article) : ''
   const coverSrc = article && 'photo' in article.cover ? new URL(PHOTOS[article.cover.photo], url.origin).href : ''
   const coverPreload = coverSrc
     ? `<link rel="preload" as="image" type="image/avif" href="${esc(avifFor(coverSrc))}" imagesrcset="${esc(srcSetFor(coverSrc, 'avif'))}" imagesizes="${esc(ARTICLE_COVER_SIZES)}" fetchpriority="high" />`
@@ -330,6 +339,11 @@ app.all('*', async (c) => {
     .on('meta[property="og:type"]', new SetAttr('content', m.type))
     .on('meta[property="og:image"]', new SetAttr('content', image))
     .on('head', { element: (el) => void el.append(tags, { html: true }) })
+    .on('#root', {
+      element: (el) => {
+        if (articleHtml) el.setInnerContent(articleHtml, { html: true })
+      },
+    })
     .transform(res)
 
   const headers = new Headers(rewritten.headers)

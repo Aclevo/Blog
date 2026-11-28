@@ -807,9 +807,9 @@ the risk of decay, per unit of effort.
 
 ## Ranked follow-up proposals — brainstorm, 2026-11-28
 
-Ranked by value to this blog, newest review first. C2 is done (below); the rest
-are unstarted, and the mission executes them one at a time, top down, each
-getting its own verified entry above when it is done. The already-tracked open
+Ranked by value to this blog, newest review first. C2 and C3 are done (below);
+the rest are unstarted, and the mission executes them one at a time, top down,
+each getting its own verified entry above when it is done. The already-tracked open
 items are **#6 / B1** (newsletter provider), **B10** (full-content RSS decision),
 **B11b** (real gating), **H11** and **H12**; everything below is new unless it
 says otherwise.
@@ -838,12 +838,30 @@ says otherwise.
    lowered cap exited 1 naming 1,006,759 bytes (983.2 KiB) over and 111.2% of
    cap; the real cap restored verbatim and the guard passed again; `bun run
    verify` 9/9 with the audits unchanged. No deploy.
-3. **C3. Serve the article body, not just its `<head>`.** The Worker rewrites
-   title/OG/JSON-LD per URL, but every `/blog/<slug>` body is client-rendered
-   React, so without JS — and for crawlers that do not execute it — a 26-post
-   archive is a blank page with a good card. Inject a static article shell
-   (title, byline, date, body blocks as HTML) into the shell for article routes;
-   the hydration then replaces it. Effort: M. Biggest reach change available.
+3. **C3. Serve the article body, not just its `<head>`.** — **Done.** For
+   `/blog/<slug>` the Worker's rewrite now writes the post itself into `#root`:
+   `src/worker/article-html.ts` renders the title, dek, byline (author link),
+   date as `<time datetime>`, topic link and every body block — paragraphs, h2/h3
+   with the client renderer's own heading ids, quotes, lists, code, callouts,
+   stats, and photo figures with their `srcset`/alt — as escaped HTML with a
+   `<style>` scoped to the theme tokens. A crawler that does not execute
+   JavaScript, a text browser or a reader with JS off now gets a readable
+   article instead of an empty shell; `createRoot()` clears `#root` on first
+   render, so hydration replaces the markup rather than duplicating it. Non-
+   article routes and the 404 inject nothing. Verified: new
+   `tests/ssr-body.test.ts` (6 tests, 120 total) pins the body inside `#root`,
+   the byline/date/topic, heading ids matching `slugify`, bold/link markdown
+   becoming real markup, no injection on `/`, `/blog`, a topic, an author, a
+   podcast or the 404 route, and escaping of hostile titles, bodies and alts
+   (one `<article>` in, one out). Real served output from `vite preview` on the
+   built client and Worker: `/blog/aclevo-live-more-the-august-update` → 200 with
+   `<div id="root"><article data-ssr="article">`, one `h1`, seven `h2` ids, 32
+   paragraphs and 1,632 words of archive text; the five non-article URLs emitted
+   no injected body and the unknown slug still returned 404. In the hydrated
+   browser the injected markup is gone (`[data-ssr="article"]` count 0, one
+   `h1`, title unchanged), so it is replaced, not duplicated. `bun run verify`
+   9/9 in 120.7s; `dist/client` unchanged at 10,006,759 bytes (Worker-only
+   change), budget still 95.4%. No deploy.
 4. **C4. Full-text search.** Search scores title, dek, tags and author only
    (`src/components/SearchOverlay.tsx`), so "pacman" finds a post only if it is
    tagged that. The archive is long-form and topic-dense (the 30 Markdown files
