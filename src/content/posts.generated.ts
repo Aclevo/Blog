@@ -343,10 +343,7 @@ export const POSTS: Post[] = [
     "category": "software",
     "section": "blog",
     "tags": [
-      "open source",
-      "license",
-      "software",
-      "gpl-3"
+      "Software"
     ],
     "author": "theoceanbreeze",
     "date": "2021-07-01",
@@ -389,10 +386,8 @@ export const POSTS: Post[] = [
     "category": "company",
     "section": "blog",
     "tags": [
-      "brand",
-      "merger",
-      "agreement",
-      "aclevo"
+      "Brand",
+      "Aclevo"
     ],
     "author": "theoceanbreeze",
     "date": "2021-06-26",
@@ -498,9 +493,7 @@ export const POSTS: Post[] = [
     "category": "company",
     "section": "blog",
     "tags": [
-      "aclevo new years update",
-      "aclevo 2021 update",
-      "blog update"
+      "Aclevo"
     ],
     "author": "jparchive",
     "date": "2021-03-20",
@@ -554,10 +547,7 @@ export const POSTS: Post[] = [
     "category": "games",
     "section": "blog",
     "tags": [
-      "video games",
-      "final fantasy xv",
-      "first impressions",
-      "squareenix games"
+      "Games"
     ],
     "author": "jparchive",
     "date": "2021-03-19",
@@ -627,10 +617,7 @@ export const POSTS: Post[] = [
     "category": "games",
     "section": "blog",
     "tags": [
-      "mario kart tour",
-      "mario kart",
-      "android game",
-      "mario kart review"
+      "Games"
     ],
     "author": "lemonarchive",
     "date": "2019-10-15",
@@ -676,10 +663,7 @@ export const POSTS: Post[] = [
     "category": "software",
     "section": "blog",
     "tags": [
-      "freeoffice suite",
-      "office application",
-      "spreadsheet app",
-      "document app"
+      "Software"
     ],
     "author": "theoceanbreeze",
     "date": "2019-09-11",
@@ -774,10 +758,7 @@ export const POSTS: Post[] = [
     "category": "games",
     "section": "blog",
     "tags": [
-      "maplestory 2",
-      "game review",
-      "mmorpg",
-      "3d mmorpg game"
+      "Games"
     ],
     "author": "jparchive",
     "date": "2019-08-08",
@@ -831,10 +812,8 @@ export const POSTS: Post[] = [
     "category": "company",
     "section": "blog",
     "tags": [
-      "august update",
-      "aclevo website update",
-      "website",
-      "new wiki"
+      "Aclevo",
+      "Blogging"
     ],
     "author": "theoceanbreeze",
     "date": "2019-08-04",
@@ -1104,10 +1083,7 @@ export const POSTS: Post[] = [
     "category": "software",
     "section": "blog",
     "tags": [
-      "arch linux experiments",
-      "removing pacman",
-      "pacman package manager",
-      "manjaro linux experiments"
+      "Software"
     ],
     "author": "theoceanbreeze",
     "date": "2019-06-17",
@@ -1265,10 +1241,7 @@ export const POSTS: Post[] = [
     "category": "kitchen",
     "section": "blog",
     "tags": [
-      "slushie tutorial",
-      "make your own slushie",
-      "drink to slushie",
-      "juice to slushie"
+      "Recipes"
     ],
     "author": "theoceanbreeze",
     "date": "2019-06-14",
@@ -1581,10 +1554,7 @@ export const POSTS: Post[] = [
     "category": "company",
     "section": "blog",
     "tags": [
-      "website",
-      "static websites",
-      "blog",
-      "dynamic websites"
+      "Blogging"
     ],
     "author": "theoceanbreeze",
     "date": "2019-02-12",
@@ -1690,10 +1660,7 @@ export const POSTS: Post[] = [
     "category": "software",
     "section": "blog",
     "tags": [
-      "lateralgm",
-      "game maker alternative",
-      "yoyo games alternative",
-      "open source game maker"
+      "Software"
     ],
     "author": "jparchive",
     "date": "2019-02-11",
@@ -1836,10 +1803,7 @@ export const POSTS: Post[] = [
     "category": "games",
     "section": "blog",
     "tags": [
-      "super smash bros",
-      "super smash bros ultimate review",
-      "super smash multiplayer",
-      "best latest super smash game"
+      "Games"
     ],
     "author": "lemonarchive",
     "date": "2018-12-17",
@@ -1937,10 +1901,7 @@ export const POSTS: Post[] = [
     "category": "privacy",
     "section": "blog",
     "tags": [
-      "facebook",
-      "delete your account on facebook",
-      "why you should delete your facebook account",
-      "live without using facebook"
+      "Privacy"
     ],
     "author": "theoceanbreeze",
     "date": "2017-05-15",
@@ -2010,10 +1971,7 @@ export const POSTS: Post[] = [
     "category": "kitchen",
     "section": "blog",
     "tags": [
-      "vegan milkshake",
-      "diary-free milkshake",
-      "milkshake with no ice cream",
-      "milkshake with frozen bananas"
+      "Recipes"
     ],
     "author": "theoceanbreeze",
     "date": "2017-05-13",
@@ -2062,10 +2020,7 @@ export const POSTS: Post[] = [
     "category": "privacy",
     "section": "blog",
     "tags": [
-      "discord",
-      "discord update",
-      "discord new age requirement",
-      "discord advertisement data collection"
+      "Privacy"
     ],
     "author": "theoceanbreeze",
     "date": "2017-05-01",
@@ -2292,10 +2247,7 @@ export const POSTS: Post[] = [
     "category": "software",
     "section": "blog",
     "tags": [
-      "neverware cloudready",
-      "chromebook on laptop",
-      "old laptop to chromebook",
-      "cloudready review"
+      "Software"
     ],
     "author": "theoceanbreeze",
     "date": "2017-03-22",

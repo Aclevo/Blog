@@ -14,6 +14,7 @@ import {
   episodesOf,
   hasPlayableAudio,
   RETIRED_TOPICS,
+  RETIRED_TAGS,
   POSTS,
   postBySlug,
   PHOTOS,
@@ -59,6 +60,15 @@ app.use('/blog/:year/:month/:day/:slug', async (c, next) => {
 app.use('/topics/:id', async (c, next) => {
   const to = RETIRED_TOPICS[c.req.param('id') ?? '']
   if (to) return c.redirect(`/topics/${to}`, 301)
+  return next()
+})
+
+// Same for tags: the archive's 75 one-off tags were merged into the small
+// vocabulary in TAG_ALIASES, so their old URLs redirect to the tag page that
+// now lists the same posts instead of 404ing.
+app.use('/tags/:id', async (c, next) => {
+  const to = RETIRED_TAGS[c.req.param('id') ?? '']
+  if (to) return c.redirect(`/tags/${to}`, 301)
   return next()
 })
 

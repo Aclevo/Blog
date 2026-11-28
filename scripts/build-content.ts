@@ -12,7 +12,7 @@ import { join } from 'node:path'
 import { linkProblems, siteIndex } from '../src/content/links'
 import { parsePost } from '../src/content/parse'
 import { isPublished, today } from '../src/content/publish'
-import type { Post } from '../src/content/schema'
+import { canonicalTags, type Post } from '../src/content/schema'
 import { AUTHORS, SHOWS } from '../src/data'
 
 const root = new URL('../', import.meta.url).pathname
@@ -31,7 +31,11 @@ for (const file of files) {
   const slug = file.replace(/\.mdx?$/, '')
   if (seen.has(slug)) throw new Error(`duplicate post slug "${slug}"`)
   seen.add(slug)
-  posts.push(parsePost(slug, await readFile(join(contentDir, file), 'utf8')))
+  // The frontmatter keeps the author's tag; the site serves the vocabulary in
+  // `TAG_ALIASES` (src/content/schema.ts), so the archive's 75 one-off tags do
+  // not each get a page of their own.
+  const parsed = parsePost(slug, await readFile(join(contentDir, file), 'utf8'))
+  posts.push({ ...parsed, tags: canonicalTags(parsed.tags) })
 }
 
 /*

@@ -117,6 +117,36 @@ and, against the served HTML, each of the five repaired posts: the direct links
 are there and the wrapper fragments they replaced are not, while the copies kept
 on purpose are still present.
 
+## Tags
+
+The archive also brought 75 tags with it, most used once: four spellings of
+"pacman", four of "mario kart", "slushie tutorial" / "juice to slushie" /
+"drink to slushie" on one post, and so on. Each generated a `/tags/<name>` page
+with a single article on it, which made that page a dead end and split the tag
+links across 75 of them.
+
+They are merged, not deleted: `TAG_ALIASES` in `src/content/schema.ts` maps each
+tag to the vocabulary the site actually uses — `slushie tutorial` → `Recipes`,
+`pacman package manager` → `Software`, `mario kart review` → `Games`, `discord
+update` → `Privacy`, `aclevo 2021 update` → `Aclevo` — and the build applies the
+alias, so the `.md` files keep what the authors wrote while the site serves 17
+tags. The Worker 301s the 63 old tag URLs to the page that now lists the same
+posts, the same way `RETIRED_TOPICS` handles the old topic URLs, and the sitemap
+lists only the 17. Every archive tag now points at a page with at least two
+articles except `Brand`, which it shares with the site's support post.
+
+The site's own five posts keep the tags their editors gave them (`AI`,
+`Templates`, `Planning`, `Sales`, …); eight of those still have one article
+each. Merging those further is an editorial decision about the current site, not
+archive cleanup, so it is left to the owner.
+
+`tests/tags.test.ts` pins the result against the real posts and the real Worker:
+every tag in `content/posts` lands in the vocabulary, the four-spelling posts
+now carry one tag, each tag has one page whose slug round-trips, the old URLs
+301 to the merged pages (and never shadow a live one), the sitemap lists 17, and
+the served JSON-LD for a merged post carries `keywords: "Recipes"` rather than
+`slushie tutorial`.
+
 ## Policy
 
 - The label is generated from the date, so it cannot drift from the post.

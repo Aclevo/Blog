@@ -1,10 +1,10 @@
 import { POSTS } from './content/posts'
-import { PHOTOS } from './content/schema'
+import { PHOTOS, TAG_ALIASES } from './content/schema'
 import type { CategoryId, Cover, PhotoKey, Post } from './content/schema'
 
 export { PHOTOS }
 export type { Block, CategoryId, Cover, PhotoKey, Post, Section } from './content/schema'
-export { RETIRED_TOPICS } from './content/schema'
+export { RETIRED_TOPICS, TAG_ALIASES, TAG_VOCABULARY } from './content/schema'
 export { POSTS }
 
 /*
@@ -219,6 +219,19 @@ export const slugify = (s: string) =>
     .replace(/^-|-$/g, '')
 
 export const tagSlug = (tag: string) => slugify(tag)
+/**
+  Tag URLs that no longer exist, and the page that now answers them.
+
+  Every alias in `TAG_ALIASES` whose slug differs from its target's becomes a
+  301, so the archive's `/tags/slushie-tutorial` still lands somewhere useful
+  (`/tags/recipes`) instead of the 404 page. An alias that only fixes case
+  ("software" → "Software") has the same slug and needs no redirect.
+*/
+export const RETIRED_TAGS: Record<string, string> = Object.fromEntries(
+  Object.entries(TAG_ALIASES)
+    .map(([from, to]): [string, string] => [tagSlug(from), tagSlug(to)])
+    .filter(([from, to]) => from !== to),
+)
 export const tagFromSlug = (slug: string) => allTags().find((t) => tagSlug(t) === slug)
 export const categoryById = (id: string) => CATEGORIES.find((c) => c.id === id)
 export const postsInCategory = (id: CategoryId) => POSTS.filter((x) => x.category === id).sort(byDateDesc)

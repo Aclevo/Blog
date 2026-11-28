@@ -12,6 +12,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 
 import { parsePost } from '../src/content/parse'
 import { isPublished } from '../src/content/publish'
+import { canonicalTags } from '../src/content/schema'
 import { AUTHORS, byDateDesc, CATEGORIES, featuredPosts, heroPost, POSTS } from '../src/data'
 
 const dir = new URL('../content/posts/', import.meta.url)
@@ -47,7 +48,11 @@ describe('the generated post index', () => {
     for (const post of live) {
       const generated = POSTS.find((p) => p.slug === post.slug)
       expect(generated, `${post.slug} is missing from the generated index`).toBeDefined()
-      expect(same(post, generated), `${post.slug} is stale: run \`bun run content\``).toBe(true)
+      // The one normalisation the build applies: the frontmatter keeps the
+      // author's tag, the site serves the vocabulary (`TAG_ALIASES`). Everything
+      // else must match the Markdown byte for byte, so a stale module still fails.
+      const expected = { ...post, tags: canonicalTags(post.tags) }
+      expect(same(expected, generated), `${post.slug} is stale: run \`bun run content\``).toBe(true)
     }
   })
 

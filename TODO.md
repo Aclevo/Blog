@@ -807,9 +807,9 @@ the risk of decay, per unit of effort.
 
 ## Ranked follow-up proposals — brainstorm, 2026-11-28
 
-Ranked by value to this blog, newest review first. C2, C3, C4, C6, C7 and C8
-are done (below); C5 waits on the product decision that is yours, and C9 onward
-is unstarted. The mission executes them one at a time, top down, each getting its
+Ranked by value to this blog, newest review first. C2, C3, C4, C6, C7, C8 and
+C9 are done (below); C5 waits on the product decision that is yours, and C10
+onward is unstarted. The mission executes them one at a time, top down, each getting its
 own verified entry above when it is done. The already-tracked open
 items are **#6 / B1** (newsletter provider), **B10** (full-content RSS decision),
 **B11b** (real gating), **H11** and **H12**; everything below is new unless it
@@ -1022,11 +1022,56 @@ says otherwise.
    Verified: `bun run verify` **10/10 in 213.4s** — the gate grew from nine
    steps to ten because C8 adds the step it asked for; 150 tests in 18 files;
    `dist/client` 10,007,752 bytes (95.4% of cap, 478,008 left). No deploy.
-9. **C9. Consolidate topics and tags.** Dozens of archive tags appear once
-   ("slushie tutorial", "pacman package manager", …), each generating a thin
-   page and splitting internal links; the site already has `RETIRED_TOPICS` with
-   301s to reuse. Merge to a small vocabulary with tag aliases and redirects.
-   Effort: M.
+9. **C9. Consolidate topics and tags.** — **Done.** The 30 posts carried **75
+   distinct tags**, 63 of them on a single post: four spellings of "pacman", four
+   of "mario kart", "slushie tutorial" / "juice to slushie" / "drink to slushie"
+   on one recipe, and so on. Each tag generated its own `/tags/<name>` page with
+   one article on it, so those pages were dead ends and the tag links were split
+   75 ways.
+
+   **The merge.** `TAG_ALIASES` in `src/content/schema.ts` maps every one of
+   those tags onto a **17-tag vocabulary** (`AI`, `Aclevo`, `Blogging`, `Brand`,
+   `Content`, `Customer Service`, `Email`, `Games`, `Leadership`, `Loop`,
+   `Marketing`, `Planning`, `Privacy`, `Recipes`, `Sales`, `Software`,
+   `Templates`); `scripts/build-content.ts` applies the alias when it writes the
+   generated index, so the Markdown keeps what the authors wrote and every page,
+   chip, feed, sitemap entry and JSON-LD `keywords` carries the merged tag.
+   Nothing is deleted: `RETIRED_TAGS` (built from the same alias table, 63 entries)
+   feeds a Worker `app.use('/tags/:id')` that **301s** the old URLs to the merged
+   page, the way `RETIRED_TOPICS` already handled retired topics. No redirect
+   shadows a live tag page and every target is a served page (pinned by a test).
+   Each archive-derived tag now groups at least two articles: `Software` 5
+   (FreeOffice, CloudReady, GPL, Arch/pacman, LateralGM), `Games` 4 (FFXV,
+   Maplestory 2, Mario Kart Tour, Smash Ultimate), `Aclevo` 3, `Brand` 2, `Blogging`
+   2, `Privacy` 2 (Discord, Facebook), `Recipes` 2.
+
+   **Deliberately left alone:** the site's own five posts keep the tags their
+   editors gave them (`AI`, `Templates`, `Planning`, `Sales`, `Email`, `Content`,
+   `Customer Service`, `Brand`, `Leadership`, `Loop`, `Marketing`) — those are not
+   archive leftovers, and eight of them are still one-article pages. Merging those
+   further would be an editorial decision about the current site, so it is left to
+   you rather than guessed; `ARCHIVE.md` says so in its "Tags" section.
+
+   **Verified against the real posts and the real Worker** (`bun run dev`, then
+   curl): `/tags/slushie-tutorial`, `/tags/juice-to-slushie` → 301
+   `/tags/recipes`; `/tags/pacman-package-manager`, `/tags/arch-linux-experiments`
+   → 301 `/tags/software`; `/tags/mario-kart` → 301 `/tags/games`;
+   `/tags/discord-update`, `/tags/live-without-using-facebook` → 301
+   `/tags/privacy`; `/tags/aclevo-2021-update` → 301 `/tags/aclevo`;
+   `/tags/recipes`, `/tags/software`, `/tags/games`, `/tags/brand` → 200 with
+   `<title>#Recipes | Aclevo Blog</title>` and the matching `og:title`, and
+   `/tags/not-a-tag` → 404. The served article HTML for
+   `/blog/make-your-own-slushie-in-only-5-easy-steps` carries
+   `"keywords":"Recipes"` and no longer contains "slushie tutorial"; `/sitemap.xml`
+   lists exactly 17 `/tags/…` URLs and none of the retired ones. New
+   `tests/tags.test.ts` (9 tests) pins all of that, plus: every tag in
+   `content/posts` maps into the vocabulary, the four-spelling recipes now carry
+   one tag, each tag has one page whose slug round-trips, and each alias target is
+   a served page that is not shadowed. `tests/content.test.ts` now compares the
+   generated index to the Markdown **with the documented alias applied** — still
+   byte-for-byte for everything else, so a stale module still fails. `bun run
+   verify` **10/10 in 214.3s**, 159 tests in 19 files, `dist/client` 10,008,892
+   bytes (95.5% of cap, 476,868 left). No deploy.
 10. **C10. Know what gets read.** The 404 page's "Popular right now" rail is
     editorial guesswork (`featuredPosts`) and the owner has no signal on which
     archive posts earn attention. A privacy-friendly analytics snippet

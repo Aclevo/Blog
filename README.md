@@ -83,6 +83,17 @@ Optional caption
 :::
 ```
 
+**Tags are a small vocabulary.** The archive's 75 one-off tags ("slushie
+tutorial", "juice to slushie", "pacman package manager", …) made a page each
+with one article on it, so `TAG_ALIASES` in `src/content/schema.ts` maps them
+onto the 17 tags the site serves — `slushie tutorial` → `Recipes`,
+`pacman package manager` → `Software`, and so on. The build applies the alias
+(`scripts/build-content.ts`), so the frontmatter keeps what the author wrote
+while every page, feed, sitemap entry and JSON-LD `keywords` carries the merged
+tag, and `/tags/<old>` 301s to the merged page the way retired topics do. To add
+a tag, use it in a post; when two tags mean the same thing, add an alias instead
+of a second thin page.
+
 **Alt text is required.** Every cover and figure needs a description; `bun run
 content` fails with the file and the field when it is missing, blank, a
 placeholder (`image`, `photo`, `screenshot`) or looks like a filename. This is
