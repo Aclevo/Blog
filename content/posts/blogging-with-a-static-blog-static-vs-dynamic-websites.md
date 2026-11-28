@@ -24,7 +24,7 @@ Screenshot of Neocities Website
 A Classic Static Web-host: NeoCities – Screenshot of NeoCities Home Page
 :::
 
-In the 90s and possibly early 2000s, GeoCities was a great example of static web-hosting. The browser reads the content you write: HTML files. Geocities, for instance, hosts your files to everyone can read them. They do not modify your content whatsoever! While they are no longer around, the community has spun up a new reincarnation of it, known as [NeoCities](https://web.archive.org/web/20210618174911/https://aclevo.xyz/blog/post/blogging-with-static-blog-static-vs-dynamic/neocities.html).
+In the 90s and possibly early 2000s, GeoCities was a great example of static web-hosting. The browser reads the content you write: HTML files. Geocities, for instance, hosts your files to everyone can read them. They do not modify your content whatsoever! While they are no longer around, the community has spun up a new reincarnation of it, known as [NeoCities](https://neocities.org).
 
 ### Modern Solutions: Generators
 
@@ -50,7 +50,7 @@ A Static Website Content Management System – Screenshot of Siteleaf's Home Pag
 
 ## Hosting with Providers like Netlify
 
-There are multiple solutions for hosting modern static websites. Soalternative to Wordpressme even embed features into the website to make them more dynamic. The static web-host that we use is [Netlify](https://web.archive.org/web/20210618174911/https://aclevo.xyz/blog/post/blogging-with-static-blog-static-vs-dynamic/netlify.html). They allow us to deploy a website in seconds by pushing our website onto GitHub and taking over from there. With free SSL (which makes the website secure) and custom features such as Form handling, we decided to use Netlify even though we only use their static hosting and not the extra features. *Examples: Netlify, GitHub Pages, GitLab Pages, Static.land, Now.sh*
+There are multiple solutions for hosting modern static websites. Some even embed features into the website to make them more dynamic. The static web-host that we use is [Netlify](https://www.netlify.com). They allow us to deploy a website in seconds by pushing our website onto GitHub and taking over from there. With free SSL (which makes the website secure) and custom features such as Form handling, we decided to use Netlify even though we only use their static hosting and not the extra features. *Examples: Netlify, GitHub Pages, GitLab Pages, Static.land, Now.sh*
 
 ::: figure photo:wp-blogging-with-a-static-blog-static-vs-dynamic-websites-4
 A Static Website Hosting Provider - Screenshot of Netlify's Home Page

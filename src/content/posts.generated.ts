@@ -1279,7 +1279,7 @@ export const POSTS: Post[] = [
     "body": [
       {
         "type": "p",
-        "text": "Tired of having to go to your local corner store just to spend a dollar or two on a slushie? Can't get your favorite flavor because they no longer produce it? You can make your own right at home, and it is very easy to do. Choose from many different flavors by using juices from fruits and veggies, lemonade mix, sugary drinks, or add your own twist by using coffee or even chocolate milk (which does not make a milk shake, [which we also have an article about](https://web.archive.org/web/20210618174828/https://aclevo.xyz/blog/vegan-dairy-free-oreo-milkshake-ice-cream-optional/index.html)). Here is a list of things you will need to get started making your own slushie:"
+        "text": "Tired of having to go to your local corner store just to spend a dollar or two on a slushie? Can't get your favorite flavor because they no longer produce it? You can make your own right at home, and it is very easy to do. Choose from many different flavors by using juices from fruits and veggies, lemonade mix, sugary drinks, or add your own twist by using coffee or even chocolate milk (which does not make a milk shake, [which we also have an article about](/blog/vegan-dairy-free-oreo-milkshake-ice-cream-optional)). Here is a list of things you will need to get started making your own slushie:"
       },
       {
         "type": "list",
@@ -1619,7 +1619,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "In the 90s and possibly early 2000s, GeoCities was a great example of static web-hosting. The browser reads the content you write: HTML files. Geocities, for instance, hosts your files to everyone can read them. They do not modify your content whatsoever! While they are no longer around, the community has spun up a new reincarnation of it, known as [NeoCities](https://web.archive.org/web/20210618174911/https://aclevo.xyz/blog/post/blogging-with-static-blog-static-vs-dynamic/neocities.html)."
+        "text": "In the 90s and possibly early 2000s, GeoCities was a great example of static web-hosting. The browser reads the content you write: HTML files. Geocities, for instance, hosts your files to everyone can read them. They do not modify your content whatsoever! While they are no longer around, the community has spun up a new reincarnation of it, known as [NeoCities](https://neocities.org)."
       },
       {
         "type": "h3",
@@ -1663,7 +1663,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "There are multiple solutions for hosting modern static websites. Soalternative to Wordpressme even embed features into the website to make them more dynamic. The static web-host that we use is [Netlify](https://web.archive.org/web/20210618174911/https://aclevo.xyz/blog/post/blogging-with-static-blog-static-vs-dynamic/netlify.html). They allow us to deploy a website in seconds by pushing our website onto GitHub and taking over from there. With free SSL (which makes the website secure) and custom features such as Form handling, we decided to use Netlify even though we only use their static hosting and not the extra features. *Examples: Netlify, GitHub Pages, GitLab Pages, Static.land, Now.sh*"
+        "text": "There are multiple solutions for hosting modern static websites. Some even embed features into the website to make them more dynamic. The static web-host that we use is [Netlify](https://www.netlify.com). They allow us to deploy a website in seconds by pushing our website onto GitHub and taking over from there. With free SSL (which makes the website secure) and custom features such as Form handling, we decided to use Netlify even though we only use their static hosting and not the extra features. *Examples: Netlify, GitHub Pages, GitLab Pages, Static.land, Now.sh*"
       },
       {
         "type": "image",
@@ -1716,7 +1716,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "With LateralGM, you get all of the features that Game Maker for free. On top of that, all of the code is public on GitHub. You can find all the code available [here](https://web.archive.org/web/20210618190906/https://aclevo.xyz/blog/post/lateralgm-gamemaker-os-alt/github.com/enigma-dev/enigma-dev.html). Clone the repository there to install the software. It's the best way to use the software. It basically works just like Game Maker (8) would, however there are some takeaways from using this over YoYo Game's version. Some differences include:"
+        "text": "With LateralGM, you get all of the features that Game Maker for free. On top of that, all of the code is public on GitHub. You can find all the code available [here](https://github.com/enigma-dev/enigma-dev). Clone the repository there to install the software. It's the best way to use the software. It basically works just like Game Maker (8) would, however there are some takeaways from using this over YoYo Game's version. Some differences include:"
       },
       {
         "type": "list",
@@ -2108,7 +2108,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "Additions to the Privacy Policy require users to be thirteen (13) or older in order to be able to sign up for a Discord Account. The Children's Online Privacy Protection Act bans children under 13 from the platform to comply. Therefore, in order to comply with\"**COPPA**\", Discord will delete knowingly collect personal information. Parents who believe that their children may have exposed personal information may contact Discord staff [by clicking here](https://web.archive.org/web/20210618170829/http://2.aclevo.xyz/cdn-cgi/l/email-protection.html#384b4d4848574a4c785c514b5b574a5c594848165b5755). It is unknown how this affects children who use Discord to this day. Discord recommends parents be aware of their child's use of the internet in order to keep them safe online."
+        "text": "Additions to the Privacy Policy require users to be thirteen (13) or older in order to be able to sign up for a Discord Account. The Children's Online Privacy Protection Act bans children under 13 from the platform to comply. Therefore, in order to comply with **COPPA**, Discord will delete or not knowingly collect personal information. Parents who believe that their children may have exposed personal information may contact Discord staff [by clicking here](https://support.discord.com). It is unknown how this affects children who use Discord to this day. Discord recommends parents be aware of their child's use of the internet in order to keep them safe online."
       },
       {
         "type": "h2",

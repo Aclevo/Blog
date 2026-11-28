@@ -26,7 +26,7 @@ From here, users may continue to see this content. Users may also click "**Nope*
 
 ## 3. Discord New Age Requirement
 
-Additions to the Privacy Policy require users to be thirteen (13) or older in order to be able to sign up for a Discord Account. The Children's Online Privacy Protection Act bans children under 13 from the platform to comply. Therefore, in order to comply with"**COPPA**", Discord will delete knowingly collect personal information. Parents who believe that their children may have exposed personal information may contact Discord staff [by clicking here](https://web.archive.org/web/20210618170829/http://2.aclevo.xyz/cdn-cgi/l/email-protection.html#384b4d4848574a4c785c514b5b574a5c594848165b5755). It is unknown how this affects children who use Discord to this day. Discord recommends parents be aware of their child's use of the internet in order to keep them safe online.
+Additions to the Privacy Policy require users to be thirteen (13) or older in order to be able to sign up for a Discord Account. The Children's Online Privacy Protection Act bans children under 13 from the platform to comply. Therefore, in order to comply with **COPPA**, Discord will delete or not knowingly collect personal information. Parents who believe that their children may have exposed personal information may contact Discord staff [by clicking here](https://support.discord.com). It is unknown how this affects children who use Discord to this day. Discord recommends parents be aware of their child's use of the internet in order to keep them safe online.
 
 ## 4. Advertisement Data Collection
 

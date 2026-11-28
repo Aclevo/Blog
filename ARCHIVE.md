@@ -37,28 +37,37 @@ The posts came from a server disk image, not an export file
 - Every image was given descriptive alt text, which `src/content/parse.ts`
   now enforces for posts written today as well.
 
-## Known damage still in the text
+## Repairs made to the archive text
 
-The prose is kept as it was published, including the damage the old site's
-exports carried. These are the repairs worth making, and none of them has been
-done silently:
+Four sentences were damaged by the old site's exports. They were repaired in
+the Markdown files themselves, keeping the meaning and voice, and restoring the
+original wording from the Wayback copy where one still exists:
 
-| Post | What is wrong | A repair would |
+| Post | Was | Now |
 | --- | --- | --- |
-| `blogging-with-a-static-blog-static-vs-dynamic-websites.md` | "There are multiple solutions for hosting modern static websites. Soalternative to Wordpressme even embed features…" — words were lost where the original had links. The NeoCities and Netlify links point at `web.archive.org/.../aclevo.xyz/blog/post/.../neocities.html`, a doubled path into an archived page. | Recover the sentence from the Wayback copy and link NeoCities and Netlify directly. |
-| `discord-and-their-new-policies-how-they-affect-you.md` | `to comply with"**COPPA**", Discord will delete knowingly collect` — stray quotes and Markdown markers, a missing verb, and a contact link that is an archived Cloudflare email-protection page (the address itself is not recoverable from it). | Clean the sentence and either drop the dead contact link or point it at Discord's current support page. |
-| `lateralgm-an-open-source-alternative-to-gamemaker.md` | The "here" link ends `.../lateralgm-gamemaker-os-alt/github.com/enigma-dev/enigma-dev.html`: two URLs were concatenated by the old site's link shortener. | Point it at `https://github.com/enigma-dev/enigma-dev`. |
-| `make-your-own-slushie-in-only-5-easy-steps.md` | One inline link's text was replaced by its own archive URL, and the milkshake cross-link goes to a Wayback copy of our own post. | Use the link text from the archived page and point the cross-link at `/blog/vegan-dairy-free-oreo-milkshake-ice-cream-optional`. |
+| `blogging-with-a-static-blog-static-vs-dynamic-websites.md` | "Soalternative to Wordpressme even embed features…" (words dropped where links had been), with NeoCities and Netlify pointing at `web.archive.org/.../neocities.html` and `.../netlify.html`. | "Some even embed features into the website to make them more dynamic." — the sentence recovered from the archived page — with NeoCities and Netlify linked to `neocities.org` and `netlify.com`. |
+| `discord-and-their-new-policies-how-they-affect-you.md` | `to comply with"**COPPA**", Discord will delete knowingly collect personal information`, plus a contact link to an archived Cloudflare email-protection page that hides the address. | `to comply with **COPPA**, Discord will delete or not knowingly collect personal information` — the missing "or not" restored — and "contact Discord staff" now points at `support.discord.com`. |
+| `lateralgm-an-open-source-alternative-to-gamemaker.md` | "here" pointed at `.../lateralgm-gamemaker-os-alt/github.com/enigma-dev/enigma-dev.html`: two URLs concatenated by the old link shortener. | Points at `https://github.com/enigma-dev/enigma-dev`. |
+| `make-your-own-slushie-in-only-5-easy-steps.md` | The milkshake cross-link went to a Wayback copy of our own post. | Points at `/blog/vegan-dairy-free-oreo-milkshake-ice-cream-optional`, which the build-time link check resolves. |
 
-Link rot beyond the archive is C7's job: an external-link audit, run on demand,
-that reports dead URLs instead of guessing at them.
+The table is checked twice: `bun run content`'s internal-link check resolves the
+internal links, and `tests/archive.test.ts` asserts each repaired sentence and
+link is in the served HTML for that route, and that the damaged fragments are
+gone.
+
+What is still not repaired: other external links in the archive still point at
+`web.archive.org` (the Discord post has several). That is link rot rather than
+text damage, and it belongs to C7 — an external-link audit, run on demand, that
+reports dead URLs instead of guessing at them.
 
 ## Policy
 
 - The label is generated from the date, so it cannot drift from the post.
-- Text is preserved as published. A repair is an edit to the `.md` file, checked
-  by `bun run content` (links) and `bun run verify`, and the row above is
-  removed when it is done.
+- Text is preserved as published except where an export damaged it. A repair
+  restores the wording in the `.md` file, is recorded in the table above with
+  the original and the change, and is pinned by `tests/archive.test.ts` against
+  the served HTML; `bun run content` checks the links and `bun run verify` runs
+  the rest.
 - New posts are never backdated into the archive: a post dated before 2022 would
   be labelled as archive material, which is why the cutoff (and this file) says
   so out loud.

@@ -10,7 +10,7 @@ cover:
   photo: wp-make-your-own-slushie-in-only-5-easy-steps-cover
   alt: "shallow focus photography of cup with straw on concrete surface"
 ---
-Tired of having to go to your local corner store just to spend a dollar or two on a slushie? Can't get your favorite flavor because they no longer produce it? You can make your own right at home, and it is very easy to do. Choose from many different flavors by using juices from fruits and veggies, lemonade mix, sugary drinks, or add your own twist by using coffee or even chocolate milk (which does not make a milk shake, [which we also have an article about](https://web.archive.org/web/20210618174828/https://aclevo.xyz/blog/vegan-dairy-free-oreo-milkshake-ice-cream-optional/index.html)). Here is a list of things you will need to get started making your own slushie:
+Tired of having to go to your local corner store just to spend a dollar or two on a slushie? Can't get your favorite flavor because they no longer produce it? You can make your own right at home, and it is very easy to do. Choose from many different flavors by using juices from fruits and veggies, lemonade mix, sugary drinks, or add your own twist by using coffee or even chocolate milk (which does not make a milk shake, [which we also have an article about](/blog/vegan-dairy-free-oreo-milkshake-ice-cream-optional)). Here is a list of things you will need to get started making your own slushie:
 
 - A Blender that can blend Ice
 - A Freezer that can freeze Ice

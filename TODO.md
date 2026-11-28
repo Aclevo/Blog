@@ -888,35 +888,54 @@ says otherwise.
 5. **C5. Decide full-content RSS (B10).** Already tracked, listed here because
    it is the cheapest distribution win: an archive blog is read in feed readers,
    and dek-only items force a site visit for every post. Effort: S once decided.
-6. **C6. Tell the truth about the archive.** — **Done** as the label plus the
-   documented repairs; the prose repair pass itself remains the open half and is
-   listed in `ARCHIVE.md`. New `src/content/archive.ts` holds the provenance
-   rule (`ARCHIVE_CUTOFF = '2022-01-01'`, the archive ends in July 2021 and the
-   rebuild starts in December 2025) and `archiveNote`, the single string both
-   renderers use. Every one of the 25 restored posts now shows a pill under its
-   byline — "From the archive — first published March 22, 2017" — in the page
-   React renders (`src/pages/Article.tsx`, with an `Archive` icon) **and** in the
-   no-JS HTML the Worker serves (`src/worker/article-html.ts`), so the label
-   cannot exist in one and not the other; current posts get nothing. `ARCHIVE.md`
-   documents where the posts came from, what the import already repaired
-   (Gutenberg → Markdown, local images, WordPress permalink 301s, dropped
-   `#<uuid>` footnote anchors, required alt text) and a table of the four known
-   text repairs still outstanding, with the sentence, file and intended fix for
-   each. README points at it. Verified: new `tests/archive.test.ts` (5 tests,
-   132 total) pins 25 archive / 5 current posts with the 2017-03-22 and
-   2021-07-01 ends, checks all 30 served articles (the 25 carry the note with
-   their own date, the 5 carry no "From the archive" text at all), checks the
-   note names the original date alongside the byline `<time>`, checks the page
-   and serve-time note are the same function, and checks `ARCHIVE.md` still
-   lists every damaged post. Real output from `vite preview` (built client):
-   `/blog/is-neverware-cloudready-for-your-laptop` serves
-   `<p class="archive">From the archive — first published March 22, 2017</p>`
-   and `/blog/campaign-launch-checklist` serves none; in the browser
-   `/blog/arch-linux-experiments-1-removing-pacman` renders the pill with its
-   icon at 13px and a full pill radius, text "… June 17, 2019" matching the
-   byline date, while the 2025 post shows no note. `bun run verify` 9/9 in
-   120.8s; client 10,009,083 bytes (+584, 95.5% of cap, 476,677 left). No
-   deploy.
+6. **C6. Tell the truth about the archive.** — **Done:** the label **and** all
+   four text repairs. `src/content/archive.ts` holds the provenance rule
+   (`ARCHIVE_CUTOFF = '2022-01-01'`: the archive ends in July 2021, the rebuild
+   starts in December 2025) and `archiveNote`, the single string both renderers
+   use. Each of the 25 restored posts shows a pill under its byline — "From the
+   archive — first published March 22, 2017" — in the page React renders
+   (`src/pages/Article.tsx`, `Archive` icon) **and** in the no-JS HTML the Worker
+   serves (`src/worker/article-html.ts`); current posts get nothing.
+
+   The four damaged sentences were repaired in their `.md` files, restoring the
+   original wording from the Wayback copy where one exists, and their text is
+   what the served HTML now carries:
+   - static-blog post: "Soalternative to Wordpressme even embed features…" →
+     "Some even embed features into the website to make them more dynamic."
+     (recovered from the archived page), with NeoCities and Netlify linked to
+     `neocities.org` and `www.netlify.com` instead of a doubled
+     `web.archive.org/.../neocities.html`.
+   - Discord post: `to comply with"**COPPA**", Discord will delete knowingly
+     collect` → `to comply with **COPPA**, Discord will delete or not knowingly
+     collect personal information`, and "contact Discord staff" points at
+     `support.discord.com` instead of an archived Cloudflare email-protection
+     page.
+   - LateralGM: the concatenated `.../github.com/enigma-dev/enigma-dev.html`
+     link → `https://github.com/enigma-dev/enigma-dev`.
+   - Slushie: the milkshake cross-link →
+     `/blog/vegan-dairy-free-oreo-milkshake-ice-cream-optional`.
+
+   `ARCHIVE.md` now has "Repairs made to the archive text" with was/now per
+   post, and says what remains (other Wayback external links, which is C7's
+   sweep); README points at it. Verified: `tests/archive.test.ts` (10 tests, 137
+   total) pins 25 archive / 5 current posts and the 2017-03-22 / 2021-07-01
+   ends, checks all 30 served articles for the note and its absence on current
+   posts, checks the note names the original date, and for each repaired post
+   asserts the served HTML contains the repaired sentence and its new link and
+   no longer contains the damage (`Soalternative`, `neocities.html`, `delete
+   knowingly`, `email-protection`, `enigma-dev.html`,
+   `lateralgm-gamemaker-os-alt`, the Wayback milkshake URL), plus that ARCHIVE.md
+   says "Repairs made" and not "A repair would". Real output from the fresh
+   `bun run verify` build served by `vite preview`: all four routes → 200 with
+   the repaired sentences and links verbatim — `Some even embed features into
+   the website to make them more dynamic.` + `href="https://neocities.org"` +
+   `href="https://www.netlify.com"`; `in order to comply with <strong>COPPA</strong>,
+   Discord will delete or not knowingly collect personal information.` +
+   `href="https://support.discord.com"`;
+   `href="https://github.com/enigma-dev/enigma-dev"`;
+   `href="/blog/vegan-dairy-free-oreo-milkshake-ice-cream-optional"` — with every
+   damaged fragment absent. `bun run verify` 9/9 in 121.0s; `dist/client`
+   10,008,569 bytes (95.5% of cap, 477,191 left). No deploy.
 7. **C7. External-link audit for the archive.** Internal links are gated (B12),
    external ones are not: many archive links were rewritten to `web.archive.org`
    and some are malformed (a doubled host inside the archive URL). A report

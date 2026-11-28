@@ -80,3 +80,46 @@ describe('archive provenance', () => {
     expect(doc).toContain('web.archive.org')
   })
 })
+
+describe('archive text repairs', () => {
+  const page = async (slug: string) => (await get(`/blog/${slug}`)).text()
+
+  test('the static-blog sentence is recovered and its links point at the hosts', async () => {
+    const html = await page('blogging-with-a-static-blog-static-vs-dynamic-websites')
+    expect(html).toContain('Some even embed features into the website to make them more dynamic.')
+    expect(html).toContain('href="https://neocities.org"')
+    expect(html).toContain('href="https://www.netlify.com"')
+    expect(html).not.toContain('Soalternative')
+    expect(html).not.toContain('neocities.html')
+  })
+
+  test('the COPPA sentence reads again and the contact link is a live page', async () => {
+    const html = await page('discord-and-their-new-policies-how-they-affect-you')
+    expect(html).toContain(
+      'in order to comply with <strong>COPPA</strong>, Discord will delete or not knowingly collect personal information.',
+    )
+    expect(html).toContain('href="https://support.discord.com"')
+    expect(html).not.toContain('delete knowingly')
+    expect(html).not.toContain('email-protection')
+  })
+
+  test('the LateralGM link points at the repository, not two concatenated URLs', async () => {
+    const html = await page('lateralgm-an-open-source-alternative-to-gamemaker')
+    expect(html).toContain('href="https://github.com/enigma-dev/enigma-dev"')
+    expect(html).not.toContain('enigma-dev.html')
+    expect(html).not.toContain('lateralgm-gamemaker-os-alt')
+  })
+
+  test('the slushie post cross-links to our own milkshake article', async () => {
+    const html = await page('make-your-own-slushie-in-only-5-easy-steps')
+    expect(html).toContain('href="/blog/vegan-dairy-free-oreo-milkshake-ice-cream-optional"')
+    expect(html).not.toContain('web.archive.org/web/20210618174828')
+  })
+
+  test('ARCHIVE.md records the repairs as made, not as outstanding work', () => {
+    const doc = readFileSync(new URL('../ARCHIVE.md', import.meta.url), 'utf8')
+    expect(doc).toContain('## Repairs made to the archive text')
+    expect(doc).not.toContain('A repair would')
+    expect(doc).toContain('What is still not repaired')
+  })
+})

@@ -113,8 +113,9 @@ cards without a bundler in the loop.
 WordPress site keep their original dates and bylines, and each one carries
 "From the archive — first published <date>" under the byline, both in the page
 React renders and in the no-JS HTML (`src/content/archive.ts`). `ARCHIVE.md`
-records where those posts came from, what the import repaired, and the known
-damage still waiting to be fixed.
+records where those posts came from, what the import repaired, and the four
+text repairs made to damaged archive sentences (and which links are still due
+the external-link sweep).
 
 **Publishing is a deploy.** `bun run build` regenerates the content, builds the
 Worker and the SPA into `dist/`, and that is what gets uploaded (`deploy.json`).
