@@ -192,6 +192,25 @@ now carry one tag, each tag has one page whose slug round-trips, the old URLs
 the served JSON-LD for a merged post carries `keywords: "Recipes"` rather than
 `slushie tutorial`.
 
+## Legacy URLs
+
+The 29 November 2026 pass (R14) added the old site's remaining URL shapes to
+the Worker's redirects. The category table is a one-time capture from the
+Wayback CDX index (`aclevo.xyz/blog/category/*`, queried that day), which
+returned exactly seven archives: `aclevo-blogs`, `games`, `privacy`,
+`technology`, `my-true-soulmate`, `salfes-life` and `uncategorized`. The first
+four map to the topics that now carry the same writing; the last three have no
+surviving posts here, so they send a reader to the blog index rather than to an
+unrelated topic.
+
+Every old feed URL — `/feed/`, `/feed.xml`, `/feed/rss`, `/feed/atom`,
+`/feeds/all.atom.xml`, `/rss` and `/atom.xml` — 301s to `/rss.xml`. Tag archives
+(`/tag/<slug>` and `/blog/tag/<slug>`) reuse `TAG_ALIASES`, so an old tag reaches
+the page that now lists the same posts. The table lives in
+`src/content/legacy-urls.ts`; there is no runtime lookup and no cron, and
+`tests/legacy-urls.test.ts` pins every mapping, the 301 status, the two prefix
+shapes and the trailing slash. Unknown slugs remain real 404s.
+
 ## What the site knows about readers
 
 Nothing: the owner declined analytics on 29 November 2026 (R12), and the site

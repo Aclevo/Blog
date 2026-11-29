@@ -270,6 +270,12 @@ Notes:
   reveals, animated filter grid, overlays. `prefers-reduced-motion` is
   respected.
 - `src/worker/index.ts` is the Cloudflare Worker:
+  - Legacy WordPress/Nuxt URLs beyond the date permalinks (R14): every old feed
+    (`/feed/`, `/feed.xml`, `/feeds/all.atom.xml`, …) 301s to `/rss.xml`;
+    `/category/<slug>` and `/blog/category/<slug>` 301 to the topic that covers
+    them; `/tag/<slug>` and `/blog/tag/<slug>` 301 to the live or merged tag
+    page. The seven-slug category table and its Wayback provenance live in
+    `src/content/legacy-urls.ts`; unknown slugs stay 404.
   - `SITE.origin` (`https://www.blog.aclevo.com`) is the canonical origin. The
     canonical tag, JSON-LD identifiers, sitemap, RSS links and `og:url` use it
     regardless of the host that served the request; any other host gets

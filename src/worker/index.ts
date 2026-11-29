@@ -1,6 +1,7 @@
 import { Hono } from 'hono'
 
 import { ARTICLE_COVER_SIZES, avifFor, srcSetFor } from '../lib/images'
+import { FEED_TARGET, LEGACY_CATEGORY_SLUGS, LEGACY_FEED_PATHS } from '../content/legacy-urls'
 import { articleBodyHtml } from './article-html'
 import { articleJsonLdTag } from './jsonld'
 
@@ -88,6 +89,58 @@ app.use('/topics/:id', async (c, next) => {
 app.use('/tags/:id', async (c, next) => {
   const to = RETIRED_TAGS[c.req.param('id') ?? '']
   if (to) return c.redirect(`/tags/${to}`, 301)
+  return next()
+})
+
+/*
+  R14. The old WordPress/Nuxt URL shapes that are not this site's routes:
+
+    /feed/, /feed.xml, /feeds/all.atom.xml   -> /rss.xml
+    /category/<slug>, /blog/category/<slug>  -> the topic that covers it
+    /tag/<slug>, /blog/tag/<slug>            -> the live or merged tag page
+
+  The category table is the one-time Wayback-derived list in
+  src/content/legacy-urls.ts. Tags reuse RETIRED_TAGS, so `mario-kart-tour`
+  reaches `Games` rather than 404ing. Unknown slugs still fall through to the
+  real 404: a wrong guess is worse than a miss.
+*/
+const legacyTag = (slug: string) => {
+  if (tagFromSlug(slug)) return `/tags/${slug}`
+  const merged = RETIRED_TAGS[slug]
+  return merged && tagFromSlug(merged) ? `/tags/${merged}` : null
+}
+
+app.use('*', async (c, next) => {
+  if (c.req.method !== 'GET' && c.req.method !== 'HEAD') return next()
+  // `/feed/` and `/blog/category/games/` are the same legacy URL as without the slash.
+  const path = c.req.path.replace(/\/+$/, '') || '/'
+
+  if (LEGACY_FEED_PATHS.includes(path)) return c.redirect(FEED_TARGET, 301)
+
+  const category = path.match(/^\/(?:blog\/)?category\/([^/]+)$/)
+  if (category) {
+    let slug: string
+    try {
+      slug = decodeURIComponent(category[1]).toLowerCase()
+    } catch {
+      return next()
+    }
+    const target = LEGACY_CATEGORY_SLUGS[slug]
+    return target ? c.redirect(target, 301) : next()
+  }
+
+  const tag = path.match(/^\/(?:blog\/)?tag\/([^/]+)$/)
+  if (tag) {
+    let slug: string
+    try {
+      slug = decodeURIComponent(tag[1]).toLowerCase()
+    } catch {
+      return next()
+    }
+    const target = legacyTag(slug)
+    return target ? c.redirect(target, 301) : next()
+  }
+
   return next()
 })
 
