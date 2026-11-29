@@ -155,7 +155,7 @@ ${urls.map(([path, mod]) => `<url><loc>${origin}${path}</loc>${mod ? `<lastmod>$
 
 /*
   robots.txt follows the canonical host: an indexable allow-list with the
-  sitemap on blog.aclevo.com, and a full disallow everywhere else. The
+  sitemap on www.blog.aclevo.com, and a full disallow everywhere else. The
   `X-Robots-Tag` above is the belt to this braces (R3).
 */
 app.get('/robots.txt', (c) =>

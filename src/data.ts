@@ -29,7 +29,7 @@ export const SITE = {
     must not compete for the same pages. Only this host is indexable; every
     other host answers `X-Robots-Tag: noindex` and a disallowing robots.txt.
   */
-  origin: 'https://blog.aclevo.com',
+  origin: 'https://www.blog.aclevo.com',
   wordmark: ['Aclevo', 'Blog'] as const,
   tagline: 'Writing from the Aclevo community on open source, Linux, games and privacy.',
   /** The licence the owner chose for the restored content (R5, 29 Nov 2026). */

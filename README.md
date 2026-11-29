@@ -197,8 +197,8 @@ Notes:
 - **Upload budget:** Sites rejects a deploy whose assets exceed **10 MiB**
   (`dist/client`). Originals live in `media/` so they are not uploaded; the
   shipped set is the 1200px JPEG fallbacks, the WebP and AVIF ladders, and the
-  25 per-post share cards (~1 MB). `dist/client` currently lands at 8,982,016
-  bytes (85.7% of the cap), leaving 1,503,744 bytes of headroom. `bun run
+  25 per-post share cards (~1 MB). `dist/client` currently lands at 8,990,412
+  bytes (85.7% of the cap), leaving 1,495,348 bytes of headroom. `bun run
   budget` sums the files under `dist/client` and the `verify` gate runs it right
   after the build, so an over-size bundle fails in about a minute instead of in
   `sites_deploy` after the whole gate. It prints bytes used, bytes remaining,
@@ -270,7 +270,7 @@ Notes:
   reveals, animated filter grid, overlays. `prefers-reduced-motion` is
   respected.
 - `src/worker/index.ts` is the Cloudflare Worker:
-  - `SITE.origin` (`https://blog.aclevo.com`) is the canonical origin. The
+  - `SITE.origin` (`https://www.blog.aclevo.com`) is the canonical origin. The
     canonical tag, JSON-LD identifiers, sitemap, RSS links and `og:url` use it
     regardless of the host that served the request; any other host gets
     `X-Robots-Tag: noindex, nofollow` and a disallowing `robots.txt`, so the
@@ -339,7 +339,7 @@ alone are recorded in `ARCHIVE.md`.
 `deploy.json` already points at the build output. After `bun run build`, deploy
 it with the `sites_deploy` tool (or the Sites API) from this directory.
 
-The canonical origin is **https://blog.aclevo.com** (`SITE.origin`). Attach that
-domain in Sites and point its DNS at the site before promoting it; until the
-domain resolves, the freebuff hosts still serve the pages but are `noindex`,
-and every canonical link points at the domain the site is meant to live on.
+The canonical origin is **https://www.blog.aclevo.com** (`SITE.origin`). That
+host is attached to the site and is the only one that is indexable; the freebuff
+hosts still serve the pages but answer `noindex`, and every canonical link
+points at the custom domain.
