@@ -1,23 +1,19 @@
 /*
-  C10: the 404 page's rail.
+  The 404 page's rail, after analytics were declined (R12).
 
-  The site has no analytics, so it cannot know what is read most. The old rail
-  said "Popular right now" and showed `featuredPosts()` — editor picks wearing a
-  reader-number label. Now `MOST_READ` (src/data.ts) is the only place a ranking
-  can come from, it ships empty, and the rail says so.
-
-  These tests render the real component with the real posts and ask the real
-  Worker for the 404, so the honest state and the ranked state both fail if they
-  regress — and the ranked state is exercised with slugs passed in, not with
-  invented numbers shipped to readers.
+  The site has no analytics and collects nothing, so it cannot know what is read
+  most. The rail is editor picks under "Start here" and says it is not a
+  ranking. These tests render the real component with the real posts and ask the
+  real Worker for the 404, so neither the copy nor the links can regress into a
+  popularity claim.
 */
 import { describe, expect, test } from 'bun:test'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { MemoryRouter } from 'react-router'
 
-import { MostReadRail } from '../src/components/MostRead'
-import { featuredPosts, MOST_READ, postBySlug, POSTS } from '../src/data'
+import { StartHereRail } from '../src/components/StartHere'
+import { featuredPosts } from '../src/data'
 import { UiProvider } from '../src/lib/ui'
 import app from '../src/worker/index'
 
@@ -35,10 +31,8 @@ const env = {
 
 // PostCard's bookmark button reads the UI context, so the rail renders inside
 // the same provider the app mounts (and a router for its Links).
-const rail = (props: { limit?: number; entries?: string[] } = {}) =>
-  renderToStaticMarkup(
-    React.createElement(UiProvider, null, React.createElement(MemoryRouter, null, React.createElement(MostReadRail, props))),
-  )
+const rail = () =>
+  renderToStaticMarkup(React.createElement(UiProvider, null, React.createElement(MemoryRouter, null, React.createElement(StartHereRail))))
 
 describe('the 404 rail, as shipped', () => {
   test('says "Start here" and admits it is not a ranking', () => {
@@ -47,7 +41,7 @@ describe('the 404 rail, as shipped', () => {
     expect(html).toContain('The site does not track readers, so this is not a ranking.')
     expect(html).not.toContain('Most read')
     expect(html).not.toContain('Popular right now')
-    expect(html).not.toContain('according to the site’s analytics')
+    expect(html).not.toContain('analytics')
   })
 
   test('still links three real published posts', () => {
@@ -56,40 +50,6 @@ describe('the 404 rail, as shipped', () => {
     for (const post of featuredPosts(3)) expect(html).toContain(`href="/blog/${post.slug}"`)
     // And nothing that is not a post.
     expect(html).not.toContain('href="/blog/undefined"')
-  })
-
-  test('MOST_READ is empty, and every entry it ever gets must be a live post', () => {
-    expect(MOST_READ).toEqual([])
-    for (const slug of MOST_READ) expect(postBySlug(slug), `${slug} is not a published post`).toBeDefined()
-  })
-})
-
-describe('the rail when real numbers exist', () => {
-  const [first, second, third] = [POSTS[3], POSTS[4], POSTS[5]]
-
-  test('becomes a "Most read" ranking in the order it is given', () => {
-    const html = rail({ entries: [second.slug, first.slug, third.slug] })
-    expect(html).toContain('Most read')
-    expect(html).toContain('according to the site’s analytics')
-    expect(html).not.toContain('Start here')
-    expect(html.indexOf(`href="/blog/${second.slug}"`)).toBeLessThan(html.indexOf(`href="/blog/${first.slug}"`))
-    expect(html.indexOf(`href="/blog/${first.slug}"`)).toBeLessThan(html.indexOf(`href="/blog/${third.slug}"`))
-  })
-
-  test('drops a slug that is no longer a post, and repeats', () => {
-    const html = rail({ entries: ['deleted-post', first.slug, first.slug, second.slug] })
-    expect(html).not.toContain('deleted-post')
-    expect((html.match(new RegExp(`href="/blog/${first.slug}"`, 'g')) ?? []).length).toBe(1)
-    expect(html).toContain(`href="/blog/${second.slug}"`)
-  })
-
-  test('a partial or short list still fills the rail from real posts only', () => {
-    const html = rail({ entries: [first.slug], limit: 3 })
-    // One ranked post is enough to make it a ranking; it does not pad with
-    // editorial picks under a "Most read" heading.
-    expect(html).toContain('Most read')
-    expect(html).toContain(`href="/blog/${first.slug}"`)
-    expect((html.match(/href="\/blog\//g) ?? []).length).toBe(1)
   })
 })
 

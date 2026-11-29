@@ -9,10 +9,15 @@
 */
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
+import React from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { MemoryRouter } from 'react-router'
 
+import { Footer } from '../src/components/Footer'
 import { ARCHIVE_CUTOFF, archiveNote, isArchivePost } from '../src/content/archive'
 import { POSTS } from '../src/data'
 import { longDate } from '../src/lib/format'
+import { UiProvider } from '../src/lib/ui'
 import app from '../src/worker/index'
 
 const shell = `<!doctype html><html><head><title>shell</title>
@@ -260,8 +265,10 @@ describe('archive text repairs', () => {
     expect(facebook).toContain('the Delete Account Page</a>.')
     expect(facebook).not.toContain('Pag</a>e.')
 
-    expect(mario).toContain('paying coins</a> or chancing')
-    expect(mario).toContain('easy to <a href=')
+    // The two FAQ destinations were removed under R10; the repaired spacing
+    // still has to survive as plain text.
+    expect(mario).toContain('paying coins or chancing')
+    expect(mario).toContain('easy to get rubies')
     expect(mario).not.toContain('easy to<a href=')
 
     expect(discord).toContain('and the <a href="http://discord.com/terms"')
@@ -295,9 +302,10 @@ describe('archive text repairs', () => {
     expect(vpn).toContain('href="https://addons.mozilla.org/en-US/firefox/addon/webrtc-control/"')
     expect(vpn).not.toContain('firefox...le-webrtc')
 
-    expect(mario).toContain('href="https://faq.mariokarttour.com/hc/en-us/articles/4409262983321"')
-    expect(mario).toContain('href="https://faq.mariokarttour.com/hc/en-us/articles/4409314447257"')
+    // R10: the FAQ links were removed, not replaced; the text remains.
+    expect(mario).not.toContain('faq.mariokarttour.com')
     expect(mario).not.toContain('-#)')
+    expect(mario).toContain('paying coins')
 
     expect(oreo).toContain('href="https://www.oreo.com/products"')
     expect(oreo).not.toContain('oreo.com/oreo-cookies')
@@ -344,15 +352,21 @@ describe('archive text repairs', () => {
     expect(doc).not.toContain('What is still not repaired')
     expect(doc).toContain('## External links')
     expect(doc).toContain('LINK-REPORT.md')
-    expect(doc).toContain('Still needs a decision, not a guess')
+    expect(doc).toContain('Removed by owner decision (29 November 2026, R10)')
+    expect(doc).not.toContain('Still needs a decision, not a guess')
   })
 
-  test('the licensing decision records the original notice without claiming it site-wide', async () => {
+  test('the licensing decision is recorded and carried in every footer', () => {
     const doc = readFileSync(new URL('../ARCHIVE.md', import.meta.url), 'utf8')
-    const html = await (await get('/blog/is-neverware-cloudready-for-your-laptop')).text()
     expect(doc).toContain('Website content is licensed under CC-BY-SA 4.0')
     expect(doc).toContain('web.archive.org/web/2021/https://aclevo.xyz/blog')
-    expect(doc).toContain('do not put a site-wide CC-BY-SA claim')
-    expect(html).not.toContain('CC-BY-SA')
+    expect(doc).toContain('the owner confirmed the grant')
+
+    // The footer is on every route, so rendering it once covers the site.
+    const footer = renderToStaticMarkup(
+      React.createElement(UiProvider, null, React.createElement(MemoryRouter, null, React.createElement(Footer))),
+    )
+    expect(footer).toContain('CC BY-SA 4.0')
+    expect(footer).toContain('https://creativecommons.org/licenses/by-sa/4.0/')
   })
 })

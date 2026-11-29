@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "content": "bun scripts/build-content.ts",
+    "cards": "bun scripts/share-cards.ts",
     "import:wp": "bun scripts/import-wordpress.ts",
     "predev": "bun run content",
     "prebuild": "bun run content",

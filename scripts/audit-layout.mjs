@@ -22,7 +22,7 @@ const origin = process.env.AUDIT_ORIGIN ?? 'http://127.0.0.1:5186'
 const firstPost = readdirSync(new URL('../content/posts/', import.meta.url))
   .filter((f) => f.endsWith('.md'))
   .sort()[0]
-const paths = args.length ? args : ['/', `/blog/${firstPost?.replace(/\.md$/, '') ?? ''}`, '/topics/games', '/newsletters']
+const paths = args.length ? args : ['/', `/blog/${firstPost?.replace(/\.md$/, '') ?? ''}`, '/topics/games', '/about']
 const widths = [320, 375, 768, 1024, 1168, 1280, 1536, 1792, 1920]
 
 const profile = `/tmp/aclevo-audit-${Date.now()}`

@@ -76,6 +76,5 @@ describe('the theme', () => {
 
   test('keeps a dark scope for surfaces that stay dark in both themes', () => {
     expect(css).toContain('.on-dark {')
-    expect(read('src/components/Newsletter.tsx')).toContain('on-dark relative overflow-hidden')
   })
 })

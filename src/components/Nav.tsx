@@ -9,7 +9,7 @@ import { cx } from '../lib/cx'
 import { useUi } from '../lib/ui'
 import { Dialog } from './Dialog'
 import { ThemeToggle } from './ThemeToggle'
-import { Button, GithubMark, IconButton } from './ui'
+import { GithubMark, IconButton } from './ui'
 
 const GITHUB = 'https://github.com/Aclevo'
 
@@ -61,7 +61,7 @@ function SavedLink({ className }: { className?: string }) {
 }
 
 export function Nav() {
-  const { openSearch, openNewsletter } = useUi()
+  const { openSearch } = useUi()
   const [menu, setMenu] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
@@ -120,11 +120,6 @@ export function Nav() {
           <IconButton label="Search (Ctrl K)" onClick={openSearch}>
             <Search className="size-[23px]" strokeWidth={1.9} />
           </IconButton>
-          {/* Below sm the bar cannot hold the wordmark, search? and a labelled
-              CTA; the mobile menu carries a full-width Newsletter button instead. */}
-          <Button onClick={() => openNewsletter()} className="ml-1 max-sm:hidden">
-            Newsletter
-          </Button>
           <IconButton label="Menu" aria-expanded={menu} onClick={() => setMenu(true)} className="lg:hidden">
             <Menu className="size-[22px]" />
           </IconButton>
@@ -164,9 +159,6 @@ export function Nav() {
           Appearance
           <ThemeToggle />
         </div>
-        <Button size="lg" className="mt-auto w-full" onClick={() => openNewsletter()}>
-          Newsletter
-        </Button>
       </Dialog>
     </header>
   )

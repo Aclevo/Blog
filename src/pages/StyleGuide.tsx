@@ -6,7 +6,7 @@ import { Blocks } from '../components/Blocks'
 import { BookmarkButton } from '../components/BookmarkButton'
 import { Cover } from '../components/Cover'
 import { Dialog } from '../components/Dialog'
-import { NewsletterBand } from '../components/Newsletter'
+
 import { Byline, PostCard, PostListItem, PostRow } from '../components/PostCard'
 import { ThemeToggle } from '../components/ThemeToggle'
 import { Toc } from '../components/Toc'
@@ -68,7 +68,6 @@ const SECTIONS = [
   ['feedback', 'Feedback & states'],
   ['navigation', 'Pagination'],
   ['overlays', 'Dialogs & toasts'],
-  ['bands', 'Bands'],
 ] as const
 
 const COLORS: [string, string][] = [
@@ -123,7 +122,7 @@ const RADII: [string, string, string][] = [
   ['control', '12px · buttons, inputs', 'rounded-control'],
   ['card', '20px · cards, callouts', 'rounded-card'],
   ['media', '22px · covers, panels', 'rounded-media'],
-  ['dialog', '28px · dialogs, bands', 'rounded-dialog'],
+  ['dialog', '28px · dialogs', 'rounded-dialog'],
   ['full', 'pills, chips, avatars', 'rounded-full'],
 ]
 const SHADOWS: [string, string, string][] = [
@@ -620,7 +619,7 @@ function Components() {
                 <span className="text-[13px] text-muted">compact</span>
               </div>
               <Checkbox checked={check} onChange={setCheck}>
-                Also send me the newsletter
+                Also send me a copy
               </Checkbox>
               <Checkbox checked={!check} onChange={(v) => setCheck(!v)}>
                 Unchecked state
@@ -850,9 +849,6 @@ function Components() {
         </Dialog>
       </Section>
 
-      <Section id="bands" title="Bands" notes={<p>The newsletter band: the one full-bleed brand moment per page. It posts to <code>/api/subscribe</code> and swaps to a confirmation.</p>}>
-        <NewsletterBand />
-      </Section>
       <ScrollSpyFix />
     </>
   )

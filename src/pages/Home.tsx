@@ -5,7 +5,6 @@ import { Link } from 'react-router'
 
 import { ContinueReading } from '../components/ContinueReading'
 import { Cover } from '../components/Cover'
-import { NewsletterBand } from '../components/Newsletter'
 import { Byline, PostCard, PostRow, postHref } from '../components/PostCard'
 import { Reveal } from '../components/Reveal'
 import { ArrowLink, buttonClass, Chip, Container, SectionHeading } from '../components/ui'
@@ -162,13 +161,6 @@ export function Home() {
               ))}
             </div>
           </section>
-        </Reveal>
-      </Container>
-
-      {/* Newsletter (a clearly labelled demo: there is no list yet) */}
-      <Container className="mt-6 sm:mt-8">
-        <Reveal>
-          <NewsletterBand />
         </Reveal>
       </Container>
     </>

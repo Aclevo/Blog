@@ -4,16 +4,16 @@ Aclevo Blog: the Aclevo community's archive, restored from the original
 WordPress site. It ships the 25 posts published between 2017 and 2021, with
 their original dates and bylines, and its own identity rather than a marketing
 demo. Home page with a featured story and rail, "Continue reading" for half-read
-articles (with minutes left), latest posts, browse by topic, an About Aclevo
-band and a clearly-labelled newsletter demo; a paginated, filterable blog
-(category tabs, tag chips, sort and page all in the URL); article pages with
-read time, a reading progress bar, "resume where you left off", sticky table of
-contents, share rail, bookmarks, rich blocks, author box, the archive note and
-related posts; topic (`/topics/:id`) and tag (`/tags/:tag`) landing pages;
-saved posts (`/saved`); the four real archive authors' pages; a newsletter page
-that says it is not live yet; a search palette (Ctrl/Cmd K or `/`) over titles,
-topics, tags, authors and full article text, with a highlighted snippet from the
-body; a light/dark theme toggle; a 404 page; and a live
+articles (with minutes left), latest posts, browse by topic and an About Aclevo
+band; a paginated, filterable blog (category tabs, tag chips, sort and page all
+in the URL); article pages with read time, a reading progress bar, "resume where
+you left off", sticky table of contents, share rail, bookmarks, rich blocks,
+author box, the archive note and related posts; topic (`/topics/:id`) and tag
+(`/tags/:tag`) landing pages; saved posts (`/saved`); the four real archive
+authors' pages; an about/provenance page (`/about`); a search palette
+(Ctrl/Cmd K or `/`) over titles, topics, tags, authors and full article text,
+with a highlighted snippet from the body; per-post 1200×630 share cards built
+from the post itself; a light/dark theme toggle; a 404 page; and a live
 [style guide](/styleguide) (`/styleguide`, also linked in the footer).
 
 ## Run it
@@ -115,6 +115,28 @@ through `src/content/publish.ts`, so a staged post is not in
 404. Drafts still parse, so a malformed one fails the build the moment it is
 saved rather than on the day it would have gone live.
 
+## Publish a post
+
+The path from a saved Markdown file to a live page is deliberately manual:
+content is bundled at build time, and Freebuff Sites does not build on push or
+expose a deploy hook. A **git-based CMS is planned for later and is not set up**,
+so until then publishing needs someone at a terminal.
+
+1. Add or edit the Markdown in `content/posts/`. A future `date` schedules it;
+   `draft: true` keeps it out of every route, feed and the sitemap.
+2. Run `bun run content` (the dev server, build, tests and typecheck also run it)
+   and fix anything the parser or the internal-link check rejects.
+3. Run `bun run verify` — eleven checks, including the rendered audits. It ends
+   with `dist/` built and the size budget checked.
+4. Run `bun run cards` if the post is new or its title changed. It writes
+   `public/share/<slug>.jpg`; `tests/share-cards.test.ts` fails until it exists.
+5. Commit the post, the regenerated module and the new card.
+6. Deploy `deploy.json` with the `sites_deploy` tool. **Deploying does not
+   publish**: a new deployment stays offline in an unpublished environment, and
+   `sites_set_published` is the separate step that makes it public.
+7. Rebuild the card only when the title, byline or topic changes; the card is a
+   static file, not a build step.
+
 `bun run content` compiles the Markdown into `src/content/posts.generated.ts`
 (committed, so a cold typecheck works). The dev server, build, tests and
 typecheck all run it, and the dev server reruns it when a post is saved, so you
@@ -130,12 +152,12 @@ records where those posts came from, what the import repaired, the four text
 repairs made to damaged archive sentences, and the external-link sweep it has
 had since.
 
-**Publishing is a deploy.** `bun run build` regenerates the content, builds the
-Worker and the SPA into `dist/`, and that is what gets uploaded (`deploy.json`).
-Freebuff Sites does not build on push and has no deploy hook, so a post goes
-live when you publish — not when you save the file. That is the trade for
-shipping content inside the bundle; `TODO.md` records when it would be worth
-moving posts to R2 or D1 instead.
+**Publishing is a deploy.** See _Publish a post_ above for the exact order.
+`bun run build` regenerates the content, builds the Worker and the SPA into
+`dist/`, and that is what gets uploaded (`deploy.json`). A post goes live when
+the build is deployed and the environment is published — not when you save the
+file. That is the trade for shipping content inside the bundle; `TODO.md`
+records when it would be worth moving posts to R2 or D1 instead.
 
 ## Import the WordPress archive
 
@@ -174,9 +196,9 @@ Notes:
   `bun run images` for the shipped JPEG, WebP and AVIF files.
 - **Upload budget:** Sites rejects a deploy whose assets exceed **10 MiB**
   (`dist/client`). Originals live in `media/` so they are not uploaded; the
-  shipped set is the 1200px JPEG fallbacks (~3.9 MB), the WebP ladder
-  (~3.5 MB) and the AVIF ladder (~1.8 MB): about 9.2 MB of images, and
-  `dist/client` lands near 10.0 MB — roughly 0.5 MB of headroom. `bun run
+  shipped set is the 1200px JPEG fallbacks, the WebP and AVIF ladders, and the
+  25 per-post share cards (~1 MB). `dist/client` currently lands at 8,982,016
+  bytes (85.7% of the cap), leaving 1,503,744 bytes of headroom. `bun run
   budget` sums the files under `dist/client` and the `verify` gate runs it right
   after the build, so an over-size bundle fails in about a minute instead of in
   `sites_deploy` after the whole gate. It prints bytes used, bytes remaining,
@@ -189,19 +211,14 @@ Notes:
 
 ## Edit the rest
 
-- `src/data.ts` holds the site structure: name, tagline and the real Aclevo
-  links, categories, the four archive authors, and the one newsletter
-  placeholder. It re-exports `POSTS`, `PHOTOS` and the post types from the
-  content layer, so existing imports keep working.
-- **Most read.** The rail under the 404 page reads `MOST_READ` in
-  `src/data.ts`: post slugs in read order. It ships empty because the site has
-  no analytics, and while it is empty the rail says "Start here" and shows
-  editor picks, with copy that says it is not a ranking — the old "Popular
-  right now" heading claimed reader numbers nobody had. Paste your top slugs
-  (best first) into `MOST_READ` and it becomes a real "Most read"; a slug that
-  is not a published post is ignored. Nothing is tracked client-side today, so
-  adding an analytics provider and its key is your call — `TODO.md` C10 records
-  it as waiting on you.
+- `src/data.ts` holds the site structure: name, canonical origin, licence,
+  tagline and the real Aclevo links, categories and the four archive authors.
+  It re-exports `POSTS`, `PHOTOS` and the post types from the content layer, so
+  existing imports keep working.
+- **No analytics.** The owner declined analytics (R12, 29 November 2026), so
+  the site measures nothing. The rail under the 404 page is an explicit "Start
+  here" list of editor picks (`src/components/StartHere.tsx`) and says it is
+  not a ranking; there is no `MOST_READ` list or hidden popularity path.
 - Images: `PHOTOS` in `src/data.ts` is the one place photo paths live (shipped
   files in `public/images`, originals in `media/images`, which is not uploaded).
   Replace the originals or the paths with your own photography, then run
@@ -221,7 +238,7 @@ Notes:
   tinted shadows, motion durations, and Manrope with Anta for the wordmark
   and navigation. `:root` is the **light** palette and `[data-theme='dark']`
   replaces it; `.on-dark` pins the dark set for surfaces that stay dark in both
-  themes (code slabs, newsletter band). Components use the semantic
+  themes (code slabs, dialogs). Components use the semantic
   tokens (`text-ink`, `bg-surface`, `border-line`) rather than literal whites,
   which is what makes one palette swap work. The theme toggle (header, mobile
   menu) is remembered in localStorage; until used, the OS setting applies.
@@ -238,10 +255,10 @@ Notes:
   Pagination), `Dialog` (the one overlay: Esc, scrim click, focus trap and
   restore, scroll lock), `Toaster`, `ThemeToggle`, `BookmarkButton`, `Cover`,
   `PostCard` (card, rail row, list item, byline), `PostGrid`, `Blocks`,
-  `Toc`, `ReadingProgress`, `ContinueReading`, `SearchOverlay`, `Newsletter`,
-  `Nav`, `Footer`, `Reveal`.
+  `Toc`, `ReadingProgress`, `ContinueReading`, `SearchOverlay`,
+  `Nav`, `Footer`, `Reveal`, `StartHere`.
 - `src/pages/` are the screens: `Home`, `Listing` (blog), `Article`, `Topic`
-  (topic and tag), `Saved`, `Author`, `Newsletters`, `NotFound`, `StyleGuide`.
+  (topic and tag), `Saved`, `Author`, `About`, `NotFound`, `StyleGuide`.
 - `src/lib/` holds the state:   `storage.ts` (a tiny persisted store used for
   theme, bookmarks and reading progress), `meta.ts` (per-route title and
   share-card tags), `params.ts` (`?page=` and filter URLs), `motion.ts`
@@ -253,10 +270,11 @@ Notes:
   reveals, animated filter grid, overlays. `prefers-reduced-motion` is
   respected.
 - `src/worker/index.ts` is the Cloudflare Worker:
-  - `POST /api/subscribe` validates `{ email, lists }` and acknowledges. The
-    site has no list or provider yet, so it stores nothing and sends nothing;
-    connect it to your email provider (key in Sites -> Secrets) or D1 when B1
-    is decided.
+  - `SITE.origin` (`https://blog.aclevo.com`) is the canonical origin. The
+    canonical tag, JSON-LD identifiers, sitemap, RSS links and `og:url` use it
+    regardless of the host that served the request; any other host gets
+    `X-Robots-Tag: noindex, nofollow` and a disallowing `robots.txt`, so the
+    preview cannot compete with the real site for its own posts (R2/R3).
   - For an article URL it also writes the post itself into `#root`: the title,
     dek, byline, date and every body block, rendered by
     `src/worker/article-html.ts`. A crawler that does not run JavaScript, a text
@@ -277,7 +295,7 @@ Notes:
 One command runs everything, in order, and stops at the first failure:
 
 ```sh
-bun run verify     # 10 checks, ~3.5 minutes
+bun run verify     # 11 checks, ~4 minutes
 ```
 
 | step | what it proves |
@@ -288,6 +306,7 @@ bun run verify     # 10 checks, ~3.5 minutes
 | `contrast` | the palette's worst-case text/panel pairs clear 4.5:1 |
 | `build` + `postbuild` | the production bundle and Worker build |
 | `budget` | the built client fits the Sites 10 MiB upload cap, with headroom printed |
+| `perf` | LCP ≤ 2500 ms, CLS ≤ 0.10 and ≤ 1.5 MiB transferred at 390×844 for `/` and an article |
 | `audit:text` | rendered text, both themes, composited backgrounds |
 | `audit:a11y` | axe-core at WCAG 2.2 AA + landmarks on four routes, both themes, 1440 and 390px, plus search/menu focus behaviour |
 | `audit:layout` | 320–1920px: shared shell edges, no horizontal scroll, 720px prose |
@@ -319,3 +338,8 @@ alone are recorded in `ARCHIVE.md`.
 
 `deploy.json` already points at the build output. After `bun run build`, deploy
 it with the `sites_deploy` tool (or the Sites API) from this directory.
+
+The canonical origin is **https://blog.aclevo.com** (`SITE.origin`). Attach that
+domain in Sites and point its DNS at the site before promoting it; until the
+domain resolves, the freebuff hosts still serve the pages but are `noindex`,
+and every canonical link points at the domain the site is meant to live on.

@@ -78,6 +78,7 @@ try {
     await Promise.race([waitFor(`${origin}/`), died])
 
     const auditEnv = { ...process.env, AUDIT_ORIGIN: origin }
+    step('perf', 'node', ['scripts/perf-budget.mjs'], auditEnv)
     step('audit:text', 'node', ['scripts/audit-text.mjs'], auditEnv)
     // Before the slowest audit, so an accessibility regression reports early.
     step('audit:a11y', 'node', ['scripts/audit-a11y.mjs'], auditEnv)

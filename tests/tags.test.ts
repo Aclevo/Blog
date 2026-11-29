@@ -15,7 +15,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 
 import { parsePost } from '../src/content/parse'
 import { canonicalTag, canonicalTags } from '../src/content/schema'
-import { allTags, POSTS, postsWithTag, RETIRED_TAGS, tagFromSlug, tagHref, tagSlug, TAG_VOCABULARY } from '../src/data'
+import { allTags, POSTS, postsWithTag, RETIRED_TAGS, SITE, tagFromSlug, tagHref, tagSlug, TAG_VOCABULARY } from '../src/data'
 import app from '../src/worker/index'
 
 const shell = `<!doctype html><html><head><title>shell</title>
@@ -142,8 +142,8 @@ describe('old tag URLs, as the Worker serves them', () => {
 
   test('the sitemap lists the 7 tag pages and none of the retired ones', async () => {
     const xml = await (await get('/sitemap.xml')).text()
-    expect(xml).toContain('<loc>https://example.test/tags/recipes</loc>')
-    expect(xml).toContain('<loc>https://example.test/tags/software</loc>')
+    expect(xml).toContain(`<loc>${SITE.origin}/tags/recipes</loc>`)
+    expect(xml).toContain(`<loc>${SITE.origin}/tags/software</loc>`)
     for (const old of ['slushie-tutorial', 'pacman-package-manager', 'mario-kart', 'aclevo-2021-update']) {
       expect(xml).not.toContain(`/tags/${old}<`)
     }

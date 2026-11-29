@@ -128,11 +128,12 @@ One of those was invisible in a different way: the four Arch Linux links were
 wrapped in `**…**`, and the inline renderer reads that as bold text, so they had
 never rendered as links at all. The bold is gone, so the links work.
 
-**Eight wrappers stay, deliberately.** Their originals no longer answer, so the
-archived copy is the only working destination left: `aclevo.xyz`'s
-`contact.html` and the Arch Linux cross-post, `github.com/Aclevo/SuperNova`, two
+**Five wrappers stay, deliberately.** Their originals no longer answer, so the
+archived copy is the only working destination left: two
 `cobweb-aclevo.org/blog` posts, `optout.aboutads.info` (which answers 429 to
-scripts but works in a browser), and the two `guide.neverware.com` pages.
+scripts but works in a browser), and the two `guide.neverware.com` pages. The
+other three — the `aclevo.xyz` contact form, the Arch Linux cross-post and
+`github.com/Aclevo/SuperNova` — were removed on 29 November 2026 (R10).
 
 **Resolved in the 28 November 2026 cleanup:**
 
@@ -146,22 +147,19 @@ scripts but works in a browser), and the two `guide.neverware.com` pages.
 | `maplestory-2-game-review.md` | `maplestory2.nexon.net` | the game's official archive page at `maplestory.nexon.net/ms2archive` |
 | `discord-and-their-new-policies-how-they-affect-you.md` | archived support article | the live Safety Center article on reporting abusive behaviour |
 
-**Still needs a decision, not a guess:**
+**Removed by owner decision (29 November 2026, R10):**
 
-- `aclevo-live-more-the-august-update.md` — `aclevo.xyz/blog/contact.html` and
-  `github.com/Aclevo/SuperNova`: both the original and the archived copy are
-  gone (404). The surrounding sentences still read correctly; only the
-  destinations are dead.
-- `arch-linux-experiments-1-removing-pacman.md` — the archived cross-post about
-  the three hardest distributions is also 404, and that article is not in this
-  archive. It needs the owner to choose a replacement or drop the sentence.
-- `mario-kart-tour-review.md` — the two support articles lose only the malformed
-  trailing `-#`, but the support site now answers 404 to the link checker and
-  gates its pages behind sign-in. No archived copy exists; the owner needs to
-  decide whether to keep the gated destinations or drop the links.
-- `cobweb-development-aclevo-brand-merger-agreement.md` — `cobweb-aclevo.org`
-  is historical bare text, not a Markdown link. It is recorded here rather than
-  silently turned into a redirect.
+| Post | Destination | What changed |
+| --- | --- | --- |
+| `aclevo-live-more-the-august-update.md` | archived `aclevo.xyz/blog/contact.html` | the link was removed; the sentence now points at the Aclevo website, where the live contact route is |
+| `aclevo-live-more-the-august-update.md` | archived `github.com/Aclevo/SuperNova` | the heading keeps its text and loses the dead link |
+| `arch-linux-experiments-1-removing-pacman.md` | archived `aclevo.xyz` cross-post on the three hardest distributions | the link was removed; the sentence keeps the reference as plain text |
+| `mario-kart-tour-review.md` | two `faq.mariokarttour.com` support articles | both links were removed; the sentences keep their text |
+
+The Internet Archive copies were dead or sign-in-gated too, so wrapping them
+again would only move the dead end. `cobweb-aclevo.org` in the merger agreement
+remains historical bare text, not a link; it is recorded here rather than
+turned into a redirect.
 
 `tests/external-links.test.ts` pins the reading rules (a wrapper's timestamp and
 original, the doubled-host case that has to stay flagged, no double-counting)
@@ -196,16 +194,11 @@ the served JSON-LD for a merged post carries `keywords: "Recipes"` rather than
 
 ## What the site knows about readers
 
-Nothing: the site ships no analytics snippet, no tracking script and no
-placeholder id. That is why the archive is not ranked anywhere — the 404 page's
-rail used to say "Popular right now" over an editor's list of posts, and now it
-says "Start here" and says out loud that it is not a ranking
-(`src/components/MostRead.tsx`). A real most-read rail is one list away:
-`MOST_READ` in `src/data.ts` takes post slugs in read order, and the rail
-switches to "Most read" as soon as it has any, ignoring a slug that is no
-longer a published post. Filling it needs reader numbers, which needs an
-analytics provider and its key — the owner's choice, recorded in `TODO.md` C10
-rather than invented here.
+Nothing: the owner declined analytics on 29 November 2026 (R12), and the site
+ships no tracking script, no placeholder id and no reader count. The 404 page's
+rail is therefore labelled "Start here" and shows editor picks, with copy that
+says it is not a ranking (`src/components/StartHere.tsx`). There is no
+`MOST_READ` list or hidden ranking path left to fill.
 
 ## Policy
 
@@ -227,12 +220,12 @@ The archived Nuxt site carried this footer on its blog and about pages:
 
 The capture is `web.archive.org/web/2021/https://aclevo.xyz/blog` (and the same
 notice on `/about`). That is evidence of the original publisher's notice, not a
-new licence decision by the owner of this rebuild. **Decision:** keep the
-archive's attribution and provenance in `ARCHIVE.md` and
-`ARCHIVE-SOURCES.md`, but do not put a site-wide CC-BY-SA claim in the footer or
-metadata until the owner confirms that the rebuild should carry the same
-licence. Adding the claim now would assert a licence grant the owner has not
-chosen.
+new licence decision by the owner of this rebuild. **Decision (29 November
+2026, R5):** the owner confirmed the grant, so the rebuilt site carries it.
+Every page's footer says the posts remain their authors' property and are
+licensed under CC BY-SA 4.0, linked to the licence; `/about` states the same in
+prose. `ARCHIVE.md` and `ARCHIVE-SOURCES.md` keep the provenance that
+establishes the grant.
 
 The source manifest records the audit date and WordPress provenance; the
-licensing decision is deliberately documentation-only for the same reason.
+licensing decision is now both documentation and a reader-facing notice.

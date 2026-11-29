@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 
-// Site-wide overlays (search palette, newsletter modal) and toasts.
+// The site-wide search overlay and toasts.
 export interface Toast {
   id: number
   message: string
@@ -11,9 +11,6 @@ interface UiState {
   searchOpen: boolean
   openSearch: () => void
   closeSearch: () => void
-  newsletter: { open: boolean; preselect?: string }
-  openNewsletter: (preselect?: string) => void
-  closeNewsletter: () => void
   toasts: Toast[]
   toast: (message: string, action?: Toast['action']) => void
   dismissToast: (id: number) => void
@@ -23,14 +20,11 @@ const UiContext = createContext<UiState | null>(null)
 
 export function UiProvider({ children }: { children: ReactNode }) {
   const [searchOpen, setSearchOpen] = useState(false)
-  const [newsletter, setNewsletter] = useState<{ open: boolean; preselect?: string }>({ open: false })
   const [toasts, setToasts] = useState<Toast[]>([])
   const nextId = useRef(1)
 
   const openSearch = useCallback(() => setSearchOpen(true), [])
   const closeSearch = useCallback(() => setSearchOpen(false), [])
-  const openNewsletter = useCallback((preselect?: string) => setNewsletter({ open: true, preselect }), [])
-  const closeNewsletter = useCallback(() => setNewsletter((s) => ({ ...s, open: false })), [])
   const dismissToast = useCallback((id: number) => setToasts((t) => t.filter((x) => x.id !== id)), [])
   const toast = useCallback(
     (message: string, action?: Toast['action']) => {
@@ -56,8 +50,8 @@ export function UiProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const value = useMemo(
-    () => ({ searchOpen, openSearch, closeSearch, newsletter, openNewsletter, closeNewsletter, toasts, toast, dismissToast }),
-    [searchOpen, openSearch, closeSearch, newsletter, openNewsletter, closeNewsletter, toasts, toast, dismissToast],
+    () => ({ searchOpen, openSearch, closeSearch, toasts, toast, dismissToast }),
+    [searchOpen, openSearch, closeSearch, toasts, toast, dismissToast],
   )
   return <UiContext.Provider value={value}>{children}</UiContext.Provider>
 }

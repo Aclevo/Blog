@@ -17,7 +17,7 @@
   Light is the default: an ice-blue canvas with white glass. The dark block
   below swaps the whole set, and `.on-dark` (further down) pins this palette
   back for surfaces that stay dark in both themes — code slabs and the
-  newsletter band.
+  dialog surfaces.
 */
 :root {
   color-scheme: light;
@@ -240,7 +240,7 @@
 */
 @layer components {
   /*
-    Surfaces that stay dark in both themes (code slabs, the newsletter band)
+    Surfaces that stay dark in both themes (code slabs, dialogs)
     pin the dark palette for their subtree, so token-based children keep
     working without a second set of component styles.
   */

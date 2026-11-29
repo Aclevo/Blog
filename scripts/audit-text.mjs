@@ -17,7 +17,7 @@ const args = process.argv.slice(2).filter((a) => !a.startsWith('--'))
 const firstPost = readdirSync(new URL('../content/posts/', import.meta.url))
   .filter((f) => f.endsWith('.md'))
   .sort()[0]
-const paths = args.length ? args : ['/', `/blog/${firstPost?.replace(/\.md$/, '') ?? ''}`, '/styleguide', '/newsletters']
+const paths = args.length ? args : ['/', `/blog/${firstPost?.replace(/\.md$/, '') ?? ''}`, '/styleguide', '/about']
 const origin = process.env.AUDIT_ORIGIN ?? 'http://127.0.0.1:5186'
 const themes = ['light', 'dark']
 const profile = `/tmp/aclevo-text-${Date.now()}`

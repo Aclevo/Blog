@@ -8,7 +8,7 @@
 */
 import { describe, expect, test } from 'bun:test'
 
-import { authorById, categoryLabel, PHOTOS, POSTS } from '../src/data'
+import { authorById, categoryLabel, PHOTOS, POSTS, SITE } from '../src/data'
 import type { Post } from '../src/content/schema'
 import app from '../src/worker/index'
 import { articleJsonLd, articleJsonLdTag } from '../src/worker/jsonld'
@@ -44,7 +44,7 @@ describe('article JSON-LD', () => {
     expect(blocks).toHaveLength(1)
     const ld = blocks[0]
 
-    const url = `https://example.test/blog/${post.slug}`
+    const url = `${SITE.origin}/blog/${post.slug}`
     expect(ld['@context']).toBe('https://schema.org')
     expect(ld['@type']).toBe('Article')
     expect(ld.headline).toBe(post.title)
@@ -53,11 +53,11 @@ describe('article JSON-LD', () => {
     expect(ld.url).toBe(url)
     expect(ld.mainEntityOfPage).toEqual({ '@type': 'WebPage', '@id': url })
     expect(ld.articleSection).toBe(categoryLabel(post.category))
-    expect(ld.image).toBe(new URL(PHOTOS[post.cover.photo], 'https://example.test').href)
+    expect(ld.image).toBe(new URL(PHOTOS[post.cover.photo], SITE.origin).href)
     expect(ld.author).toEqual({
       '@type': 'Person',
       name: authorById(post.author)?.name,
-      url: `https://example.test/authors/${post.author}`,
+      url: `${SITE.origin}/authors/${post.author}`,
     })
     if (post.tags.length) expect(ld.keywords).toBe(post.tags.join(', '))
   })
@@ -69,7 +69,7 @@ describe('article JSON-LD', () => {
       const { blocks } = await jsonLdFor(`/blog/${post.slug}`)
       expect(blocks, `${post.slug} should carry exactly one JSON-LD block`).toHaveLength(1)
       expect(blocks[0].headline).toBe(post.title)
-      expect(blocks[0].url).toBe(`https://example.test/blog/${post.slug}`)
+      expect(blocks[0].url).toBe(`${SITE.origin}/blog/${post.slug}`)
     }
   })
 
@@ -80,11 +80,11 @@ describe('article JSON-LD', () => {
     expect(blocks[0].headline).toBe(post.title)
     expect(html).toContain(`<meta property="og:title" content="${post.title.replace(/"/g, '&quot;')}"`)
     expect(html).toContain(`<meta property="og:type" content="article"`)
-    expect(html).toContain(`<link rel="canonical" href="https://example.test/blog/${post.slug}"`)
+    expect(html).toContain(`<link rel="canonical" href="${SITE.origin}/blog/${post.slug}"`)
   })
 
   test('non-article routes carry no Article schema, including the 404', async () => {
-    for (const path of ['/', '/blog', '/topics/games', '/newsletters', '/blog/no-such-post']) {
+    for (const path of ['/', '/blog', '/topics/games', '/about', '/blog/no-such-post']) {
       const { blocks } = await jsonLdFor(path)
       expect(blocks, `${path} should not emit JSON-LD`).toHaveLength(0)
     }

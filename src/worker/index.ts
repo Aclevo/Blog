@@ -1,5 +1,4 @@
 import { Hono } from 'hono'
-import { bodyLimit } from 'hono/body-limit'
 
 import { ARTICLE_COVER_SIZES, avifFor, srcSetFor } from '../lib/images'
 import { articleBodyHtml } from './article-html'
@@ -34,9 +33,21 @@ type Env = {
 
 const app = new Hono<{ Bindings: Env }>()
 
-app.use('/api/*', bodyLimit({ maxSize: 16 * 1024, onError: (c) => c.json({ error: 'Request is too large.' }, 413) }))
+/** The one origin the site claims; see `SITE.origin`. */
+const CANONICAL = new URL(SITE.origin)
+const isCanonicalHost = (url: string) => new URL(url).host === CANONICAL.host
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+/*
+  Only the canonical host is indexable. The preview (and any future mirror)
+  serves the same pages, so without this they compete with the real site for
+  its own posts. The header is set on every response, assets included, because
+  a crawler that ignores robots.txt still honours it.
+*/
+app.use('*', async (c, next) => {
+  await next()
+  if (!isCanonicalHost(c.req.url)) c.header('X-Robots-Tag', 'noindex, nofollow')
+})
+
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;')
 const rfc822 = (iso: string) => new Date(`${iso}T12:00:00Z`).toUTCString()
 
@@ -82,24 +93,14 @@ app.use('/tags/:id', async (c, next) => {
 
 app.get('/api/health', (c) => c.json({ ok: true }))
 
-// Newsletter sign-up. Connect this to your email provider (keep its key in
-// Sites -> Secrets) or a D1 table; it currently validates and acknowledges.
-app.post('/api/subscribe', async (c) => {
-  type Body = { email?: string; lists?: string[] }
-  const body = await c.req.json<Body>().catch(() => null)
-  const email = typeof body?.email === 'string' ? body.email.trim() : ''
-  if (!EMAIL.test(email)) {
-    return c.json({ error: 'Enter a valid email address.' }, 400)
-  }
-  const lists = Array.isArray(body?.lists) ? body.lists.filter((l) => typeof l === 'string').slice(0, 10) : []
-  return c.json({ ok: true, demo: true, email, lists })
-})
+// The newsletter sign-up endpoint went with the form (R6, 29 Nov 2026). The
+// site collects no addresses until a real provider is chosen.
 
 // ---------------------------------------------------------------------------
 // Feeds and sitemap
 // ---------------------------------------------------------------------------
 app.get('/rss.xml', (c) => {
-  const origin = new URL(c.req.url).origin
+  const origin = SITE.origin
   const topic = c.req.query('topic')
   const category = topic ? categoryById(topic) : undefined
   if (topic && !category) return c.text('Unknown topic', 404)
@@ -134,12 +135,12 @@ ${posts
 })
 
 app.get('/sitemap.xml', (c) => {
-  const origin = new URL(c.req.url).origin
+  const origin = SITE.origin
   const latest = [...POSTS].sort(byDateDesc)[0].date
   const urls: [string, string?][] = [
     ['/', latest],
     ['/blog', latest],
-    ['/newsletters'],
+    ['/about'],
     ...POSTS.map((p): [string, string] => [`/blog/${p.slug}`, p.date]),
     ...CATEGORIES.map((x): [string] => [`/topics/${x.id}`]),
     ...allTags().map((t): [string] => [`/tags/${tagSlug(t)}`]),
@@ -152,7 +153,18 @@ ${urls.map(([path, mod]) => `<url><loc>${origin}${path}</loc>${mod ? `<lastmod>$
   return c.body(xml, 200, { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=3600' })
 })
 
-app.get('/robots.txt', (c) => c.text(`User-agent: *\nAllow: /\nSitemap: ${new URL(c.req.url).origin}/sitemap.xml\n`))
+/*
+  robots.txt follows the canonical host: an indexable allow-list with the
+  sitemap on blog.aclevo.com, and a full disallow everywhere else. The
+  `X-Robots-Tag` above is the belt to this braces (R3).
+*/
+app.get('/robots.txt', (c) =>
+  c.text(
+    isCanonicalHost(c.req.url)
+      ? `User-agent: *\nAllow: /\nSitemap: ${SITE.origin}/sitemap.xml\n`
+      : `User-agent: *\nDisallow: /\n`,
+  ),
+)
 
 // ---------------------------------------------------------------------------
 // HTML: share-card meta per URL, and a 404 status for unknown pages.
@@ -170,7 +182,7 @@ function metaFor(path: string): PageMeta | null {
   const [a, b, extra] = parts
   if (extra) return null
   if (!a) return { ...base, title: SITE.name }
-  const statics: Record<string, string> = { blog: 'Blog', newsletters: 'Newsletter', saved: 'Saved posts', styleguide: 'Style guide' }
+  const statics: Record<string, string> = { blog: 'Blog', about: 'About', saved: 'Saved posts', styleguide: 'Style guide' }
   if (!b) return statics[a] ? { ...base, title: statics[a] } : null
   if (a === 'blog') {
     const post = postBySlug(b)
@@ -217,7 +229,7 @@ app.all('*', async (c) => {
   const meta = metaFor(url.pathname)
   const m: PageMeta = meta ?? { title: 'Page not found', description: SITE.tagline, image: SITE.shareImage, type: 'website' }
   const title = meta && url.pathname !== '/' ? `${m.title} | ${SITE.name}` : meta ? `${SITE.name}: ${SITE.tagline}` : `Page not found | ${SITE.name}`
-  const image = new URL(m.image, url.origin).href
+  const image = new URL(m.image, SITE.origin).href
   /*
     Preload the article cover: the LCP image would otherwise only be discovered
     once the client bundle renders. `type="image/avif"` keeps browsers without
@@ -230,7 +242,7 @@ app.all('*', async (c) => {
   const article = url.pathname.startsWith('/blog/')
     ? postBySlug(decodeURIComponent(url.pathname.replace(/^\/blog\//, '').replace(/\/+$/, '')))
     : undefined
-  const canonical = url.origin + url.pathname
+  const canonical = SITE.origin + url.pathname
   /*
     Article JSON-LD, injected here because a crawler never runs the bundle.
     It is built from the same Post as the meta tags above, so the headline,
@@ -252,7 +264,7 @@ app.all('*', async (c) => {
 
   const tags = `
     ${coverPreload}
-    <meta property="og:url" content="${esc(url.href)}" />
+    <meta property="og:url" content="${esc(canonical)}" />
     <meta name="twitter:title" content="${esc(m.title)}" />
     <meta name="twitter:description" content="${esc(m.description)}" />
     <meta name="twitter:image" content="${esc(image)}" />

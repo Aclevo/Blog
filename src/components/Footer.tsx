@@ -4,10 +4,10 @@ import { Link } from 'react-router'
 import { CATEGORIES, SITE, topicHref } from '../data'
 import { useUi } from '../lib/ui'
 import { Logo } from './Nav'
-import { Button, GithubMark } from './ui'
+import { GithubMark } from './ui'
 
 export function Footer() {
-  const { openNewsletter, openSearch } = useUi()
+  const { openSearch } = useUi()
   const cols = [
     { title: 'Topics', links: CATEGORIES.map((c) => ({ to: topicHref(c.id), label: c.label })) },
     { title: 'Explore', links: [...SITE.nav, { to: '/saved', label: 'Saved posts' }] },
@@ -23,12 +23,13 @@ export function Footer() {
               An archive of the Aclevo community’s writing, 2017–2021.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
-              <Button size="sm" onClick={() => openNewsletter()} className="h-10">
-                Newsletter
-              </Button>
-              <Button size="sm" variant="secondary" onClick={openSearch} className="h-10">
-                Search
-              </Button>
+              <button
+                type="button"
+                onClick={openSearch}
+                className="inline-flex h-10 items-center gap-2 rounded-control border border-line bg-surface px-4 text-[14px] font-semibold text-ink transition-colors hover:border-line-strong hover:bg-surface-2"
+              >
+                Search the archive
+              </button>
             </div>
           </div>
           {cols.map((c) => (
@@ -67,7 +68,12 @@ export function Footer() {
         <div className="mt-10 flex flex-col gap-5 border-t border-line pt-6 text-[13.5px] text-muted sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p>
-              © {new Date().getFullYear()} {SITE.name}. The posts remain the property of their authors.
+              © {new Date().getFullYear()} {SITE.name}. The posts remain the property of their authors and are
+              licensed under{' '}
+              <a href={SITE.licence.href} target="_blank" rel="noreferrer" className="font-medium text-ink underline decoration-line-strong underline-offset-2 hover:text-accent">
+                {SITE.licence.label}
+              </a>
+              .
             </p>
             <p className="mt-1 text-[13px] text-faint">Aclevo is a community building open-source software together.</p>
           </div>

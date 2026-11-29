@@ -311,7 +311,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "You unlock characters by [paying coins](https://faq.mariokarttour.com/hc/en-us/articles/4409262983321) or chancing it with a \"loot box\" system. Don't worry, it's really easy to [get rubies (the things you pay to burst the pipe or whatever)](https://faq.mariokarttour.com/hc/en-us/articles/4409314447257). You get them when you complete achievements, level up, or as a daily login award. Another thing is with each track, characters, karts, and gliders have different properties. Characters give you more items, karts and gliders increase score, and each item gives you points at the start of the game. Now in some tracks and cups (usually later in the game) you need to get first to get all 5 Grand Stars (what you use to progress through cups)."
+        "text": "You unlock characters by paying coins or chancing it with a \"loot box\" system. Don't worry, it's really easy to get rubies (the things you pay to burst the pipe or whatever). You get them when you complete achievements, level up, or as a daily login award. Another thing is with each track, characters, karts, and gliders have different properties. Characters give you more items, karts and gliders increase score, and each item gives you points at the start of the game. Now in some tracks and cups (usually later in the game) you need to get first to get all 5 Grand Stars (what you use to progress through cups)."
       },
       {
         "type": "h2",
@@ -518,7 +518,7 @@ export const POSTS: Post[] = [
         "items": [
           "Frinkel, the previous site owner of Aclevo, was no longer interested in hosting the website due to personal reasons that we will not disclose. In his place, Troplo will be hosting the website from now on until further notice.",
           "We wanted to make sure our projects, our series, and our services are accessible to everyone. You can now find information about a specific service right at your fingertips, without having to take the time to research it yourself on our various social medias. We hope this refresh saves you adequate time and resources. All projects, series, and services can be found in the navigation bar on [our website](https://aclevo.com). Mobile users may need to open the menu first via the hamburger button.",
-          "We have added a new, very decent content form that serves the needs of all users. Whether your inquiry is about your account on one of our refurbished websites (more information soon), a post that you want taken down from the internet, a request to join our community or partner with us, or anything else; we've made sure that anyone can contact us easily. You can find the new contact form [here](https://web.archive.org/web/20210618183240/https://aclevo.xyz/blog/contact.html). You can now also tell us about where you found us, whether it be a video, a website, social media, a friend, or another way. For those concerned about privacy, we've also added an option to allow you to not say where you are from."
+          "We have added a new, very decent content form that serves the needs of all users. Whether your inquiry is about your account on one of our refurbished websites (more information soon), a post that you want taken down from the internet, a request to join our community or partner with us, or anything else; we've made sure that anyone can contact us easily. You can find the new contact form on the Aclevo website. You can now also tell us about where you found us, whether it be a video, a website, social media, a friend, or another way. For those concerned about privacy, we've also added an option to allow you to not say where you are from."
         ],
         "ordered": false
       },
@@ -564,7 +564,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "h3",
-        "text": "[SuperNova Webserver](https://web.archive.org/web/20210618183240/https://github.com/Aclevo/SuperNova)"
+        "text": "SuperNova Webserver"
       },
       {
         "type": "p",
@@ -897,7 +897,7 @@ export const POSTS: Post[] = [
       },
       {
         "type": "p",
-        "text": "Please let us know in the comments whether you want to see what happens when you try this on other distributions such as Debian and Ubuntu, and feel free to request your own experiment down there as well. If you liked the post, please give us a favorite, and stay tuned for more Linux experiments in the future. Also feel free to take a look at some of the other content we produce, such as the [three hardest distributions](https://web.archive.org/web/20210618172724/https://aclevo.xyz/blog/arch-gentoo-and-linux-from-scratch-an-experience-with-the-three-most-challenging-nix-oses/index.html). Thanks for reading this blog post, and have a splendid day!"
+        "text": "Please let us know in the comments whether you want to see what happens when you try this on other distributions such as Debian and Ubuntu, and feel free to request your own experiment down there as well. If you liked the post, please give us a favorite, and stay tuned for more Linux experiments in the future. Also feel free to take a look at some of the other content we produce, such as the three hardest distributions. Thanks for reading this blog post, and have a splendid day!"
       }
     ]
   },

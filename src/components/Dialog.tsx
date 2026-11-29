@@ -7,7 +7,7 @@ import { EASE_OUT } from '../lib/motion'
 import { useScrollLock } from '../lib/ui'
 
 /*
-  The one overlay primitive: newsletter modal, search palette, resource
+  The one overlay primitive: search palette, mobile menu, share
   download gate, mobile menu drawer and confirmations all use it.
 
   - Esc and a click on the scrim close it.

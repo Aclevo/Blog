@@ -134,4 +134,24 @@ describe('C7 repairs, as served', () => {
     expect(html).toContain('href="https://np.reddit.com/r/AntiFacebook/wiki/index"')
     expect(html).not.toContain('web.archive.org/web/20210618182107/')
   })
+
+  test('the dead destinations removed under R10 are gone', async () => {
+    const removed = {
+      'aclevo-live-more-the-august-update': [
+        'https://web.archive.org/web/20210618183240/https://aclevo.xyz/blog/contact.html',
+        'https://web.archive.org/web/20210618183240/https://github.com/Aclevo/SuperNova',
+      ],
+      'arch-linux-experiments-1-removing-pacman': [
+        'https://web.archive.org/web/20210618172724/https://aclevo.xyz/blog/arch-gentoo-and-linux-from-scratch-an-experience-with-the-three-most-challenging-nix-oses/index.html',
+      ],
+      'mario-kart-tour-review': [
+        'https://faq.mariokarttour.com/hc/en-us/articles/4409262983321',
+        'https://faq.mariokarttour.com/hc/en-us/articles/4409314447257',
+      ],
+    }
+    for (const [slug, urls] of Object.entries(removed)) {
+      const html = await page(slug)
+      for (const url of urls) expect(html, `${slug} should no longer link ${url}`).not.toContain(url)
+    }
+  })
 })

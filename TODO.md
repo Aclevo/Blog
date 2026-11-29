@@ -1,48 +1,53 @@
 # Aclevo Blog — TODO and handoff
 
-**Status (28 November 2026): the archive cleanup is complete, the build is verified, and it is deployed to Preview at https://aclevo-blog-pr1z8d-preview.freebuff.site. Production is intentionally left not deployed and not published, so the bare domain https://aclevo-blog-pr1z8d.freebuff.site answers `Not found` (HTTP 404) until it is published; the working URL is the Preview one.** The Preview environment serves the current 25-post build; the route checks below were run against that live origin. The remaining open items are explicitly owner decisions and none of them blocks the Preview upload.
+**Status (29 November 2026): the archive cleanup is complete, the gate passes 11/11, and the current build is deployed and published on both Preview and Production. The owner answered the follow-up questions: R1–R13 are done, and R14–R15 remain. The canonical origin is https://blog.aclevo.com; until that domain is attached in Sites and its DNS points at the site, both freebuff hosts answer `noindex` and every canonical URL names blog.aclevo.com.**
 
-This file replaces the older 1,200-line build log, which still described 30 demo posts, 17 tags, podcasts and resources that the credibility pass removed. Every prior item ID is retained below so nothing was silently dropped. Detailed archive provenance lives in `ARCHIVE.md`, `ARCHIVE-SOURCES.md` and `LINK-REPORT.md`; build and deployment instructions live in `README.md`.
+The Preview environment serves the current 25-post build at https://aclevo-blog-pr1z8d-preview.freebuff.site, and Production is now published at https://aclevo-blog-pr1z8d.freebuff.site (both HTTP 200). Neither freebuff host is indexable: `X-Robots-Tag: noindex, nofollow` is on every response and `robots.txt` disallows everything, because the canonical host is blog.aclevo.com. Attaching that domain is the one remaining launch action; it is a Sites/DNS step, not code.
+
+This file replaces the older 1,200-line build log, which still described 30 demo posts, 17 tags, podcasts and resources that the credibility pass removed. Every prior item ID is still referenced below so nothing was silently dropped. Detailed provenance lives in `ARCHIVE.md`, `ARCHIVE-SOURCES.md` and `LINK-REPORT.md`; build and deployment instructions live in `README.md`.
 
 ## Current verified state
 
-- **Content:** 25 restored archive posts, 350 blocks, 4 real authors, 5 topics, 7 tags. No demo posts, podcasts, resources or invented reader counts remain.
-- **Verification:** `bun run verify` → **10/10 checks passed**, 167 tests, 0 failures. This includes content generation, typecheck, tests, contrast, production build, postbuild, budget, accessibility and layout audits.
-- **Upload artifact:** `dist/blog/index.js` is 203,545 bytes; `dist/client` is 7,948,828 bytes across 257 files (75.8% of the 10 MiB cap, 2,536,932 bytes headroom). `deploy.json` names those exact paths, compatibility date `2026-09-29`.
-- **Worker smoke test (Wrangler/workerd):** all 25 `/blog/<slug>` routes return 200 with a `<title>`, canonical URL and absolute `og:image`; all 16 topic/tag/author pages return 200; the LateralGM legacy URL returns a 301; `/rss.xml` has 25 items; `/sitemap.xml` has 44 URLs; `/robots.txt` returns 200; `/blog/does-not-exist` returns 404; images and JS return the expected content types.
-- **Repository:** the archive work is committed; this TODO rewrite is the only modified file in the worktree, and no source or build file changed in this pass. No remote is configured. The build is local and ready; nothing has been pushed, and nothing has been published beyond the Preview deployment described below.
-- **Sites:** project `36ba8f05-e060-42ba-8425-c4eba6cb7159` (“Aclevo Blog”). Preview is published at https://aclevo-blog-pr1z8d-preview.freebuff.site and now serves the **current verified build** (deployment receipt `96cdb034-fe15-4a05-a7a4-45cf40a2399d`, succeeded 28 Nov 2026 05:44 UTC). Production is not deployed (`deployed_at: null`), not published, and has no operations; the owner has decided it stays that way for now. **Consequence: the bare domain https://aclevo-blog-pr1z8d.freebuff.site returns a plain `Not found` (HTTP 404, `content-type: text/plain;charset=UTF-8`, 9-byte body) from the hosting layer, not from this Worker. That response is expected while Production is unpublished and is not a build or route defect. The working site is the Preview URL.**
+- **Content:** 25 restored archive posts, 350 blocks, 4 real authors, 5 topics, 7 tags. No demo posts, podcasts, resources or invented reader counts remain. The newsletter form and page were removed (R6); `/newsletters` is a 404.
+- **Verification:** `bun run verify` → **11/11 checks passed**; the suite is **172 tests, 0 failures** (the last addition is `tests/seo.test.ts`, which pins the canonical host and noindex rules). The gate includes content generation, typecheck, tests, contrast, production build, postbuild, the size budget, the new performance budget, and the rendered text/accessibility/layout audits.
+- **Upload artifact:** `dist/blog/index.js` is 201,559 bytes; `dist/client` is 8,982,016 bytes across 283 files (85.7% of the 10 MiB cap, **1,503,744 bytes headroom**). `deploy.json` names those exact paths, compatibility date `2026-09-29`.
+- **Share cards:** 25 per-post 1200×630 JPEGs in `public/share/`, 1,016.6 KiB total, generated by `bun run cards`; `tests/share-cards.test.ts` fails if a published post has no card. The article cover is still what the page renders; the card is the link-preview image.
+- **Performance:** at 390×844, DPR 2, cold cache: `/` LCP 144 ms, CLS 0, 711 KiB transferred; the May-update article LCP 400 ms, CLS 0, 722 KiB. The gate fails above 2500 ms, 0.10 or 1.5 MiB.
+- **Crawler rules:** canonical, `og:url`, JSON-LD identifiers, sitemap and RSS all use `SITE.origin` (`https://blog.aclevo.com`). A non-canonical host gets `X-Robots-Tag: noindex, nofollow` and `User-agent: * / Disallow: /`; the canonical host would get `Allow: /` with the sitemap. That canonical-host branch is covered by `tests/seo.test.ts` but cannot be exercised over HTTP until the domain resolves.
+- **Live routes on both freebuff hosts:** `/`, `/about`, all 25 posts, 5 topics, 7 tags and 4 authors return 200; `/newsletters` returns 404; `/rss.xml` has 25 items; `/sitemap.xml` has 44 URLs; `/robots.txt` is a 26-byte disallow; a share card returns `image/jpeg` at 36,924 bytes.
+- **Repository:** `origin` is `git@github.com:Aclevo/blog.git` (GitHub redirects the lower-case name to `Aclevo/Blog`); `main` tracks it and the history has been pushed. The follow-up pass is committed and pushed as well.
+- **Sites:** project `36ba8f05-e060-42ba-8425-c4eba6cb7159` (“Aclevo Blog”). Preview environment `4710aff9-5884-4948-954a-f9a17338e4d9` is published; latest deploy receipt `2efd7744-9e34-4a27-8f19-22a4231f42cf` (29 Nov 2026 03:50 UTC). Production environment `88953dbc-6051-4cdc-b84f-aadd565f40ad` is now **published**; deploy receipt `23d03f12-74fd-40eb-bf6f-34e5f8703161`, publish receipt `908056aa-5459-4797-9b2e-02d25c9b8cba`.
 
 ## Upload readiness
 
-- [x] **U1. The upload artifact is within the Sites limits and matches `deploy.json`.** `bun run build` + `bun run budget`: 7,948,828 / 10,485,760 bytes, 257 files, no hidden files or source maps; `deploy.json` points at `dist/blog/index.js` and `dist/client`.
-- [x] **U2. The built Worker serves the real site, not just a successful build.** Wrangler smoke test on the built output: 25/25 posts 200, 16/16 topic/tag/author pages 200, 1/1 legacy aliases 301, RSS 25 items, sitemap 44 URLs, real 404, correct asset types. The test server was stopped afterwards.
-- [x] **U3. Deploy the verified build to Preview only.** Owner chose Preview. `sites_deploy` succeeded (receipt `96cdb034-fe15-4a05-a7a4-45cf40a2399d`, 28 Nov 2026 05:44 UTC) against the existing published preview. Live verification on https://aclevo-blog-pr1z8d-preview.freebuff.site: `/`, `/blog`, `/newsletters`, `/saved`, `/styleguide` all 200; all **44/44 sitemap URLs** 200 (25 posts, 5 topics, 7 tags, 4 authors, plus home/blog/newsletters); `/rss.xml` 200 with **25 items**; `?topic=games` 200 with **7 items** and an unknown topic 404; `/robots.txt` 200; the LateralGM legacy URL 301 → `/blog/lateralgm-an-open-source-alternative-to-gamemaker`; `/blog/this-post-does-not-exist`, `/podcasts`, `/resources`, `/feeds/loop.xml` and `/api/resources/foo/file` all 404; sampled post HTML carries `<title>`, `rel="canonical"` and an absolute `og:image`. **Production remains undeployed and unpublished by owner decision**, so the bare https://aclevo-blog-pr1z8d.freebuff.site domain answers `Not found` (HTTP 404, `text/plain`, 9 bytes) until it is published; share the Preview URL instead.
+- [x] **U1. The upload artifact is within the Sites limits and matches `deploy.json`.** 8,982,016 / 10,485,760 bytes, 283 files, no hidden files or source maps; `deploy.json` points at `dist/blog/index.js` and `dist/client`.
+- [x] **U2. The built Worker serves the real site.** Both live origins: home, About, all 25 posts, all topic/tag/author pages 200; `/newsletters` 404; RSS 25 items; sitemap 44 URLs; robots 200; share card `image/jpeg`; canonical URLs on blog.aclevo.com.
+- [x] **U3. Deploy and publish.** Preview and Production both run the current build and are published (receipts above). **Remaining owner step:** attach `blog.aclevo.com` to the site in Sites and point its DNS here. Until then both freebuff hosts are deliberately `noindex` and canonical links point at the unattached domain.
 
 ## Completed — archive cleanup mission (A1–A9)
 
 - [x] **A1. Source-fidelity audit.** `ARCHIVE-SOURCES.md` covers all 25 posts, 275 source blocks and nine inspected representation differences; `tests/archive.test.ts` and `tests/archive-sources.test.ts` keep the manifest complete.
-- [x] **A2. Legacy Nuxt URL redirects.** `/blog/post/lateralgm-gamemaker-os-alt/` returns 301 to the current LateralGM post; current and unknown slugs are covered by tests. This is the only differing legacy slug in the manifest.
-- [x] **A3. Italic rendering.** Both `Blocks.Inline` and the Worker’s SSR renderer emit `<em>`; the rendered May-update page contains the restored italic commentary and the Discord NSFW label.
-- [x] **A4. Resolve dead archive media and links.** Three dead May-update image links became italic “Image not recovered” captions; WebRTC, Oreo, Aclevo, Final Fantasy, MapleStory and Discord links were repaired. The remaining owner decisions are O6–O10 below.
-- [x] **A5. Policy-bound copyedit pass.** The missing auxiliaries/verbs and `a MMORPG` were fixed; ambiguous voice examples were left alone and recorded in `ARCHIVE.md`.
-- [x] **A6. Archive-integrity guard.** `tests/archive-integrity.test.ts` scans all 25 Markdown files for glued emphasis/links, doubled connectors, known brand fragments and the repaired typos; failures report `file:line`.
+- [x] **A2. Legacy Nuxt URL redirects.** `/blog/post/lateralgm-gamemaker-os-alt/` returns 301 to the current LateralGM post; current and unknown slugs are covered by tests.
+- [x] **A3. Italic rendering.** Both `Blocks.Inline` and the Worker’s SSR renderer emit `<em>`; the May-update page contains the restored italic commentary and the Discord NSFW label.
+- [x] **A4. Resolve dead archive media and links.** Three dead May-update image links became italic “Image not recovered” captions. The remaining dead destinations were decided in **R10** (removed) and **R9** (the historical cobweb text closed as no work).
+- [x] **A5. Policy-bound copyedit pass.** Missing auxiliaries/verbs and `a MMORPG` were fixed; ambiguous voice examples were left alone and recorded in `ARCHIVE.md`.
+- [x] **A6. Archive-integrity guard.** `tests/archive-integrity.test.ts` scans all 25 Markdown files for glued emphasis/links, doubled connectors, known brand fragments and repaired typos; failures report `file:line`.
 - [x] **A7. Archive alt-text and caption audit.** Eleven wrong cover descriptions and both FreeOffice figure descriptions/captions were corrected; `tests/archive.test.ts` pins the repaired text.
 - [x] **A8. Machine-readable archive source manifest.** `src/content/archive-sources.ts` holds all 25 WordPress IDs, dates, block counts and legacy slugs; `tests/archive-sources.test.ts` checks it, and the A2 redirect map is generated from it.
-- [x] **A9. Archive licensing and attribution decision.** `ARCHIVE.md` records the archived CC-BY-SA 4.0 footer and keeps it as provenance only; no site-wide licence claim is rendered. Whether to adopt that licence remains owner decision O11.
+- [x] **A9. Archive licensing and attribution decision.** The owner confirmed the grant (**R5**): the footer on every page and `/about` now carry CC BY-SA 4.0, and `ARCHIVE.md` records the decision.
 
 ## Completed — earlier hosting decision (H1–H10)
 
 - [x] **H1. Keep bundled Markdown; add no runtime content infrastructure.** The Worker exposes only the `ASSETS` binding; no D1 table, admin editor or R2 write path was built.
 - [x] **H2. Content generates from Markdown.** `bun run content` → `25 posts, 350 blocks -> src/content/posts.generated.ts`.
 - [x] **H3. Typecheck passes.** `bun run verify` step `typecheck` passes.
-- [x] **H4. The production build produces what `deploy.json` uploads.** Current Worker 203,545 bytes; client 7,948,828 bytes / 257 files; paths and compatibility date match `deploy.json`.
-- [x] **H5. The built Worker serves every post.** Wrangler test: 25/25 posts 200, each with article title, canonical URL and absolute `og:image`.
-- [x] **H6. RSS feed.** `/rss.xml` returns 25 items with `application/rss+xml`; it supports the `?topic=<id>` filter (`?topic=games` → 7 items; unknown topic → 404). There are no show feeds because the podcast demo was removed.
-- [x] **H7. Sitemap and robots.** `/sitemap.xml` has 44 URLs, including all 25 posts; `/robots.txt` allows all and points at the sitemap.
-- [x] **H8. 404 and SPA fallback behave.** `/blog/does-not-exist` is a real 404; `/blog` is 200; built images and JS assets are served with correct content types.
-- [x] **H9. Docs match the decision.** `README.md` says publishing is a deploy and points here for the R2/D1 triggers; `deploy.json` is the upload manifest.
-- [x] **H10. Create the Freebuff Site and publish a preview.** Site and preview environment exist and are published. This proves the hosting path, **not** that the current build is live: the preview still serves the old build, which U3 addresses.
+- [x] **H4. The production build produces what `deploy.json` uploads.** Current Worker 201,559 bytes; client 8,982,016 bytes / 283 files; paths and compatibility date match.
+- [x] **H5. The built Worker serves every post.** 25/25 posts 200, each with article title, canonical URL and absolute `og:image` (now the per-post card).
+- [x] **H6. RSS feed.** `/rss.xml` returns 25 items with `application/rss+xml`; it supports `?topic=<id>` and uses the canonical origin.
+- [x] **H7. Sitemap and robots.** `/sitemap.xml` has 44 URLs, including all 25 posts and `/about`; `robots.txt` follows the canonical host (allow + sitemap there, disallow elsewhere).
+- [x] **H8. 404 and SPA fallback behave.** `/blog/does-not-exist` and `/newsletters` are real 404s; `/blog` is 200; built assets and share cards have correct content types.
+- [x] **H9. Docs match the decision.** `README.md` has the publish runbook and points here for the remaining owner steps; `deploy.json` is the upload manifest.
+- [x] **H10. Create the Freebuff Site and publish.** Site exists; Preview and Production are both published and serve the current build.
 
 ## Completed — redesign, content layer and backlog (IDs retained)
 
@@ -50,58 +55,74 @@ This file replaces the older 1,200-line build log, which still described 30 demo
 - [x] **2. Theme toggle.** Light palette plus `[data-theme='dark']` overrides; the layout/contrast audits and `tests/layout.test.ts` cover the semantic tokens.
 - [x] **3. One article gutter.** `.panel-gutter` aligns header, cover and prose; `tests/layout.test.ts` pins it.
 - [x] **4. Responsive images.** JPEG/WebP/AVIF ladders are generated by `bun run images`; `tests/images.test.ts` checks every shipped photo, and `bun run budget` covers the result.
-- [x] **5. Layout guard.** `tests/layout.test.ts` plus `audit:layout` (320–1920px) are part of the 10-check gate; no overflow or edge drift.
-- [x] **7. Scroll cost.** The fixed background moved to a fixed `body::before`; `tests/layout.test.ts` rejects `background-attachment: fixed`. This is structural, not a low-end-device benchmark.
-- [x] **8. Contrast.** `contrast` checks token pairs and `audit:text` walks the rendered DOM in both themes; both are green in the current gate.
-- [x] **9. Focus moves on route change.** `src/App.tsx:46` focuses `<main>` when the pathname changes; this implementation is not separately exercised by the 10-step gate.
-- [x] **10. Route splitting.** Every route except Home is lazy-loaded with a Suspense boundary; the production build completes without the former large-chunk warning.
-- [x] **11. Self-hosted fonts.** The three font files are served from `/fonts`; no Google Fonts stylesheet or third-party font preconnect remains.
-- [x] **12. No body overflow mask.** `audit:layout` reports zero horizontal overflow from 320px up; the mobile header’s Subscribe button is hidden where the drawer carries it.
+- [x] **5. Layout guard.** `tests/layout.test.ts` plus `audit:layout` (320–1920px) are part of the gate; no overflow or edge drift, including `/about`.
+- [x] **7. Scroll cost.** The fixed background moved to a fixed `body::before`; `tests/layout.test.ts` rejects `background-attachment: fixed`. Structural, not a device benchmark.
+- [x] **8. Contrast.** `contrast` checks token pairs and `audit:text` walks the rendered DOM in both themes; both green, `/about` included.
+- [x] **9. Focus moves on route change.** `src/App.tsx` focuses `<main>` when the pathname changes.
+- [x] **10. Route splitting.** Every route except Home is lazy-loaded; `/about` is split like the rest and the build has no large-chunk warning.
+- [x] **11. Self-hosted fonts.** The three font files are served from `/fonts`; no Google Fonts request remains.
+- [x] **12. No body overflow mask.** `audit:layout` reports zero horizontal overflow from 320px up.
 - [x] **13. `3xl` rail decision.** The rail stays at 1792px; the style guide and `tests/layout.test.ts` document the trade-off.
-- [x] **14. Posts in a content layer.** 25 Markdown posts parse to 350 blocks; the generated module matches the Markdown and all original routes remain.
-- [x] **15. Style guide.** `/styleguide` documents the shell, gutter, article grid and rail threshold, including the self-hosted type scale.
-- [x] **B2. Drafts and scheduled publishing.** `isPublished` filters at build time; `tests/publish.test.ts` covers past/today/future/draft and keeps staged posts out of routes, feeds and sitemap.
-- [x] **B3. CI gate.** `bun run verify` runs the 10 steps in order and stops on failure; `.github/workflows/verify.yml` runs the same command with Chromium installed.
-- [x] **B4. Per-post share images.** Every post has a photo cover, so `og:image` is the post’s own image; the current Worker smoke test confirms absolute share images on all 25 posts.
+- [x] **14. Posts in a content layer.** 25 Markdown posts parse to 350 blocks; the generated module matches the Markdown.
+- [x] **15. Style guide.** `/styleguide` documents the shell, gutter, article grid and rail threshold. The newsletter “Bands” section went with the form in R6.
+- [x] **B2. Drafts and scheduled publishing.** `isPublished` filters at build time; `tests/publish.test.ts` covers past/today/future/draft.
+- [x] **B3. CI gate.** `bun run verify` runs the 11 steps in order; `.github/workflows/verify.yml` runs the same command with Chromium installed.
+- [x] **B4. Per-post share images.** R13 added a real 1200×630 card per post; the Worker emits it as an absolute `og:image`.
 - [x] **B5. Preload the article cover.** `tests/head.test.ts` pins the served preload to the same AVIF candidates and `sizes` the cover renders.
-- [x] **B6. Podcast honesty.** The podcast demo was removed in the credibility pass; there are no podcast routes or feeds left to mislabel (Wrangler: `/podcasts` and `/feeds/loop.xml` both 404). (Historical code fix retained in git history.)
-- [x] **B7. AVIF beside WebP.** `tests/images.test.ts` checks every JPEG fallback plus both ladders at all widths; `bun run budget` keeps the extra ladder inside the cap.
-- [x] **B8. Require alt text.** `src/content/parse.ts` rejects missing, blank, placeholder and filename alts; `tests/alt.test.ts` covers covers, figures and the real corpus.
-- [x] **B9. JSON-LD `Article`.** `tests/jsonld.test.ts` parses the served block for real articles and checks the omitted-field and `</script>` escape cases.
-- [x] **B11. Resource-download honesty.** The resource demo was removed; `/resources` is no longer a served route and no download endpoint remains (Wrangler: `/resources` and `/api/resources/foo/file` both 404). `tests/links.test.ts` treats `/resources` as invalid.
-- [x] **B11b. Closed as obsolete.** There are no resource files or download routes left to gate; this is no longer a product decision. (If resources return, this item must be reopened.)
-- [x] **B12. Internal-link check.** `src/content/links.ts` validates every in-body link at build time; `tests/links.test.ts` covers all route families and fails with file/link/reason.
-- [x] **C2. Budget guard.** `bun run budget` is a gate step; current usage is 7,948,828 / 10,485,760 bytes with 2,536,932 bytes left.
-- [x] **C3. Serve the article body.** `src/worker/article-html.ts` + `tests/ssr-body.test.ts` provide no-JS article HTML, heading ids and escaping; non-article routes inject nothing.
-- [x] **C4. Full-text search.** `src/lib/search.ts` searches bodies and shows a snippet; `tests/search.test.ts` covers body-only hits, ranking, AND terms and hostile input.
-- [x] **C6. Archive provenance label.** `src/content/archive.ts` marks pre-2022 posts in React and the Worker HTML; `tests/archive.test.ts` checks the repaired sentences and the archive note.
-- [x] **C7. External-link audit.** `bun run audit:links` generated `LINK-REPORT.md`; the five repaired posts are pinned by `tests/external-links.test.ts`. Remaining dead destinations are owner decisions O6–O10.
-- [x] **C8. Accessibility audit.** `bun run audit:a11y` runs axe-core and focus probes over four routes, both themes and two widths; it is part of the 10-check gate.
+- [x] **B6. Podcast honesty.** The podcast demo was removed; `/podcasts` and `/feeds/loop.xml` both 404.
+- [x] **B7. AVIF beside WebP.** `tests/images.test.ts` checks every JPEG fallback plus both ladders; `bun run budget` keeps them inside the cap.
+- [x] **B8. Require alt text.** `src/content/parse.ts` rejects missing, blank, placeholder and filename alts; `tests/alt.test.ts` covers the real corpus.
+- [x] **B9. JSON-LD `Article`.** `tests/jsonld.test.ts` parses the served block and checks omitted fields and the `</script>` escape.
+- [x] **B11. Resource-download honesty.** The resource demo was removed; `/resources` and `/api/resources/foo/file` are 404.
+- [x] **B11b. Closed as obsolete.** No resource files or download routes remain. (Reopen if resources return.)
+- [x] **B12. Internal-link check.** `src/content/links.ts` validates every in-body link at build time; `tests/links.test.ts` covers all route families, now including `/about`.
+- [x] **C2. Budget guard.** `bun run budget` is a gate step; current usage is 8,982,016 / 10,485,760 bytes.
+- [x] **C3. Serve the article body.** `src/worker/article-html.ts` + `tests/ssr-body.test.ts` provide no-JS article HTML, heading ids and escaping.
+- [x] **C4. Full-text search.** `src/lib/search.ts` searches bodies and shows a snippet; `tests/search.test.ts` covers ranking, AND terms and hostile input.
+- [x] **C6. Archive provenance label.** `src/content/archive.ts` marks pre-2022 posts in React and the Worker HTML; `tests/archive.test.ts` pins it.
+- [x] **C7. External-link audit.** `LINK-REPORT.md` records the sweep; the five repaired posts are pinned by `tests/external-links.test.ts`. The dead destinations were removed under **R10**.
+- [x] **C8. Accessibility audit.** `bun run audit:a11y` runs axe-core and focus probes over four routes, both themes and two widths; `/about` replaced `/newsletters`.
 - [x] **C9. Consolidate topics and tags.** Seven served tags with `TAG_ALIASES` and 301s for retired tags; `tests/tags.test.ts` pins every alias and route.
-- [x] **C10. Honest most-read rail.** `MOST_READ` is empty and the 404 rail says “Start here” and that the site tracks no readers; `tests/popular.test.ts` covers both states. Choosing an analytics provider is O3.
+- [x] **C10. Honest most-read rail.** **R12** removed the analytics idea and the `MOST_READ` ranking path; the 404 rail is `StartHereRail`, editor picks with copy that says it is not a ranking.
 
-## Open — decisions only you can make
+## Follow-ups — answered and completed, 29 November 2026
 
-Each item says whether it blocks upload. Nothing here has been guessed or silently implemented.
+**R1–R13 are done. R14–R15 remain open.** The ordering rationale was irreplaceable loss > public-facing correctness > compliance > reach > maintainability > measurable quality > polish; it is kept here so the remaining two are still in context.
 
-- [ ] **O1. Newsletter provider (#6 / B1).** **Blocks upload: no.** `POST /api/subscribe` validates and discards addresses, and the UI says so. **Question: which email provider should receive signups, and will you add its API key in Sites → Secrets?**
-- [ ] **O2. Full-content RSS (B10 / C5).** **Blocks upload: no.** **Question: should `/rss.xml` items carry the full post body, or keep the current dek-only teaser?**
-- [ ] **O3. Analytics provider (C10 follow-up).** **Blocks upload: no.** `MOST_READ` stays empty until real reader numbers exist. **Question: which analytics provider, if any, should feed it, and will you supply the key?**
-- [ ] **O4. Sites Storage panel (H11).** **Blocks upload: no.** **Question: does Sites → Storage let you upload a file?** This only decides whether a future R2 option needs an admin write route.
-- [ ] **O5. Per-environment content propagation (H12).** **Blocks upload: no.** Only relevant if content moves to D1/R2. **Question: should content be written to both Preview and Production, or seeded from the repo on deploy?**
-- [ ] **O6. Archived contact form.** **Blocks upload: no.** The May-update link to `aclevo.xyz/blog/contact.html` is dead in both the original and the archive. **Question: what should that link point to now, or should the link be removed?**
-- [ ] **O7. SuperNova link.** **Blocks upload: no.** The May-update link to `github.com/Aclevo/SuperNova` is dead in both the original and the archive. **Question: should it point to a live repository/page, or should the sentence lose the link?**
-- [ ] **O8. Arch Linux cross-post.** **Blocks upload: no.** The archived cross-post about the three hardest distributions is gone and is not in this archive. **Question: do you have a replacement URL, or should the link be dropped?**
-- [ ] **O9. Mario Kart support articles.** **Blocks upload: no.** The two `faq.mariokarttour.com` links answer 404 and gate pages behind sign-in; no archived copy exists. **Question: keep the gated destinations, or remove the links?**
-- [ ] **O10. `cobweb-aclevo.org` historical text.** **Blocks upload: no.** It is bare historical text, not a Markdown link. **Question: keep it as plain text, link it to the archived copy, or remove it?**
-- [ ] **O11. Archive licence.** **Blocks upload: no.** `ARCHIVE.md` records the original “Website content is licensed under CC-BY-SA 4.0” footer as provenance only. **Question: should the rebuilt site carry that notice, or keep it documentation-only until you confirm the grant?**
-- [ ] **O12. Git remote (C1).** **Blocks upload: no.** The repo is committed but has no remote. **Question: what remote URL should I add, and should I push?**
-- [ ] **O13. Per-post share cards (C11).** **Blocks upload: no; optional.** Current share images are the post covers. **Question: should I generate 25 custom 1200×630 cards at roughly 60 KB each (~1.5 MB), or keep the covers?**
+- [x] **R1. Push the repository to a remote (was O12).** Done. `origin` is `git@github.com:Aclevo/blog.git`; GitHub canonicalises it to `Aclevo/Blog`. `main` was pushed and tracks `origin/main`.
+  - [x] Push to github.com/Aclevo/blog
+- [x] **R2. Pin the site to one canonical origin.** Done. `SITE.origin` is `https://blog.aclevo.com`; the canonical tag, `og:url`, JSON-LD `url`/`mainEntityOfPage`/publisher, sitemap, RSS links/guids and robots sitemap all use it regardless of the serving host. **Still an owner action:** attach the domain and its DNS — the tools here cannot create the custom-domain binding.
+  - [x] The canonical origin should be blog.aclevo.com
+- [x] **R3. Keep the preview out of search engines.** Done. Every non-canonical host gets `X-Robots-Tag: noindex, nofollow` on every response and `robots.txt` is `Disallow: /` with no sitemap. The canonical host branch answers `Allow: /` and names the sitemap; `tests/seo.test.ts` pins both.
+  - [x] Fix to index at blog.aclevo.com
+- [x] **R4. Decide Production.** Done. Production is deployed and published (receipts above), and canonicals point at blog.aclevo.com. The freebuff production host works over HTTP but is `noindex` until the domain is attached.
+  - [x] Publish and point to the canonical origin
+- [x] **R5. Resolve the archive licence.** Done. The footer on every page says the posts remain their authors’ property and are licensed under CC BY-SA 4.0, linked to the licence; `/about` states it in prose, and `ARCHIVE.md` records the confirmed grant.
+  - [x] All content licensed CC BY-SA 4.0, listed in the footer of each page
+- [x] **R6. Remove the newsletter form.** Done. The modal, inline band, `/newsletters` page and nav/footer/sidebar CTAs, `NEWSLETTERS`, the `useUi` newsletter state and `POST /api/subscribe` are gone. `/newsletters` is a 404 and the sitemap no longer lists it.
+  - [x] Remove the form
+- [x] **R7. Give readers the provenance story.** Done. `/about` covers what Aclevo was, how the 25 posts and 275 blocks were restored, why the archive stops on 1 July 2021, what could not be recovered, and the licence. Linked from the main nav and footer.
+  - [x] Draft the About page
+- [x] **R8. Write down how a post goes live.** Done. `README.md` has a “Publish a post” runbook: write, `bun run content`, `bun run verify`, `bun run cards`, commit, deploy, publish. It records that a git-based CMS is planned but not set up, so publishing still needs a terminal.
+  - [x] A git-based CMS will be used later but is not set up yet
+- [x] **R9. Close the four stale items.** Done — signed off by the owner: O2 full-content RSS, O4 Sites Storage panel, O5 per-environment content propagation, and O10 `cobweb-aclevo.org` historical text are closed as no longer meaningful. The merger agreement keeps that domain as bare historical prose, not a link.
+  - [x] Close the four stale items
+- [x] **R10. Fix or drop the dead outbound links.** Done — removed, not replaced. Five destinations across three posts: the archived `aclevo.xyz/blog/contact.html`, `github.com/Aclevo/SuperNova`, the `aclevo.xyz` Arch Linux cross-post, and the two `faq.mariokarttour.com` articles. The sentences keep their text; `ARCHIVE.md` records the table and `tests/external-links.test.ts` asserts the URLs are gone.
+  - [x] Remove them
+- [x] **R11. Add a performance budget with real numbers.** Done as a CDP budget rather than Lighthouse (not a dependency): `scripts/perf-budget.mjs`, a new `perf` gate step, and `LCP ≤ 2500 ms`, `CLS ≤ 0.10`, `≤ 1.5 MiB` at 390×844 for `/` and an article. Current: 144/400 ms LCP, 0 CLS, 711/722 KiB.
+  - [x] Handle as you wish
+- [x] **R12. Analytics.** Done — declined by the owner. `MOST_READ`, `mostReadPosts` and the ranking mode were deleted; `StartHereRail` is always editor picks under “Start here”, and no analytics snippet or key exists anywhere.
+  - [x] Remove analytics
+- [x] **R13. Per-post share cards.** Done. `bun run cards` renders a 1200×630 JPEG per post (title, topic, byline, date, archive badge, canonical host); 25 cards, 1,016.6 KiB, and `shareImageFor` now points at `/share/<slug>.jpg`. The bundle is at 85.7% of the cap with 1.4 MiB free.
+  - [x] Fix per-post share cards
+
+## Follow-ups still open
+
+- [ ] **R14. Extend legacy URL coverage beyond the one alias.** Only the LateralGM `/blog/post/<old-slug>` alias and the WordPress date permalinks redirect; other old inbound links (`/feed`, `/category/*`, `/tag/*`) still 404. **Type:** work — needs a one-time Wayback-derived table, then redirect rules and tests. No answer was recorded for this item.
+- [ ] **R15. Batch the small items.** Only `favicon.svg` exists (no `apple-touch-icon` or web manifest), topic/tag/author sitemap entries carry no `lastmod` while posts do, the root-owned 273 MB `import/` directory still needs an elevated delete, and `dev` binds `0.0.0.0` rather than loopback. **Type:** work for the first two and the dev bind; the `import/` delete needs explicit approval. No answer was recorded for this item.
 
 ## Next action
 
-The Preview upload is complete and verified, and **Production stays unpublished by owner decision (28 November 2026)**: `deployed_at: null`, `published: false`, no operations. No code change is pending.
+R1–R13 are complete and deployed. The next work is **R14** (Wayback-derived legacy URL table) and **R15** (icon/manifest, `lastmod`, loopback dev bind, then the approved `import/` delete). Neither blocks the live site.
 
-**Where the site lives:** the working URL is https://aclevo-blog-pr1z8d-preview.freebuff.site. The bare production domain https://aclevo-blog-pr1z8d.freebuff.site returns a plain `Not found` (HTTP 404, `text/plain`, 9 bytes) until Production is published — that is the hosting layer answering for an environment with no deployment, not a broken route. Do not send readers to it or read a 404 there as a regression.
-
-If Production is ever meant to go live, that is two separate actions — deploy `deploy.json` to the Production environment, then publish it — and both need explicit owner approval. None of O1–O13 blocks either upload.
+**Launch action for the owner:** in Sites, attach **blog.aclevo.com** to project `36ba8f05-e060-42ba-8425-c4eba6cb7159` and point its DNS at the site. Until that is done, both freebuff hosts are `noindex` and every canonical/share URL names a host that does not yet resolve. Attaching the domain is the only step that makes the canonical origin reachable.

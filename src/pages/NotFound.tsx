@@ -2,7 +2,7 @@ import { motion } from 'motion/react'
 import { Search } from 'lucide-react'
 import { Link } from 'react-router'
 
-import { MostReadRail } from '../components/MostRead'
+import { StartHereRail } from '../components/StartHere'
 import { Button, buttonClass, Container } from '../components/ui'
 import { useMeta } from '../lib/meta'
 import { useUi } from '../lib/ui'
@@ -34,10 +34,8 @@ export function NotFound() {
           </Link>
         </div>
       </div>
-      {/* "Popular right now" was editor picks wearing a reader-number label:
-          there is no analytics, so the rail is a ranking only when MOST_READ
-          has real slugs in it. */}
-      <MostReadRail />
+      {/* Editor picks, not a ranking: the site has no analytics (R12). */}
+      <StartHereRail />
     </Container>
   )
 }

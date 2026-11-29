@@ -35,7 +35,7 @@ describe('internal links', () => {
     const links = [
       '/',
       '/blog',
-      '/newsletters',
+      '/about',
       '/styleguide',
       `/blog/${target.slug}`,
       `/blog/${target.slug}#${heading}`,
@@ -90,11 +90,11 @@ describe('internal links', () => {
     const body: Post['body'] = [
       { type: 'p', text: 'See [the plan](/resources).' },
       { type: 'list', items: ['[one](/blog)'] },
-      { type: 'callout', tone: 'tip', title: 'Tip', text: 'Read [two](/newsletters).' },
+      { type: 'callout', tone: 'tip', title: 'Tip', text: 'Read [two](/about).' },
       { type: 'code', lang: 'ts', code: 'const x = "[three](/nope)"' },
       { type: 'quote', text: '[four](/nope)' },
     ]
-    expect(bodyLinks({ ...post, body })).toEqual(['/resources', '/blog', '/newsletters'])
+    expect(bodyLinks({ ...post, body })).toEqual(['/resources', '/blog', '/about'])
   })
 
   test('heading ids match the renderer’s slugify', () => {

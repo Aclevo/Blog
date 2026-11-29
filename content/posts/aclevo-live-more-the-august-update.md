@@ -26,7 +26,7 @@ After reaching out for a few public opinions, and an internal vote, we have fina
 
 - Frinkel, the previous site owner of Aclevo, was no longer interested in hosting the website due to personal reasons that we will not disclose. In his place, Troplo will be hosting the website from now on until further notice.
 - We wanted to make sure our projects, our series, and our services are accessible to everyone. You can now find information about a specific service right at your fingertips, without having to take the time to research it yourself on our various social medias. We hope this refresh saves you adequate time and resources. All projects, series, and services can be found in the navigation bar on [our website](https://aclevo.com). Mobile users may need to open the menu first via the hamburger button.
-- We have added a new, very decent content form that serves the needs of all users. Whether your inquiry is about your account on one of our refurbished websites (more information soon), a post that you want taken down from the internet, a request to join our community or partner with us, or anything else; we've made sure that anyone can contact us easily. You can find the new contact form [here](https://web.archive.org/web/20210618183240/https://aclevo.xyz/blog/contact.html). You can now also tell us about where you found us, whether it be a video, a website, social media, a friend, or another way. For those concerned about privacy, we've also added an option to allow you to not say where you are from.
+- We have added a new, very decent content form that serves the needs of all users. Whether your inquiry is about your account on one of our refurbished websites (more information soon), a post that you want taken down from the internet, a request to join our community or partner with us, or anything else; we've made sure that anyone can contact us easily. You can find the new contact form on the Aclevo website. You can now also tell us about where you found us, whether it be a video, a website, social media, a friend, or another way. For those concerned about privacy, we've also added an option to allow you to not say where you are from.
 
 ## New Wiki & Forum
 
@@ -50,7 +50,7 @@ After some careful consideration, we at Aclevo have thought up some new ideas fo
 
 Here is a list of some of our ideas. Some of these ideas may or may not be under production:
 
-### [SuperNova Webserver](https://web.archive.org/web/20210618183240/https://github.com/Aclevo/SuperNova)
+### SuperNova Webserver
 
 A simple and efficient web server made in Python. Originally started by a member who was studying Python Programming. Ended up being a simple wrapper for an existent Python web-server implementation. We may add more functionality to this project later.
 

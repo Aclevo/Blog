@@ -8,30 +8,41 @@ export { LEGACY_POST_SLUGS, RETIRED_TOPICS, TAG_ALIASES, TAG_VOCABULARY } from '
 export { POSTS }
 
 /*
-  Site structure and editorial taxonomy: identity, authors, categories and the
-  one newsletter placeholder. Posts are NOT here — they are authored as
-  Markdown in content/posts/*.md and compiled into
-  src/content/posts.generated.ts by `bun run content`.
+  Site structure and editorial taxonomy: identity, canonical origin, licence,
+  authors and categories. Posts are NOT here — they are authored as Markdown
+  in content/posts/*.md and compiled into src/content/posts.generated.ts by
+  `bun run content`.
 
   The blog is the Aclevo community's archive. It keeps the 25 posts restored
   from the original WordPress site (2017–2021), their original dates and their
-  original bylines. Nothing here invents a person or a readership; the one
-  newsletter entry is a labelled placeholder.
+  original bylines. Nothing here invents a person or a readership.
 */
 
 // Imagery (PHOTOS, Cover, PhotoKey) lives in src/content/schema.ts.
 
 export const SITE = {
   name: 'Aclevo Blog',
+  /**
+    The canonical origin. Every canonical link, sitemap entry, feed link,
+    Open Graph URL and JSON-LD identifier is built from this, not from the
+    host that happens to serve the request: the preview and production hosts
+    must not compete for the same pages. Only this host is indexable; every
+    other host answers `X-Robots-Tag: noindex` and a disallowing robots.txt.
+  */
+  origin: 'https://blog.aclevo.com',
   wordmark: ['Aclevo', 'Blog'] as const,
   tagline: 'Writing from the Aclevo community on open source, Linux, games and privacy.',
+  /** The licence the owner chose for the restored content (R5, 29 Nov 2026). */
+  licence: { label: 'CC BY-SA 4.0', href: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+  /** When the archive's restored writing was first and last published. */
+  archiveSpan: { from: '22 March 2017', to: '1 July 2021' },
   about:
     'Aclevo is a community building open-source software together, including Celestial, Project Astronomy, Bluecap and CSSheet. This blog keeps the community’s writing from 2017 to 2021, restored from the original site.',
   /** Default share-card image (Open Graph / Twitter) for pages without a cover photo. */
   shareImage: '/images/office.jpg',
   nav: [
     { to: '/blog', label: 'Blog' },
-    { to: '/newsletters', label: 'Newsletter' },
+    { to: '/about', label: 'About' },
   ],
   /** The real Aclevo destinations, as linked from www.aclevo.com. */
   links: [
@@ -108,30 +119,9 @@ export const AUTHORS: Author[] = [
 
 export const authorById = (id: string) => AUTHORS.find((a) => a.id === id)
 
-// ---------------------------------------------------------------------------
-export interface Newsletter {
-  id: string
-  name: string
-  cadence: string
-  description: string
-  tone: string
-}
-
-/**
-  There is no newsletter yet. This is the one honest placeholder: no list, no
-  subscriber count and no issue has ever been sent. The form is a demo that
-  validates an address and saves nothing; B1 in TODO.md is the decision to
-  connect a provider, not a claim that one exists.
-*/
-export const NEWSLETTERS: Newsletter[] = [
-  {
-    id: 'aclevo-blog',
-    name: 'Aclevo Blog',
-    cadence: 'Not sending yet',
-    description: 'A short note when the community publishes something new. The newsletter is not connected yet; the form here is a demo.',
-    tone: '#0b6cf2',
-  },
-]
+// The newsletter form and its placeholder list were removed on 29 November
+// 2026 (R6): the site has no provider, so it no longer asks readers for an
+// address it cannot use.
 
 // ---------------------------------------------------------------------------
 // Posts. Authored as Markdown in content/posts/*.md; `bun run content`
@@ -156,29 +146,9 @@ export const featuredPosts = (n = 5) => {
   const lead = heroPost()
   return [...POSTS].sort(byDateDesc).filter((x) => x.slug !== lead?.slug).slice(0, n)
 }
-/**
-  The most-read rail, in order, as slugs.
-
-  It is empty on purpose: this site does not ship an analytics snippet, so it
-  has no reader numbers and must not pretend to. Fill it from your analytics
-  (top posts over whatever window you care about, best first) and the 404
-  page's rail becomes a real "Most read" list; `mostReadPosts` ignores a slug
-  that is not a published post, so a deleted article cannot leave a hole.
-  Until then the rail is labelled "Start here" and shows editor picks — it is
-  a reading suggestion, not a ranking.
-*/
-export const MOST_READ: string[] = []
-
-/** Published posts from MOST_READ, in order, de-duplicated and capped. */
-export function mostReadPosts(n = 3): Post[] {
-  const posts: Post[] = []
-  for (const slug of MOST_READ) {
-    const post = postBySlug(slug)
-    if (post && !posts.includes(post)) posts.push(post)
-    if (posts.length === n) break
-  }
-  return posts
-}
+// Analytics were declined by the owner on 29 November 2026 (R12), so there is
+// no most-read ranking and no reader measurement anywhere in the site. The 404
+// rail is a plain set of editor picks.
 
 export const allTags = () => [...new Set(POSTS.flatMap((x) => x.tags))].sort()
 
@@ -226,8 +196,13 @@ export const postsWithTag = (tag: string) => POSTS.filter((x) => x.tags.includes
 export const topicHref = (id: CategoryId) => `/topics/${id}`
 export const tagHref = (tag: string) => `/tags/${tagSlug(tag)}`
 
-/** Absolute image path for a post's share card: its photo, or the site default. */
-export const shareImageFor = (post: Post) => ('photo' in post.cover ? PHOTOS[post.cover.photo] : SITE.shareImage)
+/**
+  The post's 1200×630 share card. `bun run cards` writes one per slug to
+  `public/share/`; `tests/share-cards.test.ts` fails if a published post is
+  missing its card. Covers are still what the article page renders — this is
+  only the link-preview image.
+*/
+export const shareImageFor = (post: Post) => `/share/${post.slug}.jpg`
 
 // ---------------------------------------------------------------------------
 // Pagination. Listings show PAGE_SIZE items and keep ?page= in the URL.

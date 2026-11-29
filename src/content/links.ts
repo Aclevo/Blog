@@ -18,7 +18,7 @@ import {
 } from './schema'
 
 /** Routes the app serves with no parameter; keep in step with src/App.tsx. */
-const STATIC_PAGES = ['/', '/blog', '/newsletters', '/saved', '/styleguide']
+const STATIC_PAGES = ['/', '/blog', '/about', '/saved', '/styleguide']
 
 export interface SiteIndex {
   /** Published slug -> its heading ids, for `/blog/<slug>#anchor`. */

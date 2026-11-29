@@ -51,7 +51,7 @@ const kib = (n) => (n / 1024).toFixed(1)
 const TRIM = [
   'image ladders — fewer widths or lower quality in scripts/images.mjs, then `bun run images`',
   'cover sizes — drop a width or the 1200px JPEG fallback where no social card needs it',
-  'per-post share cards are not built; each would add roughly 60 KB',
+  'per-post share cards — 25 JPEGs, about 1 MB; lower quality in scripts/share-cards.ts and re-run bun run cards',
   'self-hosted fonts in public/fonts — three families, subset or drop one',
   'a new dependency that lands in the client bundle',
 ]
