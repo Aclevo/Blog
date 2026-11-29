@@ -190,14 +190,22 @@ ${posts
 app.get('/sitemap.xml', (c) => {
   const origin = SITE.origin
   const latest = [...POSTS].sort(byDateDesc)[0].date
+  /*
+    R15: an archive page changes when its newest post does, so topics, tags and
+    authors get the same `lastmod` the posts already had. The value is the max
+    date of the posts that page lists, computed from the same POSTS the page
+    renders, not a build timestamp: a PageSpeed crawl should not see every
+    archive page as changed on every deploy.
+  */
+  const newest = (posts: typeof POSTS) => [...posts].sort(byDateDesc)[0]?.date
   const urls: [string, string?][] = [
     ['/', latest],
     ['/blog', latest],
     ['/about'],
     ...POSTS.map((p): [string, string] => [`/blog/${p.slug}`, p.date]),
-    ...CATEGORIES.map((x): [string] => [`/topics/${x.id}`]),
-    ...allTags().map((t): [string] => [`/tags/${tagSlug(t)}`]),
-    ...AUTHORS.map((a): [string] => [`/authors/${a.id}`]),
+    ...CATEGORIES.map((x): [string, string?] => [`/topics/${x.id}`, newest(POSTS.filter((p) => p.category === x.id))]),
+    ...allTags().map((t): [string, string?] => [`/tags/${tagSlug(t)}`, newest(POSTS.filter((p) => p.tags.includes(t)))]),
+    ...AUTHORS.map((a): [string, string?] => [`/authors/${a.id}`, newest(POSTS.filter((p) => p.author === a.id))]),
   ]
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

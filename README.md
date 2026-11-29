@@ -20,7 +20,7 @@ from the post itself; a light/dark theme toggle; a 404 page; and a live
 
 ```sh
 bun install
-bun run dev        # http://localhost:5186 (Vite + the Worker in workerd)
+bun run dev        # http://127.0.0.1:5186 (Vite + the Worker in workerd)
 bun run build      # dist/client (assets) + dist/blog/index.js (Worker)
 bun run images     # regenerate the JPEG, WebP and AVIF files the site ships
 ```
@@ -245,6 +245,11 @@ Notes:
   `index.html` sets the theme before first paint. Two utilities carry the hover motion: `title-link`
   (underline that grows from the left) and `zoom-media` (slow image zoom), both
   triggered by a parent `.group`.
+- Icons and install metadata live in `public/`: `favicon.svg` (scalable),
+  `apple-touch-icon.png` (180×180), `icon-192.png`, `icon-512.png` and
+  `site.webmanifest`; `index.html` links the icon, the touch icon and the
+  manifest. Regenerate the PNGs from the SVG with ImageMagick if the mark
+  changes.
 - Fonts are self-hosted from `public/fonts` (Manrope as one variable file, Anta,
   JetBrains Mono) with `@font-face` in `src/fonts.css` and preloads in
   `index.html`; there is no third-party font request.
